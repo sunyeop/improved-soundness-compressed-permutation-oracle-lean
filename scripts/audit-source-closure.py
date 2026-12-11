@@ -1,8 +1,4 @@
-"""Record the aggregate's actual first-party closure and pinned source integrity.
-
-This static check supplements, and does not replace, Lean's axiom audit.
-It reads the project import graph and checks the preserved vendor hashes.
-"""
+"""Follow imports from QuantumOracle and verify the hashes of vendored sources."""
 
 from datetime import datetime, timezone
 import hashlib
@@ -61,7 +57,7 @@ def code_only(text):
     return "".join(out)
 
 
-def resolve(module):
+def module_source_path(module):
     if module == "QuantumOracle" or module.startswith("QuantumOracle."):
         return ROOT.joinpath(*module.split(".")).with_suffix(".lean")
     if module == "RepresentationTheory" or module.startswith("RepresentationTheory."):
@@ -78,7 +74,7 @@ while pending:
     module = pending.pop()
     if module in seen:
         continue
-    path = resolve(module)
+    path = module_source_path(module)
     if path is None:
         external.add(module)
         continue

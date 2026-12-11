@@ -2,12 +2,10 @@ import QuantumOracle.Proof.ConditioningQuery
 import QuantumOracle.Proof.InversionSymmetry
 
 /-!
-# Actual inverse-direction conditioning and lookup intertwining
+# Conditioning on an inverse query
 
-Conjugating the concrete forward conditioning isometry by the actual oracle
-and database inversions gives inverse conditioning. Coordinate identities for
-the genuine inverse lookups then prove ordinary and marked intertwining on
-arbitrary answer-register values and entangled vectors.
+Inverting the permutation and the database turns forward conditioning into inverse
+conditioning. The resulting isometry intertwines ordinary and marked inverse lookups.
 -/
 
 noncomputable section
@@ -18,7 +16,7 @@ open BasisLookup PermutationExtensions HiddenIsometry WorkspaceKnowledge
 
 variable {N w : ℕ}
 
-/-- Actual inverse conditioning, with proved isometry inherited from its factors. -/
+/-- Inverse conditioning is the forward isometry conjugated by inversion. -/
 def JInverse (x : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database (N + 1)) :=
   (InversionSymmetry.database (N + 1)).toLinearIsometry.comp
@@ -118,7 +116,7 @@ theorem database_marked_inverse (encode : Encoding N w) (x : Fin N)
   rw [onOracle_database_apply, LookupCoordinates.marked_apply,
     inverseMarked_apply, onOracle_database_apply]
 
-/-- Actual inverse ordinary queries intertwine through actual inverse conditioning. -/
+/-- Inverse conditioning intertwines the ordinary inverse lookups. -/
 theorem ordinary_intertwines (encode : Encoding (N + 1) w) (x : Fin (N + 1))
     (ψ : EuclideanSpace ℂ (Bits w × Perm (N + 1))) :
     onOracle (Bits w) (JInverse x) (Query.exactOrdinary encode true x ψ) =

@@ -2,21 +2,15 @@ import QuantumOracle.Proof.FiniteSoundnessWitness
 import QuantumOracle.Model.ProjectorPurification
 
 /-!
-# The three conclusions of the manuscript's improved soundness theorem
+# Soundness of the compressed permutation oracle
 
-This module packages `thm:soundness` in `paper/sections/03_harmonic_comparison.tex`:
-the bound `Dist(q) ≤ 4q/√N`, the specified close common purification pair, and the
-final-projector inequality through `Dist(q)`.
+For `N > 0` and `4 * q ≤ N`, `soundness` bounds the purification distance by `4q/√N` and
+constructs a pair of purifications within that distance bound. For any final orthogonal
+projector, the difference in projected norms is at most `Dist(q)`.
 
-The interface is the purified finite query model adopted in the manuscript's
-preliminaries. `OutputExperiment.Dist` takes the supremum over that algorithm
-class and the infimum over all finite common purifications of its actual output
-states. No spectrum, branching rule, overlap, or local-error bound is a caller
-hypothesis. The external representation and hook-length sources are compiled
-dependencies; the oracle comparison is proved by this project.
-
-See `docs/THEOREM_STATEMENT.md` for the parameter-by-parameter correspondence,
-the selected model scope, and the role of dependencies outside mathlib.
+`OutputExperiment.Dist` takes the supremum over finite algorithms in the model and the
+infimum over common finite purifications of their outputs. See
+`docs/THEOREM_STATEMENT.md` for the correspondence with the manuscript.
 -/
 
 noncomputable section
@@ -27,11 +21,9 @@ open ProjectorPurification FiniteSoundnessWitness
 
 variable {N w : ℕ}
 
-/-- The final-projector inequality through the actual supremum/infimum distance.
-`P` is the output subspace; `project P` lifts its orthogonal projection by the
-identity on the common ancilla. The projected norms depend only on the reduced
-states, so this uses every purification pair, not just the constructed pair.
-No numerical query-range hypothesis is needed for this first inequality. -/
+/-- The difference between projected norms is at most the purification distance.
+`project P` acts as the identity on the common ancilla, so these norms depend only
+on the reduced output states. -/
 theorem projected_norm_difference_le_dist
     (encode : BasisLookup.Encoding N w) (q : ℕ)
     (a : OutputExperiment.Algorithm N w) (ha : a.base.queries ≤ q)
@@ -42,9 +34,8 @@ theorem projected_norm_difference_le_dist
   (abs_project_norm_sub_le_purificationDistance P (outputPurification encode a)).trans
     (OutputExperiment.algorithm_distance_le_dist encode q a ha)
 
-/-- The manuscript's complete final-projector chain, represented as a conjunction:
-the projected-norm difference is at most `Dist`, which is at most `4q/√N`.
-The first theorem supplies the left inequality and `FiniteSoundness` the right. -/
+/-- The difference between projected norms is at most `Dist`, which is at most `4q/√N`
+in the stated query range. -/
 theorem projected_norm_difference_le_dist_le_four_mul_div_sqrt
     (encode : BasisLookup.Encoding N w) (hN : 0 < N) (q : ℕ) (hq : 4 * q ≤ N)
     (a : OutputExperiment.Algorithm N w) (ha : a.base.queries ≤ q)
@@ -56,23 +47,13 @@ theorem projected_norm_difference_le_dist_le_four_mul_div_sqrt
   ⟨projected_norm_difference_le_dist encode q a ha P,
     FiniteSoundness.dist_le_four_mul_div_sqrt encode hN q hq⟩
 
-/-- The three conclusions of the manuscript's `thm:soundness`.
+/-- Soundness of the compressed permutation oracle for `N > 0` and `4 * q ≤ N`.
 
-`N` counts permutation points, while `w` counts bits in each encoded answer.
-`encode` supplies the distinct encodings; `hN` requires a positive domain and
-`hq` expresses the paper's range `q ≤ N/4` without natural-number division.
-`a` supplies the finite algorithm and its final output/discard split; `ha`
-allows it to use any number of queries at most `q`. Normalization and unitary
-gates are already part of the algorithm's type.
-
-The `let p` constructs the actual pair: the exact final vector transported by
-the harmonic isometry and the compressed final vector, with discarded output
-coordinates included in their common ancilla. Its type already proves unit
-norms and the two required reduced-state equalities. The conjunction then gives
-(1) this pair's distance bound, (2) the worst-case `Dist` bound, and (3) every
-final orthogonal projector's bound through `Dist`. The first two conjuncts are
-ordered oppositely to the manuscript's presentation, with the same conclusions.
--/
+`p` pairs the embedded final permutation state with the final compressed state, treating
+the discarded output coordinates as part of the common ancilla. The theorem bounds the
+distance of this pair, the supremum of the output purification distances over algorithms
+using at most `q` queries, and the difference in projected norms for every final
+orthogonal projector. -/
 theorem soundness
     (encode : BasisLookup.Encoding N w) (hN : 0 < N) (q : ℕ) (hq : 4 * q ≤ N)
     (a : OutputExperiment.Algorithm N w) (ha : a.base.queries ≤ q) :

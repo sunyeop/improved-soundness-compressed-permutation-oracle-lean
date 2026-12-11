@@ -49,7 +49,7 @@ This product includes software developed for ProofAtlas.
 The original source is preserved unchanged. The adapted source retains its
 upstream SPDX copyright and Apache-2.0 license identifiers and explicitly records
 the Lean version adaptations. The project's separately proved
-`QuantumOracle/Proof/HookLengthCompat.lean` supplies a compatibility lemma used by this
+`QuantumOracle/Proof/HookLengthCompat.lean` proves the compatibility lemma used by this
 adaptation. The project MIT license does not relicense the adapted ProofAtlas
 source or its preserved upstream copy.
 

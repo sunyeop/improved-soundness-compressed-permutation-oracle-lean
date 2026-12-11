@@ -1,11 +1,11 @@
 import QuantumOracle.Proof.SpechtGram
 
 /-!
-# The actual Gram eigenvalue as a finite character sum
+# The Gram eigenvalue as a character sum
 
-The scalar is computed from the trace of the actual restricted convolution.
-The character is the trace of the actual Specht permutation action.
-`SpechtMinimalMultiplicity` evaluates the sum at the first harmonic degree.
+The trace of the restricted convolution expresses its eigenvalue in terms of the
+character of the Specht module. `SpechtMinimalMultiplicity` evaluates the sum at the
+first harmonic degree.
 -/
 
 noncomputable section
@@ -46,7 +46,7 @@ theorem dimension_ne_zero (N : ℕ) (la : Nat.Partition N) :
   rw [hz, zero_mul] at hd
   exact Nat.factorial_ne_zero N hd.symm
 
-/-- An explicit finite sum of actual kernel coefficients and actual trace characters. -/
+/-- An explicit finite sum of kernel coefficients and trace characters. -/
 def eigenvalue (N t : ℕ) (la : Nat.Partition N) : ℂ :=
   (∑ π : Perm N, (kernel N t).coeff π * character N la π) /
     (Module.finrank ℂ (specht N la) : ℂ)
@@ -64,8 +64,7 @@ theorem scalar_eq_eigenvalue (N t : ℕ) (la : Nat.Partition N) (c : ℂ)
     exact_mod_cast dimension_ne_zero N la
   exact (eq_div_iff hd).mpr ht.symm
 
-/-- The original Gram operator acts by the explicit character sum; no eigenvector
-or scalar-action hypothesis is supplied by the caller. -/
+/-- The Gram operator acts on the Specht ideal by the scalar given by the character sum. -/
 theorem gram_eq_eigenvalue (N t : ℕ) (la : Nat.Partition N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ space N la) :
     GramFiltration.gram N t h = eigenvalue N t la • h := by

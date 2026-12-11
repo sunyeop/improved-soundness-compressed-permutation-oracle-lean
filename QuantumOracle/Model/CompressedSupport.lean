@@ -2,10 +2,11 @@ import QuantumOracle.Model.CompressedQuery
 import QuantumOracle.Model.BlockSupport
 
 /-!
-# Proved degree growth for the actual compressed permutation queries
+# Database-size bounds for compressed queries
 
-This connects the concrete `pC P pC` operators to the graph-based support
-lemmas. In particular the degree bound is not an assumption about the oracle.
+Compression and lookup both preserve the block obtained by deleting the entry at the queried
+input. A compressed query therefore increases the maximum database size in the support by at
+most one.
 -/
 
 noncomputable section
@@ -16,7 +17,7 @@ open BlockSupport CompressionIndex BasisLookup
 
 variable {N w : ℕ} {Y : Type*} [Fintype Y]
 
-/-- Compression on the actual database space preserves its deletion blocks. -/
+/-- Compression preserves the blocks indexed by deletion at the queried input. -/
 theorem compression_preservesBlocks (Y : Type*) [Fintype Y] (x : Fin N) :
     PreservesBlocks x (CompressedQuery.compression Y x) := by
   intro J ψ hψ y I hI
@@ -55,7 +56,7 @@ theorem markedLookup_preservesBlocks (encode : Encoding N w) (x : Fin N) :
     PreservesBlocks x (Query.markedLookup encode x) :=
   liftLookup_preservesBlocks x _
 
-/-- The full `pC P pC` query stays in one deletion block. -/
+/-- The composed query `pC P pC` preserves each deletion block. -/
 theorem ordinary_preservesBlocks (encode : Encoding N w) (x : Fin N) :
     PreservesBlocks x (CompressedQuery.ordinary encode x) := by
   intro J ψ hψ
@@ -72,13 +73,13 @@ theorem marked_preservesBlocks (encode : Encoding N w) (x : Fin N) :
     (markedLookup_preservesBlocks encode x J _
       (compression_preservesBlocks _ x J ψ hψ))
 
-/-- One actual ordinary compressed query grows database degree by at most one. -/
+/-- An ordinary compressed query increases the database-size bound by at most one. -/
 theorem ordinary_supported (encode : Encoding N w) (x : Fin N)
     {t : ℕ} {ψ : State (Bits w) N} (hψ : Supported t ψ) :
     Supported (t + 1) (CompressedQuery.ordinary encode x ψ) :=
   supported_succ_of_preservesBlocks (ordinary_preservesBlocks encode x) hψ
 
-/-- Marking the answer does not change the proved one-query degree bound. -/
+/-- The same one-query size bound holds for marked lookup. -/
 theorem marked_supported (encode : Encoding N w) (x : Fin N)
     {t : ℕ} {ψ : State (Bool × Bits w) N} (hψ : Supported t ψ) :
     Supported (t + 1) (CompressedQuery.marked encode x ψ) :=
@@ -94,8 +95,8 @@ theorem inverseMarked_supported (encode : Encoding N w) (x : Fin N)
     Supported (t + 1) (CompressedQuery.inverseMarked encode x ψ) :=
   supported_flip (marked_supported encode x (supported_flip hψ))
 
-/-- A genuine schedule of forward or inverse ordinary queries starts at
-degree zero and reaches degree at most its query count. -/
+/-- Starting from the empty database, a sequence of ordinary forward and inverse queries gives
+support on sizes at most the number of queries. -/
 theorem ordinary_schedule_supported (encode : Encoding N w)
     (query : ℕ → Bool × Fin N) (ψ : EuclideanSpace ℂ (Bits w)) (q : ℕ) :
     Supported q
@@ -117,15 +118,14 @@ section Coherent
 
 variable {C : Type*} [Fintype C]
 
-/-- Change product parentheses to place the database last for `Supported`. -/
+/-- Reassociate the registers to put the database last, as required by `Supported`. -/
 def associate (ψ : EuclideanSpace ℂ (C × (Y × Database N))) : State (C × Y) N :=
   WithLp.toLp 2 (fun p => ψ (p.1.1, (p.1.2, p.2)))
 
 @[simp] theorem associate_apply (ψ : EuclideanSpace ℂ (C × (Y × Database N)))
     (c : C) (y : Y) (I : Database N) : associate ψ ((c, y), I) = ψ (c, (y, I)) := rfl
 
-/-- The actual coherent linear isometry family has precisely the coordinate
-action used in the proved support lemma. -/
+/-- Fixing the coherent controls gives the corresponding coordinate action. -/
 theorem associate_family
     (U : C → State Y N ≃ₗᵢ[ℂ] State Y N)
     (ψ : EuclideanSpace ℂ (C × (Y × Database N))) :
@@ -143,11 +143,11 @@ theorem family_supported {t s : ℕ}
   rw [associate_family]
   exact supported_indexed hU hψ
 
-/-- Point and direction registers may be in arbitrary coherent superposition. -/
-theorem ordinaryTwoSided_supported (encode : Encoding N w) {t : ℕ}
+/-- The size bound holds for a superposition of query inputs and directions. -/
+theorem ordinaryBidirectional_supported (encode : Encoding N w) {t : ℕ}
     {ψ : EuclideanSpace ℂ ((Bool × Fin N) × (Bits w × Database N))}
     (hψ : Supported t (associate ψ)) :
-    Supported (t + 1) (associate (CompressedQuery.ordinaryTwoSided encode ψ)) := by
+    Supported (t + 1) (associate (CompressedQuery.ordinaryBidirectional encode ψ)) := by
   apply family_supported _ ?_ hψ
   intro bx φ hφ
   cases bx.1
@@ -156,10 +156,10 @@ theorem ordinaryTwoSided_supported (encode : Encoding N w) {t : ℕ}
   · simp only [↓reduceIte]
     exact inverseOrdinary_supported encode bx.2 hφ
 
-theorem markedTwoSided_supported (encode : Encoding N w) {t : ℕ}
+theorem markedBidirectional_supported (encode : Encoding N w) {t : ℕ}
     {ψ : EuclideanSpace ℂ ((Bool × Fin N) × ((Bool × Bits w) × Database N))}
     (hψ : Supported t (associate ψ)) :
-    Supported (t + 1) (associate (CompressedQuery.markedTwoSided encode ψ)) := by
+    Supported (t + 1) (associate (CompressedQuery.markedBidirectional encode ψ)) := by
   apply family_supported _ ?_ hψ
   intro bx φ hφ
   cases bx.1
@@ -168,7 +168,7 @@ theorem markedTwoSided_supported (encode : Encoding N w) {t : ℕ}
   · simp only [↓reduceIte]
     exact inverseMarked_supported encode bx.2 hφ
 
-/-- Coherent on/off control preserves any proved one-query support bound. -/
+/-- Adding a coherent on/off control preserves the one-query size bound. -/
 theorem controlled_supported
     (U : State Y N ≃ₗᵢ[ℂ] State Y N) {t : ℕ}
     (hU : ∀ φ, Supported t φ → Supported (t + 1) (U φ))
@@ -195,7 +195,7 @@ theorem controlledMarked_supported (encode : Encoding N w) (x : Fin N) {t : ℕ}
       (associate (CompressedQuery.controlled (CompressedQuery.marked encode x) ψ)) :=
   controlled_supported _ (fun _ h => marked_supported encode x h) hψ
 
-/-- Coordinate association for an additional coherent on/off control. -/
+/-- Reassociate registers to include a query-enable qubit. -/
 def associateControlled
     (ψ : EuclideanSpace ℂ (Bool × (C × (Y × Database N)))) :
     State ((Bool × C) × Y) N :=
@@ -219,20 +219,20 @@ theorem controlled_grouped_supported
   · exact supported_mono (Nat.le_succ t) hφ (c, y) I hI
   · exact hU φ hφ (c, y) I hI
 
-/-- Arbitrary coherent point, direction, and on/off-control registers together. -/
-theorem controlledOrdinaryTwoSided_supported (encode : Encoding N w) {t : ℕ}
+/-- The support bound for a query controlled by its input, direction, and enable bit. -/
+theorem controlledOrdinaryBidirectional_supported (encode : Encoding N w) {t : ℕ}
     {ψ : EuclideanSpace ℂ (Bool × ((Bool × Fin N) × (Bits w × Database N)))}
     (hψ : Supported t (associateControlled ψ)) :
     Supported (t + 1) (associateControlled
-      (CompressedQuery.controlled (CompressedQuery.ordinaryTwoSided encode) ψ)) :=
-  controlled_grouped_supported _ (fun _ h => ordinaryTwoSided_supported encode h) hψ
+      (CompressedQuery.controlled (CompressedQuery.ordinaryBidirectional encode) ψ)) :=
+  controlled_grouped_supported _ (fun _ h => ordinaryBidirectional_supported encode h) hψ
 
-theorem controlledMarkedTwoSided_supported (encode : Encoding N w) {t : ℕ}
+theorem controlledMarkedBidirectional_supported (encode : Encoding N w) {t : ℕ}
     {ψ : EuclideanSpace ℂ (Bool × ((Bool × Fin N) × ((Bool × Bits w) × Database N)))}
     (hψ : Supported t (associateControlled ψ)) :
     Supported (t + 1) (associateControlled
-      (CompressedQuery.controlled (CompressedQuery.markedTwoSided encode) ψ)) :=
-  controlled_grouped_supported _ (fun _ h => markedTwoSided_supported encode h) hψ
+      (CompressedQuery.controlled (CompressedQuery.markedBidirectional encode) ψ)) :=
+  controlled_grouped_supported _ (fun _ h => markedBidirectional_supported encode h) hψ
 
 end Coherent
 

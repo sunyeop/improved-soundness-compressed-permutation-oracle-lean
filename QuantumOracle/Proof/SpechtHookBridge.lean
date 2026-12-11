@@ -2,15 +2,11 @@ import QuantumOracle.Proof.SpechtFoundation
 import QuantumOracle.Proof.HookLengthFormula
 
 /-!
-# Concrete hook and tableau-count compatibility
+# Hook lengths and standard tableau counts
 
-The two independently formalized hook statistics agree on every actual cell.
-Their products therefore agree, and the exact multiplicative hook identities
-identify the two actual tableau counts. In particular, the actual Specht
-module's dimension is the actual ProofAtlas standard-tableau count.
-
-No identification with a QuantumOracle harmonic layer or Gram eigenspace is
-asserted, and no particular equivalence of tableau types is selected.
+The Etingof and ProofAtlas hook statistics agree on every cell. Their hook products
+therefore agree, so the hook-length formulas identify the Specht dimension with the
+ProofAtlas count of standard tableaux.
 -/
 
 noncomputable section
@@ -47,8 +43,8 @@ theorem diagram_card {N : ℕ} (la : Nat.Partition N) :
     (SpechtFoundation.diagram la).card = N :=
   RepresentationTheory.Combinatorics.YoungDiagram.CornerStatistics.Partition.card_toYoungDiagram_cells la
 
-/-- Equality of actual counts follows from the two exact hook identities and
-positivity of their common hook product. -/
+/-- Equality of counts follows from the two exact hook identities and positivity of
+their common hook product. -/
 theorem tableauCount_eq_proofAtlas (N : ℕ) (la : Nat.Partition N) :
     SpechtFoundation.tableauCount N la =
       AtlasKnownTheorems.HookLengthFormula.standardTableauCount (SpechtFoundation.diagram la) := by
@@ -61,8 +57,8 @@ theorem tableauCount_eq_proofAtlas (N : ℕ) (la : Nat.Partition N) :
         SpechtFoundation.tableauCount N la = N.factorial := by simpa only [mul_comm] using hs
     _ = _ := ha.symm
 
-/-- The constructed Specht ideal has the ProofAtlas standard-tableau count
-as its actual complex dimension. -/
+/-- The constructed Specht ideal has the ProofAtlas standard-tableau count as its
+complex dimension. -/
 theorem dimension_eq_proofAtlas_tableauCount (N : ℕ) (la : Nat.Partition N) :
     Module.finrank ℂ (SpechtFoundation.specht N la) =
       AtlasKnownTheorems.HookLengthFormula.standardTableauCount (SpechtFoundation.diagram la) := by

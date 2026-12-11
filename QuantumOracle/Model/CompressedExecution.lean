@@ -3,10 +3,10 @@ import QuantumOracle.Model.CompressedCoherentQuery
 import QuantumOracle.Model.ExactFinalState
 
 /-!
-# Actual compressed-oracle executions
+# Compressed-oracle executions
 
-The hidden register starts in the actual empty database. Workspace operations
-may coherently mix all query arguments with an arbitrary finite private memory.
+The hidden register starts in the empty database. Between queries, a unitary acts on the
+query registers and the algorithm's private memory.
 -/
 
 noncomputable section
@@ -20,7 +20,7 @@ open scoped BigOperators ComplexOrder
 
 variable {A : Type*} [Fintype A]
 
-/-- An arbitrary workspace vector tensored with the actual empty database ket. -/
+/-- A workspace vector tensored with the empty database state. -/
 def initial (N : ℕ) (φ : EuclideanSpace ℂ A) :
     EuclideanSpace ℂ (A × Database N) := BlockSupport.emptyState φ
 
@@ -28,7 +28,7 @@ def initial (N : ℕ) (φ : EuclideanSpace ℂ A) :
     (a : A) (I : Database N) :
     initial N φ (a, I) = if I = Database.empty then φ a else 0 := rfl
 
-/-- Introducing the empty hidden register preserves the actual workspace norm. -/
+/-- Tensoring with the empty database state preserves the norm. -/
 theorem initial_norm (N : ℕ) (φ : EuclideanSpace ℂ A) :
     ‖initial N φ‖ = ‖φ‖ := by
   classical
@@ -38,7 +38,7 @@ theorem initial_norm (N : ℕ) (φ : EuclideanSpace ℂ A) :
     simp [apply_ite, ← EuclideanSpace.norm_sq_eq]
   nlinarith [norm_nonneg (initial N φ), norm_nonneg φ]
 
-/-- Actual initialization, bundled as a linear isometry. -/
+/-- The linear isometry adjoining the empty database state. -/
 def initialIsometry (N : ℕ) :
     EuclideanSpace ℂ A →ₗᵢ[ℂ] EuclideanSpace ℂ (A × Database N) where
   toFun := initial N
@@ -61,7 +61,7 @@ theorem initial_eq_productState (N : ℕ) (φ : EuclideanSpace ℂ A) :
   by_cases hI : I = Database.empty <;>
     simp [initial_apply, productState_apply, EuclideanSpace.single_apply, hI]
 
-/-- Every oracle-independent linear workspace map preserves database degree. -/
+/-- Workspace operations preserve the support bound on database size. -/
 theorem supported_onWorkspace {N t : ℕ}
     (U : EuclideanSpace ℂ A →ₗ[ℂ] EuclideanSpace ℂ A)
     {ψ : EuclideanSpace ℂ (A × Database N)}
@@ -75,13 +75,13 @@ theorem supported_onWorkspace {N t : ℕ}
   rw [hz, map_zero]
   rfl
 
-/-- Actual database sizes are always at most `N`. -/
+/-- A partial injection on `Fin N` has at most `N` entries. -/
 theorem supported_full {N : ℕ} (ψ : EuclideanSpace ℂ (A × Database N)) :
     BlockSupport.Supported N ψ := by
   intro a I hI
   exact False.elim (Nat.not_lt_of_ge I.size_le hI)
 
-/-- A database support bound may be capped at the actual largest database size. -/
+/-- Cap the database-size bound at `N`. -/
 theorem supported_min {N t : ℕ} {ψ : EuclideanSpace ℂ (A × Database N)}
     (hψ : BlockSupport.Supported t ψ) : BlockSupport.Supported (min t N) ψ := by
   by_cases ht : t ≤ N
@@ -94,11 +94,10 @@ open BasisLookup CompressedCoherentQuery
 
 variable {N w : ℕ} {Aux : Type*} [Fintype Aux]
 
-/-- Exactly the same private and coherent query workspace as the exact execution. -/
+/-- The workspace shared with the exact-oracle execution. -/
 abbrev Workspace (Aux : Type*) (N w : ℕ) := ExactExecution.Workspace Aux N w
 
-/-- Actual compressed execution, with a workspace unitary before its first query
-and after every query. No support-growth hypothesis is part of this definition. -/
+/-- Run the compressed oracle, applying a workspace unitary initially and after each query. -/
 def run (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -108,7 +107,7 @@ def run (encode : Encoding N w) (marked : ℕ → Bool)
   | q + 1 => onWorkspace (Database N) (gates (q + 1)).toLinearEquiv.toLinearMap
       (liftedQuery Aux encode (marked q) (run encode marked gates φ q))
 
-/-- Every compressed prefix preserves the initial vector's norm. -/
+/-- Every query prefix preserves the initial norm. -/
 theorem run_norm (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -126,8 +125,8 @@ theorem run_normalized (encode : Encoding N w) (marked : ℕ → Bool)
     ‖run encode marked gates φ q‖ = 1 := by
   rw [run_norm, hφ]
 
-/-- The concrete `pC P pC` execution, including arbitrary interleaving workspace
-unitaries and mixed ordinary/marked modes, has database degree at most `q`. -/
+/-- After `q` queries, the database has support only on sizes at most `q`, including when the
+execution mixes ordinary and marked queries. -/
 theorem run_supported (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -146,7 +145,7 @@ theorem run_supported_min (encode : Encoding N w) (marked : ℕ → Bool)
     BlockSupport.Supported (min q N) (run encode marked gates φ q) :=
   supported_min (run_supported encode marked gates φ q)
 
-/-- The algorithm's actual final workspace reduction, tracing out all databases. -/
+/-- The workspace state after tracing out the database register. -/
 def finalReduced (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -184,7 +183,7 @@ theorem finalReduced_trace (encode : Encoding N w) (marked : ℕ → Bool)
     Matrix.trace (finalReduced encode marked gates φ q) = ((‖φ‖ ^ 2 : ℝ) : ℂ) := by
   rw [finalReduced, ExactFinalState.trace_reduced, run_norm]
 
-/-- Every normalized actual compressed execution produces a genuine density matrix. -/
+/-- The final workspace state is a density matrix when the initial state is normalized. -/
 theorem finalReduced_trace_one (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))

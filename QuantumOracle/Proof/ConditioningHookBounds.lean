@@ -2,13 +2,11 @@ import QuantumOracle.Proof.ConditioningFirstRowBounds
 import QuantumOracle.Proof.HookRatioProducts
 
 /-!
-# Numerical conditioning bounds from actual column-product eigenvalues
+# Conditioning bounds from column products
 
-Both actual conditioning overlap formulas now imply the manuscript constant
-when their full and residual Gram eigenvalues are the column products of an
-actual Young diagram and its actual corner removal. Harmonic membership and
-these Gram equations remain explicit premises. This does not supply their
-representation-theoretic identification or a decomposition of arbitrary inputs.
+When the Gram eigenvalues for a diagram and its corner deletion equal their column
+products, the bounds on those products give numerical conditioning bounds in both
+branching cases.
 -/
 
 noncomputable section
@@ -18,7 +16,7 @@ namespace QuantumOracle.ConditioningHookBounds
 open PermutationExtensions HarmonicLayers
 open AtlasKnownTheorems.HookLengthFormula HookRatioBounds HookRatioProducts
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 private theorem error_le_of_sq_deficit {e m a b D : ℝ}
     (he : 0 ≤ e) (hm : 0 ≤ m) (ha : 0 < a) (hb : 0 < b) (hD : 0 < D)
@@ -46,8 +44,8 @@ private theorem error_le_of_sq_deficit {e m a b D : ℝ}
 
 variable {N : ℕ}
 
-/-- The equal-degree branch has the sharp uniform conditioning constant once
-the actual two Gram equations are evaluated by the diagram's row products. -/
+/-- In the equal-degree branch, the row-product formulas for the two eigenvalues give
+the uniform conditioning bound. -/
 theorem firstRow_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     (hrange : 4 * θ.card ≤ N + 1)
     {h : EuclideanSpace ℂ (Perm (N + 1))}
@@ -58,7 +56,7 @@ theorem firstRow_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     (hresidual : ∀ y, GramFiltration.gram N θ.card (ResidualAdjoint.restrict x y h) =
       (normalizedRowProduct (N + 1 - θ.card - 1) θ : ℂ) •
         ResidualAdjoint.restrict x y h) :
-    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h)‖ ≤
+    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.isometry (N + 1) h)‖ ≤
       (2 / Real.sqrt (N + 1 : ℕ)) * ‖h‖ := by
   by_cases hz : h = 0
   · simp only [hz, map_zero, sub_self, norm_zero, mul_zero, le_refl]
@@ -69,14 +67,14 @@ theorem firstRow_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     normalizedRowProduct_pos _ θ (by omega)
   have hratio := (ConditioningFirstRowBounds.sqrt_ratio_pos_le_one x hh hz hres
     _ _ hp hpr hfull hresidual).2
-  have hsq := ConditioningFirstRowBounds.norm_pC_candidate_sub_J_sq x hh hres
+  have hsq := ConditioningFirstRowBounds.norm_pC_isometry_sub_J_sq x hh hres
     _ _ hp hpr hfull hresidual
   rw [norm_sub_rev] at hsq
   exact error_le_of_sq_deficit (norm_nonneg _) (norm_nonneg h) hp hpr
     (by positivity) hratio hsq (firstRow_quotient_deficit_le_two_div θ (Nat.succ_pos N) hrange)
 
-/-- Actual tail-corner deletion supplies the other branch's numerical bound;
-the lower residual degree is the actual size of the deleted diagram. -/
+/-- For a tail-corner deletion, the residual degree is the size of the smaller tail, and
+the tail-product inequality bounds the error. -/
 theorem tailCorner_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     (c : CornerCells θ) (hrange : 4 * θ.card ≤ N + 1)
     {h : EuclideanSpace ℂ (Perm (N + 1))}
@@ -88,7 +86,7 @@ theorem tailCorner_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
         (ResidualAdjoint.restrict x y h) =
       (normalizedRowProduct (N + 1 - θ.card) (eraseCorner θ c.1 c.2) : ℂ) •
         ResidualAdjoint.restrict x y h) :
-    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h)‖ ≤
+    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.isometry (N + 1) h)‖ ≤
       (2 / Real.sqrt (N + 1 : ℕ)) * ‖h‖ := by
   by_cases hz : h = 0
   · simp only [hz, map_zero, sub_self, norm_zero, mul_zero, le_refl]
@@ -105,7 +103,7 @@ theorem tailCorner_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     simpa only [hcard] using hfull
   have hratio := (ConditioningSpectrum.sqrt_ratio_pos_le_one x hh' hz hres
     _ _ hp hpr hf' hresidual).2
-  have hsq := ConditioningSpectrum.norm_pC_candidate_sub_J_sq x hh' hres
+  have hsq := ConditioningSpectrum.norm_pC_isometry_sub_J_sq x hh' hres
     _ _ hp hpr hf' hresidual
   rw [norm_sub_rev] at hsq
   exact error_le_of_sq_deficit (norm_nonneg _) (norm_nonneg h) hpr hp

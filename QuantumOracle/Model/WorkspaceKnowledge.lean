@@ -3,9 +3,9 @@ import QuantumOracle.Model.BlockOperator
 /-!
 # Oracle subspaces in the presence of a workspace
 
-Membership is imposed on every workspace slice of the actual joint vector.
-An arbitrary oracle-independent linear operation on the workspace preserves
-this property, including coherent superpositions across the workspace basis.
+A joint state is supported on an oracle subspace if every workspace slice lies in that
+subspace. Acting on the workspace alone takes linear combinations of these slices and
+preserves this property.
 -/
 
 noncomputable section
@@ -80,7 +80,7 @@ theorem supported_mono {K L : Submodule ℂ (EuclideanSpace ℂ O)}
     (hKL : K ≤ L) {ψ : EuclideanSpace ℂ (A × O)} (hψ : Supported K ψ) :
     Supported L ψ := fun a => hKL (hψ a)
 
-/-- Apply `U` to the workspace at each unchanged oracle coordinate. -/
+/-- Apply `U` to the workspace at each oracle coordinate. -/
 def onWorkspace (O : Type*) [Fintype O]
     (U : EuclideanSpace ℂ A →ₗ[ℂ] EuclideanSpace ℂ A) :
     EuclideanSpace ℂ (A × O) →ₗ[ℂ] EuclideanSpace ℂ (A × O) where
@@ -135,7 +135,7 @@ theorem supported_onWorkspace (K : Submodule ℂ (EuclideanSpace ℂ O))
   rw [slice_onWorkspace]
   exact K.sum_mem fun b _ => K.smul_mem _ (hψ b)
 
-/-- Actual product of a workspace vector and an oracle vector. -/
+/-- The product of a workspace vector and an oracle vector. -/
 def productState (w : EuclideanSpace ℂ A) (v : EuclideanSpace ℂ O) :
     EuclideanSpace ℂ (A × O) := WithLp.toLp 2 (fun p => w p.1 * v p.2)
 
@@ -158,7 +158,7 @@ theorem supported_productState (K : Submodule ℂ (EuclideanSpace ℂ O))
   rw [slice_productState]
   exact K.smul_mem _ hv
 
-/-- The same workspace operation, bundled with its genuine isometry. -/
+/-- The workspace operation as a linear isometry. -/
 def onWorkspaceIsometry (O : Type*) [Fintype O]
     (U : EuclideanSpace ℂ A ≃ₗᵢ[ℂ] EuclideanSpace ℂ A) :
     EuclideanSpace ℂ (A × O) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (A × O) :=

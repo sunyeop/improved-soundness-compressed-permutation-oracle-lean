@@ -3,12 +3,10 @@ import Mathlib.Analysis.Normed.Operator.LinearIsometry
 import QuantumOracle.Proof.Hybrid
 
 /-!
-# Comparing two complex linear isometries from a scalar overlap
+# Comparing isometries by their overlap
 
-This file proves the norm identity used in manuscript §3.4 from linear-isometry
-data and a pointwise inner-product overlap. The identity is derived rather than
-assumed. The overlap hypothesis itself remains explicit: this file does not
-construct `D_x`, `pC_x`, or their representation-theoretic overlap coefficients.
+For two isometries on the same input, expanding the squared norm of their difference
+expresses it in terms of their inner product.
 -/
 
 namespace QuantumOracle
@@ -36,9 +34,8 @@ theorem isometry_norm_sub_sq_of_scalar_overlap
   simpa only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
     mul_zero, sub_zero] using congrArg Complex.re hoverlap
 
-/-- The pointwise conditioning constant from two actual linear-isometry values.
-Only the scalar overlap and its defect bound are conditional here; the squared
-norm identity is proved from the isometry structure, not a further assumption. -/
+/-- If the overlap of the two isometric images is a scalar multiple of the input's
+squared norm, the scalar deficit bounds their distance. -/
 theorem conditional_isometry_error_le_of_overlap
     (D P : E →ₗᵢ[ℂ] F) (h : E) (hunit : ‖h‖ = 1)
     (c : ℝ) (N : ℕ) (hN : 0 < N)

@@ -1,4 +1,4 @@
-# Reproducible standalone Windows setup; all downloaded files remain in lean/.
+# Install the pinned Lean toolchain and Mathlib cache in this checkout.
 $ErrorActionPreference = 'Stop'
 $toolchain = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'toolchain-windows.json') -Raw | ConvertFrom-Json
 $toolchainSpec = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'lean-toolchain') -Raw).Trim()

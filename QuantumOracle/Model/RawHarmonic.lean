@@ -4,12 +4,11 @@ import QuantumOracle.Model.LevelEmbedding
 import QuantumOracle.Model.CompressionCancellation
 
 /-!
-# Unnormalized harmonic-layer images in the actual database space
+# The unnormalized embedding on a knowledge layer
 
-The concrete extension adjoint is embedded by zero padding into its physical
-database level. Its coefficients and cancellation are proved directly. This
-map is injective on the corresponding knowledge space, but is not asserted to
-be an isometry or to equal the manuscript's spectrally normalized W.
+Apply the adjoint completion map at the chosen size and extend the result by zero to the
+database register. The map is injective on the corresponding knowledge space, and the
+fresh-extension amplitudes of a vector in its orthogonal layer sum to zero.
 -/
 
 noncomputable section
@@ -21,7 +20,7 @@ open scoped BigOperators InnerProductSpace
 
 variable {N t : ℕ}
 
-/-- The actual extension adjoint, placed at its exact physical database size. -/
+/-- Apply the adjoint completion map and extend the result by zero outside its database size. -/
 def raw (N t : ℕ) :
     EuclideanSpace ℂ (Perm N) →ₗ[ℂ] Compression.State N :=
   (LevelEmbedding.embed N t).toLinearMap.comp (T N t).adjoint
@@ -47,13 +46,12 @@ theorem raw_eq_zero_iff_of_mem (h : EuclideanSpace ℂ (Perm N))
     AdjointCoefficients.adjoint_eq_zero_iff_of_mem h hh]
   exact (LevelEmbedding.embed N t).injective
 
-/-- Physical images of distinct database levels are mutually orthogonal. -/
+/-- Images at different database sizes are orthogonal. -/
 theorem inner_raw_of_ne {s t : ℕ} (hst : s ≠ t)
     (h k : EuclideanSpace ℂ (Perm N)) : ⟪raw N s h, raw N t k⟫_ℂ = 0 :=
   LevelEmbedding.inner_embed_of_ne hst _ _
 
-/-- Every actual orthogonal knowledge layer gives cancelling physical
-database coefficients, including the degree-zero boundary. -/
+/-- The fresh-extension amplitudes sum to zero for states in an orthogonal knowledge layer. -/
 theorem raw_cancels (x : Fin N) (h : EuclideanSpace ℂ (Perm N))
     (hh : h ∈ HarmonicLayers.H N t) :
     CompressionCancellation.Cancels x (raw N t h) := by
@@ -76,7 +74,7 @@ theorem raw_cancels (x : Fin N) (h : EuclideanSpace ℂ (Perm N))
     apply raw_apply_of_ne
     rwa [Database.set_size_of_fresh J.val x y.val J.property y.property]
 
-/-- Actual compression fixes the already-defined part of each raw harmonic layer. -/
+/-- Compression fixes the part of each layer image supported on databases defined at x. -/
 theorem pC_definedPart_raw (x : Fin N) (h : EuclideanSpace ℂ (Perm N))
     (hh : h ∈ HarmonicLayers.H N t) :
     Compression.pC x (CompressionCancellation.definedPart x (raw N t h)) =
@@ -88,7 +86,8 @@ theorem pC_raw_apply_base (x : Fin N) (h : EuclideanSpace ℂ (Perm N))
     Compression.pC x (raw N t h) J.val = 0 :=
   CompressionCancellation.pC_apply_base x _ (raw_cancels x h hh) J
 
-/-- The exact physical fresh-extension formula, with its actual cardinal normalization. -/
+/-- After compression, the amplitude at a fresh extension includes a uniform contribution from
+its base database. -/
 theorem pC_raw_apply_extension (x : Fin N) (h : EuclideanSpace ℂ (Perm N))
     (hh : h ∈ HarmonicLayers.H N t) (J : Base x) (y : Fresh J.val) :
     Compression.pC x (raw N t h) (J.val.set x y.val) =
@@ -97,7 +96,7 @@ theorem pC_raw_apply_extension (x : Fin N) (h : EuclideanSpace ℂ (Perm N))
   simpa only [UniformState.amplitude, card_fresh, Complex.ofReal_inv] using
     CompressionCancellation.pC_apply_extension x _ (raw_cancels x h hh) J y
 
-/-- Cancellation removes the potentially lower database-size component. -/
+/-- After compression, the level-t image is supported on databases of sizes t and t + 1. -/
 theorem pC_raw_supported_two_levels (x : Fin N) (h : EuclideanSpace ℂ (Perm N))
     (hh : h ∈ HarmonicLayers.H N t) (I : Database N)
     (ht : I.size ≠ t) (ht' : I.size ≠ t + 1) :
@@ -117,7 +116,7 @@ theorem pC_raw_supported_two_levels (x : Fin N) (h : EuclideanSpace ℂ (Perm N)
         heq]
     rw [raw_apply_of_ne N t h _ hbase, zero_mul, zero_add]
 
-/-- The unnormalized degree-zero map already has the exact initialization identity. -/
+/-- The degree-zero map sends the uniform permutation state to the empty database. -/
 theorem raw_zero_uniform (N : ℕ) :
     raw N 0 (ConsistentState.vector Database.empty) =
       EuclideanSpace.single (Database.empty : Database N) 1 := by

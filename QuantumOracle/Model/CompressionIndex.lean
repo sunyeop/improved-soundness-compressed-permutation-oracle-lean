@@ -4,12 +4,10 @@ import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Sigma
 
 /-!
-# Actual database indexing for compression blocks
+# Indexing compression blocks by deletion
 
-For a fixed query input `x`, a compression block consists of its base database
-`J`, with `x` undefined, and one additional basis vector for each unused output
-of `J`. The equivalence below is proved from the actual partial-injective graph
-definition of `Database`; it introduces no assumptions about the oracle.
+For fixed `x`, deleting the entry at `x` gives the base database `J`. Each block consists
+of `J` and one extension for each output outside the image of `J`.
 -/
 
 namespace QuantumOracle.CompressionIndex
@@ -19,7 +17,7 @@ variable {N : ℕ}
 /-- A base database for compression at input `x`. -/
 abbrev Base (x : Fin N) := {J : Database N // x ∉ J.domain}
 
-/-- Unused output values of an actual partial-injective database. -/
+/-- Output values outside the image of the base database. -/
 abbrev Fresh (J : Database N) := {y : Fin N // y ∉ J.image}
 
 noncomputable instance baseFintype (x : Fin N) : Fintype (Base x) :=
@@ -28,7 +26,7 @@ noncomputable instance baseFintype (x : Fin N) : Fintype (Base x) :=
 noncomputable instance freshFintype (J : Database N) : Fintype (Fresh J) :=
   Fintype.ofFinite _
 
-/-- One undefined basis vector, followed by one vector for each fresh output. -/
+/-- Index the base by `none` and an extension by its fresh output. -/
 abbrev Index (x : Fin N) := Σ J : Base x, Option (Fresh J.val)
 
 theorem card_fresh (J : Database N) :
@@ -51,7 +49,7 @@ theorem fresh_card_pos {x : Fin N} (J : Base x) :
 theorem fresh_nonempty {x : Fin N} (J : Base x) : Nonempty (Fresh J.val) :=
   Fintype.card_pos_iff.mp (fresh_card_pos J)
 
-/-- Interpret block coordinates as actual databases. -/
+/-- Recover a database from its block coordinates. -/
 def decode (x : Fin N) : Index x → Database N
   | ⟨J, none⟩ => J.val
   | ⟨J, some y⟩ => J.val.set x y.val
@@ -105,7 +103,7 @@ theorem decode_surjective (x : Fin N) : Function.Surjective (decode x) := by
   · refine ⟨⟨J, none⟩, ?_⟩
     exact Database.erase_eq_self_of_undefined I x hx
 
-/-- The genuine database basis is partitioned into its compression blocks. -/
+/-- The database basis is partitioned by the result of deleting the entry at `x`. -/
 noncomputable def databaseEquiv (x : Fin N) : Database N ≃ Index x :=
   (Equiv.ofBijective (decode x) ⟨decode_injective x, decode_surjective x⟩).symm
 
@@ -118,14 +116,14 @@ noncomputable def databaseEquiv (x : Fin N) : Database N ≃ Index x :=
 @[simp] theorem databaseEquiv_symm_some (x : Fin N) (J : Base x)
     (y : Fresh J.val) : (databaseEquiv x).symm ⟨J, some y⟩ = J.val.set x y.val := rfl
 
-/-- The first coordinate is exactly deletion at `x`. -/
+/-- The block index of a database is its deletion at `x`. -/
 @[simp] theorem databaseEquiv_base (x : Fin N) (I : Database N) :
     (databaseEquiv x I).1.val = I.erase x := by
   have h := erase_decode x (databaseEquiv x I)
   rw [← databaseEquiv_symm_apply, Equiv.symm_apply_apply] at h
   exact h.symm
 
-/-- The optional fresh value is exactly the actual database lookup. -/
+/-- The coordinate within the block is the result of looking up `x`. -/
 @[simp] theorem databaseEquiv_lookup (x : Fin N) (I : Database N) :
     (databaseEquiv x I).2.map Subtype.val = I.lookup x := by
   have h := lookup_decode x (databaseEquiv x I)

@@ -3,13 +3,10 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Fintype.Perm
 
 /-!
-# Actual finite query operators
+# Finite query operators
 
-Basis permutations are lifted to complex Hilbert-space linear isometry
-equivalences. This covers extended database lookup and exact permutation
-queries, including arbitrary answer-register values, inverse direction,
-marked answers, and coherent controls. It does not construct `pC`, `cpO`,
-`W`, `J`, or `D`, or prove any comparison estimate between the experiments.
+Lifting the basis permutations to linear isometries gives ordinary and marked database
+lookup, forward and inverse permutation queries, and their controlled versions.
 -/
 
 noncomputable section
@@ -43,7 +40,7 @@ section DatabaseLookup
 
 variable {N w : ℕ}
 
-/-- Ordinary extended database lookup `P_x`, as a genuine Hilbert-space map. -/
+/-- Database lookup at x acts on the answer and database registers. -/
 def ordinaryLookup (encode : Encoding N w) (x : Fin N) :
     EuclideanSpace ℂ (Bits w × Database N) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Bits w × Database N) :=
@@ -109,7 +106,7 @@ section ExactQuery
 
 variable {N w : ℕ}
 
-/-- `false` is the forward direction; `true` is inverse. -/
+/-- The direction bit is false for forward queries and true for inverse queries. -/
 def permutationAnswer (inverse : Bool) (π : Equiv.Perm (Fin N)) (x : Fin N) : Fin N :=
   if inverse then π.symm x else π x
 
@@ -118,7 +115,8 @@ def exactOrdinaryBasis (encode : Encoding N w) (inverse : Bool) (x : Fin N) :
     Equiv.Perm (Bits w × Equiv.Perm (Fin N)) :=
   registerBasis (fun π => xorPerm (encode (permutationAnswer inverse π x)))
 
-/-- The exact permutation oracle always supplies a defined marked answer. -/
+/-- A marked permutation query flips the marker and XORs the encoded permutation value into the
+answer register. -/
 def exactMarkedBasis (encode : Encoding N w) (inverse : Bool) (x : Fin N) :
     Equiv.Perm ((Bool × Bits w) × Equiv.Perm (Fin N)) :=
   registerBasis (fun π => Equiv.prodCongr (bitXorPerm true)
@@ -159,7 +157,7 @@ end ExactQuery
 
 section CoherentControl
 
-/-- A coherent control qubit: both branches are present in one linear map. -/
+/-- Coherent control by a qubit. -/
 def controlled {Y : Type*} [Fintype Y] (e : Equiv.Perm Y) :
     EuclideanSpace ℂ (Bool × Y) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Bool × Y) :=
   linearLift (BasisLookup.controlled e)

@@ -2,13 +2,11 @@ import QuantumOracle.Proof.ResidualAdjoint
 import QuantumOracle.Proof.KernelEquivariance
 
 /-!
-# Actual stabilizer equivariance of answer restriction
+# Answer restriction under stabilizer actions
 
-The complementary permutation group embeds by fixing the removed point.
-Restricting an actual answer sector intertwines both actual input and output
-stabilizer actions with the ordinary residual relabeling actions. This provides
-the concrete operator identity needed for representation-theoretic branching;
-it does not assume or choose a Specht decomposition.
+After removing a point, the remaining permutations embed as its stabilizer. Restriction
+to an answer intertwines the input and output stabilizer actions with the corresponding
+residual relabelings.
 -/
 
 noncomputable section
@@ -19,7 +17,7 @@ open PermutationExtensions ResidualPermutation KernelEquivariance
 
 variable {N : ℕ}
 
-/-- Embed the actual residual group as permutations fixing the chosen point. -/
+/-- Embed the residual group as permutations fixing the chosen point. -/
 def stabilizerEmbed (x : Fin (N + 1)) : Perm N →* Perm (N + 1) where
   toFun := insert x x
   map_one' := by
@@ -48,7 +46,7 @@ def stabilizerEmbed (x : Fin (N + 1)) : Perm N →* Perm (N + 1) where
 theorem stabilizerEmbed_injective (x : Fin (N + 1)) :
     Function.Injective (stabilizerEmbed x) := insert_injective x x
 
-/-- The actual embedded group has exactly the full point stabilizer as range. -/
+/-- The image of the embedding is the full stabilizer of the selected point. -/
 theorem mem_range_stabilizerEmbed (x : Fin (N + 1)) (π : Perm (N + 1)) :
     π ∈ Set.range (stabilizerEmbed x) ↔ π x = x := by
   constructor
@@ -57,7 +55,7 @@ theorem mem_range_stabilizerEmbed (x : Fin (N + 1)) (π : Perm (N + 1)) :
   · intro hπ
     exact ⟨remove x x ⟨π, hπ⟩, insert_remove x x ⟨π, hπ⟩⟩
 
-/-- Inserting a fixed edge respects both stabilizer relabelings on the nose. -/
+/-- Inserting a fixed pair commutes with both stabilizer relabelings. -/
 theorem insert_relabel (x y : Fin (N + 1)) (α β σ : Perm N) :
     insert x y (relabelPerm α β σ) =
       relabelPerm (stabilizerEmbed x α) (stabilizerEmbed y β) (insert x y σ) := by
@@ -74,8 +72,8 @@ theorem insert_relabel (x y : Fin (N + 1)) (α β σ : Perm N) :
     simp only [insert_succAbove, stabilizerEmbed_succAbove]
     rfl
 
-/-- The actual answer restriction is equivariant for both point stabilizers,
-including every answer and the empty residual domain. -/
+/-- The answer restriction is equivariant for both point stabilizers, including every
+answer and the empty residual domain. -/
 theorem restrict_relabel (x y : Fin (N + 1)) (α β : Perm N)
     (h : EuclideanSpace ℂ (Perm (N + 1))) :
     ResidualAdjoint.restrict x y

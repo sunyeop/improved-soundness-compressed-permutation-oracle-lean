@@ -1,11 +1,10 @@
 import QuantumOracle.Model.Compression
 
 /-!
-# The action of actual compression on database basis states
+# Compression on database basis states
 
-The local swap is embedded in the physical database Hilbert space. This proves
-the unconditional basis action of the global `pC_x`, including the normalized
-sum of all fresh one-edge extensions.
+Embedding each local swap in the database Hilbert space gives the action of `pC_x` on a base
+state and on the uniform superposition of its extensions.
 -/
 
 noncomputable section
@@ -21,7 +20,7 @@ private theorem sum_apply {ι α : Type*} [Fintype ι] [Fintype α]
     (v : ι → EuclideanSpace ℂ α) (a : α) : (∑ i, v i) a = ∑ i, v i a :=
   map_sum (PiLp.projₗ 2 (𝕜 := ℂ) (fun _ : α => ℂ) a) v Finset.univ
 
-/-- Embed one orthogonal compression block into the actual database space. -/
+/-- Embed a compression block in the database Hilbert space. -/
 def embedBlock (x : Fin N) (J : Base x)
     (v : EuclideanSpace ℂ (Option (Fresh J.val))) : State N := by
   classical
@@ -47,14 +46,14 @@ def embedBlock (x : Fin N) (J : Base x)
   ext o
   simp [BlockOperator.restrict, Sigma.uncurry, Pi.single_eq_of_ne h]
 
-/-- Equality can be checked in every physical compression block. -/
+/-- Two database vectors are equal if they agree in each compression block. -/
 theorem state_ext_coordinates (x : Fin N) {ψ φ : State N}
     (h : ∀ J, coordinates x ψ J = coordinates x φ J) : ψ = φ := by
   ext I
   obtain ⟨⟨J, o⟩, rfl⟩ := decode_surjective x I
   exact congrArg (fun v : EuclideanSpace ℂ (Option (Fresh J.val)) => v o) (h J)
 
-/-- The global compression intertwines the actual embedding and local swap. -/
+/-- Compressing after embedding a block agrees with embedding after its local swap. -/
 theorem pC_embedBlock (x : Fin N) (J : Base x)
     (v : EuclideanSpace ℂ (Option (Fresh J.val))) :
     pC x (embedBlock x J v) =
@@ -67,7 +66,7 @@ theorem pC_embedBlock (x : Fin N) (J : Base x)
     simp
   · simp [coordinates_embedBlock_other, h]
 
-/-- A physical database basis vector. -/
+/-- A database basis vector. -/
 def ket (I : Database N) : State N := by
   classical
   exact EuclideanSpace.single I 1
@@ -117,11 +116,11 @@ theorem embedBlock_sum {ι : Type*} [Fintype ι] (x : Fin N) (J : Base x)
     simp
   · simp [coordinates_embedBlock_other, h]
 
-/-- The actual uniform superposition of the fresh extensions of `J`. -/
+/-- The uniform superposition of fresh extensions of `J` at `x`. -/
 def plusState (x : Fin N) (J : Base x) : State N :=
   embedBlock x J (UniformState.extensionUniform (Fresh J.val))
 
-/-- In database coordinates this is exactly the normalized fresh extension sum. -/
+/-- Express the uniform extension state in database coordinates. -/
 theorem plusState_eq_sum (x : Fin N) (J : Base x) :
     plusState x J = ∑ y : Fresh J.val,
       EuclideanSpace.single (J.val.set x y.val) (UniformState.amplitude (Fresh J.val) : ℂ) := by
@@ -136,7 +135,7 @@ theorem plusState_eq_sum (x : Fin N) (J : Base x) :
   intro y _
   exact embedBlock_single x J (some y) _
 
-/-- The displayed normalized ket sum from the manuscript. -/
+/-- Expand the uniform extension state as a normalized sum of basis vectors. -/
 theorem plusState_eq_smul_sum (x : Fin N) (J : Base x) :
     plusState x J = (UniformState.amplitude (Fresh J.val) : ℂ) •
       ∑ y : Fresh J.val, ket (J.val.set x y.val) := by
@@ -149,21 +148,21 @@ theorem plusState_eq_smul_sum (x : Fin N) (J : Base x) :
   intro y _
   simp [ket, mul_ite]
 
-/-- The normalization coefficient uses the actual number `N - |J|` of fresh outputs. -/
+/-- There are `N - |J|` fresh outputs in the normalization factor. -/
 theorem plusState_eq_manuscript (x : Fin N) (J : Base x) :
     plusState x J = ((Real.sqrt ((N - J.val.size : ℕ) : ℝ))⁻¹ : ℂ) •
       ∑ y : Fresh J.val, ket (J.val.set x y.val) := by
   rw [plusState_eq_smul_sum, UniformState.amplitude, card_fresh]
   simp only [Complex.ofReal_inv]
 
-/-- Actual compression sends the basis state `|J⟩` to `|+_{J,x}⟩`. -/
+/-- Compression sends the base state `|J⟩` to the uniform extension state. -/
 @[simp] theorem pC_ket_base (x : Fin N) (J : Base x) :
     pC x (ket J.val) = plusState x J := by
   letI := fresh_nonempty J
   rw [← embedBlock_empty x J, pC_embedBlock, CompressionBlock.compression_empty]
   rfl
 
-/-- Actual compression sends `|+_{J,x}⟩` back to `|J⟩`. -/
+/-- Compression sends the uniform extension state back to `|J⟩`. -/
 @[simp] theorem pC_plusState (x : Fin N) (J : Base x) :
     pC x (plusState x J) = ket J.val := by
   rw [← pC_ket_base x J, pC_involutive]
@@ -172,8 +171,7 @@ theorem plusState_eq_manuscript (x : Fin N) (J : Base x) :
   rw [← pC_ket_base x J, (pC x).norm_map]
   simp [ket]
 
-/-- Every vector in the common orthogonal complement of the exchanged pair
-is fixed, after embedding in the actual database space. -/
+/-- Compression fixes the embedded orthogonal complement of the two exchanged states. -/
 theorem pC_embedBlock_fixed (x : Fin N) (J : Base x)
     (v : EuclideanSpace ℂ (Option (Fresh J.val)))
     (he : ⟪UniformState.emptyKet (Fresh J.val), v⟫_ℂ = 0)

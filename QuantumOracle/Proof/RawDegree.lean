@@ -2,11 +2,11 @@ import QuantumOracle.Model.RawEmbedding
 import QuantumOracle.Proof.HarmonicGram
 
 /-!
-# Degree blocks of the actual assembled extension map
+# Harmonic degrees of the raw embedding
 
-The assembled map equals the size-t extension adjoint on the actual harmonic
-degree t. Its domain Gram restricts there to the concrete size-t Gram, and
-commutes with every degree projection. No scalar spectral formula is assumed.
+On harmonic degree `t`, the raw embedding agrees with the size-`t` extension adjoint.
+Its Gram operator restricts to the size-`t` Gram operator on that degree and commutes
+with every degree projection.
 -/
 
 noncomputable section
@@ -44,7 +44,7 @@ theorem total_of_mem_H_of_le {N t : ℕ} (ht : t ≤ N)
       change raw N t ((H N t).starProjection h) = _
       rw [(H N t).starProjection_eq_self_iff.mpr hh]
 
-/-- Every actual degree is sent to its own physical raw database level. -/
+/-- The raw embedding maps harmonic degree `t` to databases of size `t`. -/
 theorem total_of_mem_H {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) : total N h = raw N t h := by
   by_cases ht : t ≤ N
@@ -80,7 +80,8 @@ theorem total_adjoint_raw {N t : ℕ} (ht : t ≤ N)
       change ⟪raw N t h, raw N t ((H N t).starProjection k)⟫_ℂ = _
       rw [inner_raw_same, ← (H N t).inner_starProjection_left_eq_right]
 
-/-- The actual assembled domain Gram has exactly the size-t Gram on degree t. -/
+/-- On harmonic degree `t`, the Gram operator of the raw embedding agrees with the
+size-`t` Gram operator. -/
 theorem total_adjoint_total_of_mem_H {N t : ℕ}
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ H N t) :
     (total N).adjoint (total N h) = gram N t h := by
@@ -91,7 +92,7 @@ theorem total_adjoint_total_of_mem_H {N t : ℕ}
       simpa only [H_eq_bot_of_gt (Nat.lt_of_not_ge ht), Submodule.mem_bot] using hh
     rw [hz, map_zero, map_zero, map_zero]
 
-/-- The domain Gram of the actual assembled map. -/
+/-- The domain Gram of the assembled map. -/
 def domainGram (N : ℕ) :
     EuclideanSpace ℂ (Perm N) →ₗ[ℂ] EuclideanSpace ℂ (Perm N) :=
   (total N).adjoint.comp (total N)
@@ -123,7 +124,7 @@ theorem domainGram_projection (N t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     rw [← map_sub, domainGram_isSymmetric N]
     exact (H N t).starProjection_inner_eq_zero h _ (domainGram_mem_H hk)
 
-/-- The actual domain Gram commutes with every exact harmonic degree projection. -/
+/-- The domain Gram commutes with every exact harmonic degree projection. -/
 theorem domainGram_commutes_projection (N t : ℕ) :
     (domainGram N).comp (H N t).starProjection.toLinearMap =
       (H N t).starProjection.toLinearMap.comp (domainGram N) := by

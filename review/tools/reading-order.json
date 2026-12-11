@@ -1,7 +1,7 @@
 [
   {
     "title": "States, partial traces, and common purifications",
-    "description": "These definitions give coordinate representations of state vectors and density matrices, the partial-trace sum, and a common-purification type requiring normalization and the specified reduced states.",
+    "description": "A common purification consists of two unit vectors with prescribed reduced states on the output register.",
     "names": [
       "QuantumOracle.PureState", "QuantumOracle.ReducedState",
       "QuantumOracle.reducedState", "QuantumOracle.CommonPurification",
@@ -10,7 +10,7 @@
   },
   {
     "title": "Permutations and databases",
-    "description": "Permutations act on Fin N, and databases are finite graphs of partial injections. Encoding distinguishes distinct answers. Auxiliary lookup and update definitions appear in the complete definition list.",
+    "description": "A database stores a partial injection on Fin N. An encoding assigns a distinct bit string to each permutation point.",
     "names": [
       "QuantumOracle.Database", "QuantumOracle.Database.lookup",
       "QuantumOracle.PermutationExtensions.Perm",
@@ -19,7 +19,7 @@
   },
   {
     "title": "Admissible algorithms and their two executions",
-    "description": "Algorithm specifies finite private memory, an initial state, unitary gates, a query count, and an ordinary/marked query schedule. The exact and compressed executions use the same algorithm data.",
+    "description": "The two oracles run the same algorithm, with its initial state, workspace gates, and schedule of ordinary or marked queries.",
     "names": [
       "QuantumOracle.ExactCoherentQuery.Args",
       "QuantumOracle.ConcreteExperiment.Algorithm",
@@ -31,7 +31,7 @@
   },
   {
     "title": "Query and compression operators",
-    "description": "These definitions specify the exact query's action on basis states, the compression–lookup–compression construction of compressed queries, inverse queries, and coherent control. The complete list also includes the definitions underlying compression and lookup.",
+    "description": "A compressed query decompresses the database, performs the lookup, and compresses the database again. The direction register selects a forward or inverse query.",
     "names": [
       "QuantumOracle.ExactCoherentQuery.argumentBasis",
       "QuantumOracle.ExactCoherentQuery.queryBasis",
@@ -46,7 +46,7 @@
   },
   {
     "title": "Output, discarded registers, and distance quantifiers",
-    "description": "The two executions are partially traced after splitting the workspace into output and discarded registers. Dist takes a supremum over admissible algorithms and, for each algorithm, an infimum over all finite normalized common purifications of the resulting states.",
+    "description": "Tracing out the discarded registers gives the two output states. For each algorithm, Dist takes the infimum over their common purifications. It then takes the supremum over algorithms.",
     "names": [
       "QuantumOracle.OutputExperiment.Algorithm",
       "QuantumOracle.OutputDiscard.discardVector",
@@ -60,18 +60,18 @@
   },
   {
     "title": "The explicit isometry W and the theorem's purification pair",
-    "description": "W is defined by the polar normalization A*(sqrt(A†A))⁻¹, where A combines the extension maps on the harmonic layers. The final outputPurification pairs the exact execution transformed by W with the compressed execution. The implementation supplies the isometry and normalization proofs.",
+    "description": "Polar normalization of the extension map on the harmonic layers gives the isometry W. Applying W to the exact final state yields a purification in the same space as the compressed final state.",
     "names": [
       "QuantumOracle.ExtensionOperator.T", "QuantumOracle.KnowledgeSpace.K",
       "QuantumOracle.HarmonicLayers.H", "QuantumOracle.RawHarmonic.raw",
       "QuantumOracle.RawEmbedding.total", "QuantumOracle.MatrixPolar.gramSqrt",
-      "QuantumOracle.MatrixPolar.normalize", "QuantumOracle.PolarEmbedding.candidate",
+      "QuantumOracle.MatrixPolar.normalize", "QuantumOracle.PolarEmbedding.isometry",
       "QuantumOracle.FiniteSoundnessWitness.outputPurification"
     ]
   },
   {
     "title": "Orthogonal projection on the final output",
-    "description": "project extends an orthogonal projection on the output by the identity on the common ancillary space. The theorem bounds the difference of projected norms, equivalently the difference of square roots of success probabilities.",
+    "description": "The output projection acts as the identity on the ancillary space. The norm of the projected vector is the square root of the acceptance probability.",
     "names": ["QuantumOracle.ProjectorPurification.project"]
   }
 ]

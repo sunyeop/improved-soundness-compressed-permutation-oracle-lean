@@ -1,11 +1,11 @@
 import QuantumOracle.Model.OutputExperiment
 import QuantumOracle.Proof.ConcreteHybrid
 
-/-! # Local comparison bounds for chosen final outputs
+/-!
+# Bounds for the chosen output registers
 
-The model of output experiments is independent of this hybrid argument. Here a
-local query comparison is converted into an operational-distance bound. The
-main proof later supplies the polar comparison and its numerical estimate.
+A bound on the local query error gives a pair of final purifications and hence a bound
+on the output distance.
 -/
 
 noncomputable section
@@ -16,9 +16,8 @@ open PermutationExtensions
 
 variable {N w : ℕ}
 
-/-- The same local comparison controls every chosen final output. This modular
-lemma accepts the comparison map and its error bound; `ImprovedSoundness.soundness`
-discharges these inputs for the actual polar map and proves the numerical bound. -/
+/-- The local query bound holds for every choice of the final output register.
+`ImprovedSoundness.soundness` instantiates it with the polar embedding. -/
 theorem dist_le_of_local_error (encode : BasisLookup.Encoding N w) (hN : 0 < N)
     (W : EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database N))
     (hinit : W (ConsistentState.vector Database.empty) = EuclideanSpace.single Database.empty 1)

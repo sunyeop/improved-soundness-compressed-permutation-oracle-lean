@@ -1,12 +1,11 @@
 import QuantumOracle.Model.ExtensionOperator
 
 /-!
-# Actual oracle knowledge subspaces
+# Oracle knowledge spaces
 
-The manuscript's `K_{N,t}` is the complex span of the normalized states of
-actual size-t databases. These spaces are the ranges of `T_{N,t}`. Their
-nesting below the final level is proved by resolving one fresh input into its
-actual answer sectors, without representation-theoretic assumptions.
+The level-t space is the span of the completion states of size-t databases, or equivalently
+the range of the completion map. These spaces are nested up to level N because each
+completion state resolves into a sum over responses at a fresh input.
 -/
 
 noncomputable section
@@ -18,14 +17,14 @@ open scoped BigOperators
 
 variable {N t : ℕ}
 
-/-- The manuscript's span of size-t consistent-permutation states. -/
+/-- The span of completion states of size-t databases. -/
 def K (N t : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Perm N)) :=
   Submodule.span ℂ (Set.range (fun I : ExtensionOperator.Level N t => vector I.val))
 
 theorem vector_mem (I : Database N) (hI : I.size = t) : vector I ∈ K N t :=
   Submodule.subset_span ⟨⟨I, hI⟩, rfl⟩
 
-/-- The concrete extension operator has exactly the manuscript's oracle space as range. -/
+/-- The range of the completion map is the level-t knowledge space. -/
 theorem range_T (N t : ℕ) : LinearMap.range (ExtensionOperator.T N t) = K N t := by
   classical
   let b := (EuclideanSpace.basisFun (ExtensionOperator.Level N t) ℂ).toBasis
@@ -34,7 +33,8 @@ theorem range_T (N t : ℕ) : LinearMap.range (ExtensionOperator.T N t) = K N t 
   funext I
   exact ExtensionOperator.T_single N t I
 
-/-- Every actual lower-level state resolves into next-level states at a fresh input. -/
+/-- Each completion state at a lower level is a linear combination of next-level completion
+states. -/
 theorem vector_mem_succ (I : Database N) (ht : I.size = t) (hlt : t < N) :
     vector I ∈ K N (t + 1) := by
   classical
@@ -53,7 +53,7 @@ theorem vector_mem_succ (I : Database N) (ht : I.size = t) (hlt : t < N) :
     apply vector_mem
     rw [Database.set_size_of_fresh I x y hx hy, ht]
 
-/-- Nesting stops at `N`: the set of size-(N+1) databases is empty. -/
+/-- The knowledge space at level t lies in the next space for t < N. -/
 theorem le_succ (ht : t < N) : K N t ≤ K N (t + 1) := by
   apply Submodule.span_le.mpr
   rintro _ ⟨I, rfl⟩
@@ -79,7 +79,8 @@ theorem extends_ofPermutation_iff (π σ : Perm N) :
     intro x y hxy
     exact (Database.mem_ofPermutation π x y).mp hxy
 
-/-- At the full database level the consistent state is an ordinary permutation ket. -/
+/-- At level N the completion state of a permutation graph is the corresponding permutation basis
+vector. -/
 theorem vector_ofPermutation (π : Perm N) :
     vector (Database.ofPermutation π) = EuclideanSpace.single π 1 := by
   classical
@@ -120,7 +121,7 @@ theorem vector_empty_mem (N : ℕ) :
     vector (Database.empty : Database N) ∈ K N 0 :=
   vector_mem Database.empty Database.empty_size
 
-/-- Level zero is exactly the line spanned by the uniform permutation state. -/
+/-- Level zero is the line spanned by the uniform permutation state. -/
 theorem zero_eq_span_uniform (N : ℕ) :
     K N 0 = Submodule.span ℂ {UniformState.uniform (Perm N)} := by
   unfold K

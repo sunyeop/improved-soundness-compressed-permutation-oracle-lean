@@ -2,13 +2,11 @@ import QuantumOracle.Proof.ResidualSpectralDecomposition
 import QuantumOracle.Proof.ResidualEquivariance
 
 /-!
-# Residual spectral projection preserves the full Specht type
+# Residual projections preserve the full Specht type
 
-An arbitrary output relabeling transports an actual answer sector to another
-and acts there by an actual residual left translation. Residual isotypic
-projection commutes with that translation. Its transport to the full register
-is therefore a map of regular group-algebra modules, preserving every actual
-full Specht block. No branching or distinct-eigenvalue assumption is supplied.
+An output relabeling sends one answer subspace to another by a residual left
+translation. Residual isotypic projection commutes with this translation, so its action
+on the full register preserves each full Specht component.
 -/
 
 noncomputable section
@@ -41,7 +39,7 @@ theorem outputResidual_insert (β : Perm (N + 1)) (x y : Fin (N + 1)) (σ : Perm
     β * insert x y σ = insert y (β y) (outputResidual β y) * insert x y σ := by rw [hb]
     _ = _ := insert_mul x y (β y) σ (outputResidual β y)
 
-/-- Actual answer restriction transforms by an actual residual left translation. -/
+/-- Answer restriction transforms by a residual left translation. -/
 theorem restrict_relabel_left (β : Perm (N + 1)) (x y : Fin (N + 1))
     (h : EuclideanSpace ℂ (Perm (N + 1))) :
     ResidualAdjoint.restrict x (β y) (relabelOperator (Equiv.refl _) β h) =
@@ -70,7 +68,7 @@ theorem project_relabel_left (x : Fin (N + 1)) (mu : Nat.Partition N)
   rw [restrict_project, restrict_relabel_left, restrict_relabel_left, restrict_project]
   exact SpechtOrthogonal.projection_relabel_left N mu (outputResidual β z) _
 
-/-- Actual residual projection, transported coefficientwise to the full algebra. -/
+/-- Residual projection, transported coefficientwise to the full algebra. -/
 def projectionLinear (x : Fin (N + 1)) (mu : Nat.Partition N) :
     GroupAlgebra (N + 1) →ₗ[ℂ] GroupAlgebra (N + 1) :=
   (equiv (N + 1)).toLinearMap.comp
@@ -90,7 +88,7 @@ theorem projectionLinear_mul_basis (x : Fin (N + 1)) (mu : Nat.Partition N)
     rw [LinearEquiv.apply_symm_apply, equiv_relabel_left, LinearEquiv.apply_symm_apply]
   rw [projectionLinear_apply, he, project_relabel_left, equiv_relabel_left, projectionLinear_apply]
 
-/-- The actual residual projection is a map of full regular modules. -/
+/-- The residual projection is a map of full regular modules. -/
 def projectionAlgebra (x : Fin (N + 1)) (mu : Nat.Partition N) :
     GroupAlgebra (N + 1) →ₗ[GroupAlgebra (N + 1)] GroupAlgebra (N + 1) where
   toFun := projectionLinear x mu
@@ -102,7 +100,7 @@ def projectionAlgebra (x : Fin (N + 1)) (mu : Nat.Partition N) :
     | hadd a c ha hc => rw [add_mul, map_add, ha, hc, add_mul]
     | hsmul c a ha => rw [smul_mul_assoc, map_smul, ha, smul_mul_assoc]
 
-/-- Residual splitting does not mix distinct full-domain Specht types. -/
+/-- Each residual spectral projection preserves the full Specht type. -/
 theorem project_mem_full_space (x : Fin (N + 1)) (mu : Nat.Partition N)
     (la : Nat.Partition (N + 1)) {h : EuclideanSpace ℂ (Perm (N + 1))}
     (hh : h ∈ SpechtIsotypic.space (N + 1) la) :

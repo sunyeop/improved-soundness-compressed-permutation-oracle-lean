@@ -3,12 +3,11 @@ import QuantumOracle.Proof.ConditioningCrossTerms
 import QuantumOracle.Proof.ResidualBranchSupport
 
 /-!
-# Soundness for the actual finite oracle experiments
+# Soundness for finite oracle experiments
 
-The conditioning estimate is assembled from the actual Specht decomposition,
-corner support, and orthogonality of the actual error images. The resulting
-operational theorem quantifies over all algorithms and output decompositions in
-`OutputExperiment.Dist`; no spectral or local-error hypothesis remains.
+Corner support and orthogonality of the errors on distinct Specht components give a
+conditioning bound on the knowledge space. Applying it to the output experiments bounds
+`OutputExperiment.Dist` for all finite algorithms in the model.
 -/
 
 noncomputable section
@@ -17,7 +16,8 @@ namespace QuantumOracle.FiniteSoundness
 
 variable {N w : ℕ}
 
-/-- The actual conditioning discrepancy has the manuscript's uniform bound. -/
+/-- For a domain of size `N + 1`, the conditioning error on the knowledge space is at
+most `2/√(N + 1)` times the input norm when `4 * q ≤ N + 1`. -/
 theorem conditioning_bound (N q : ℕ) (hq : 4 * q ≤ N + 1) :
     ConditioningLocalBound.Bound N q (2 / Real.sqrt (N + 1 : ℕ)) :=
   ConditioningJointBound.bound_of_support_and_error_orthogonality q hq
@@ -33,7 +33,7 @@ theorem dist_le_four_mul_div_sqrt_succ
   ConditioningSoundness.dist_le_four_mul_div_sqrt_of_conditioning_bound
     encode q hq (conditioning_bound N q hq)
 
-/-- The actual worst-case output distance for every positive finite domain. -/
+/-- The worst-case output distance for every positive finite domain. -/
 theorem dist_le_four_mul_div_sqrt
     (encode : BasisLookup.Encoding N w) (hN : 0 < N) (q : ℕ) (hq : 4 * q ≤ N) :
     OutputExperiment.Dist encode q ≤ 4 * (q : ℝ) / Real.sqrt (N : ℝ) := by

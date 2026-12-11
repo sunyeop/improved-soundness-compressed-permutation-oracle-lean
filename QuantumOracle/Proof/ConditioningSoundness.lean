@@ -3,15 +3,11 @@ import QuantumOracle.Proof.CoherentComparison
 import QuantumOracle.Proof.PolarComparison
 
 /-!
-# From a conditioning estimate to the actual output distance
+# From conditioning error to output distance
 
-The sole quantitative premise is a bound for the constructed conditioning
-discrepancy on the actual knowledge space `K N q`. Coherent query controls,
-arbitrary finite private memory, exact-prefix support, normalization, and the
-hybrid argument are all discharged for the actual paired executions.
-
-The numerical conditioning premise is not proved here. In particular the last
-theorem is a conditional reduction, not the completed spectral soundness proof.
+A uniform conditioning bound on `K N q` controls each query on an exact prefix.
+Combining the bounds over coherent query controls and replacing the queries one at a
+time gives the distance between the output experiments.
 -/
 
 noncomputable section
@@ -21,7 +17,7 @@ namespace QuantumOracle.ConditioningSoundness
 open BasisLookup PermutationExtensions WorkspaceKnowledge HiddenIsometry
 open KnowledgeSpace ExactCoherentQuery CoherentComparison ConditioningLocalBound
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N t w : ℕ}
 
@@ -79,7 +75,7 @@ theorem bound_mono {s q : ℕ} {ε : ℝ} (hsq : s ≤ q) (hq : q ≤ N + 1)
   intro x h hh
   exact hbound x h (KnowledgeSpace.mono hsq hq hh)
 
-/-- Only the actual exact prefix is used in each hybrid step. -/
+/-- The local error in a hybrid step is evaluated on the exact prefix. -/
 theorem localError_le (encode : Encoding (N + 1) w)
     (a : ConcreteExperiment.Algorithm (N + 1) w) (j : ℕ)
     (ε : ℝ) (hε : 0 ≤ ε) (hbound : Bound N (j + 1) ε) (hj : j < N + 1) :
@@ -92,7 +88,7 @@ theorem localError_le (encode : Encoding (N + 1) w)
   rw [norm_sub_rev]
   exact he
 
-/-- A single uniform conditioning estimate implies the actual operational bound. -/
+/-- A uniform conditioning bound gives a bound on output distance. -/
 theorem dist_le_of_conditioning_bound (encode : Encoding (N + 1) w)
     (q : ℕ) (hq : q ≤ N + 1) (ε : ℝ) (hε : 0 ≤ ε)
     (hbound : Bound N q ε) :
@@ -104,8 +100,8 @@ theorem dist_le_of_conditioning_bound (encode : Encoding (N + 1) w)
   exact localError_le encode a j ε hε (bound_mono hjq hq hbound)
     (Nat.lt_of_lt_of_le (Nat.lt_of_succ_le hjq) hq)
 
-/-- The manuscript's numerical conclusion follows once its actual conditioning
-estimate has been proved, with the post-query degree bounded by `q`. -/
+/-- The post-query degree is at most `q`, so the conditioning bound on `K N q` gives the
+numerical distance bound. -/
 theorem dist_le_four_mul_div_sqrt_of_conditioning_bound
     (encode : Encoding (N + 1) w) (q : ℕ) (hq : 4 * q ≤ N + 1)
     (hbound : Bound N q (2 / Real.sqrt (N + 1 : ℕ))) :

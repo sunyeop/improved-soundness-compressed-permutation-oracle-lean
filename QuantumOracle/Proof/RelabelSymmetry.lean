@@ -2,11 +2,11 @@ import QuantumOracle.Proof.DatabaseRelabel
 import QuantumOracle.Model.RawEmbedding
 
 /-!
-# Actual relabeling equivariance of knowledge layers and the raw embedding
+# Relabeling the knowledge spaces and the raw embedding
 
-The permutation register uses the existing map `π ↦ β π α⁻¹`, while the
-database register relabels each edge by `(x,y) ↦ (α x, β y)`. Both are actual
-basis permutations. They need not be involutions.
+Relabeling sends a permutation to `β π α⁻¹` and a database pair to `(α x, β y)`. The
+corresponding basis permutations preserve the knowledge spaces and intertwine the raw
+embedding.
 -/
 
 noncomputable section
@@ -26,7 +26,7 @@ variable {N t : ℕ}
   unfold relabelOperator Query.linearLift
   rw [LinearIsometryEquiv.piLpCongrLeft_symm, he]
 
-/-- Actual relabeling sends a consistent state to the relabeled database state. -/
+/-- Relabeling a consistent state gives the consistent state for the relabeled database. -/
 @[simp] theorem oracle_vector (α β : Perm N) (I : Database N) :
     relabelOperator α β (ConsistentState.vector I) =
       ConsistentState.vector (DatabaseRelabel.relabel α β I) := by
@@ -98,7 +98,7 @@ theorem map_H (α β : Perm N) (t : ℕ) :
     rw [oracle_symm_apply]
     exact oracle_mem_H α.symm β.symm h hh
 
-/-- Every actual harmonic-layer projection commutes with input/output relabeling. -/
+/-- Every harmonic-layer projection commutes with input/output relabeling. -/
 theorem oracle_projection (α β : Perm N) (t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     relabelOperator α β ((HarmonicLayers.H N t).starProjection h) =
       (HarmonicLayers.H N t).starProjection (relabelOperator α β h) := by
@@ -108,7 +108,7 @@ theorem oracle_projection (α β : Perm N) (t : ℕ) (h : EuclideanSpace ℂ (Pe
       (relabelOperator α β h) at hp
   simpa only [map_H] using hp
 
-/-- Each actual level adjoint intertwines both actual relabelings. -/
+/-- Each extension adjoint intertwines permutation and database relabeling. -/
 theorem raw_intertwines (α β : Perm N) (t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     RawHarmonic.raw N t (relabelOperator α β h) =
       DatabaseRelabel.operator α β (RawHarmonic.raw N t h) := by
@@ -124,7 +124,7 @@ theorem raw_intertwines (α β : Perm N) (t : ℕ) (h : EuclideanSpace ℂ (Perm
   · rw [RawHarmonic.raw_apply_of_ne N t _ _ (by simpa only [DatabaseRelabel.relabel_size] using hJ),
       RawHarmonic.raw_apply_of_ne N t _ J hJ]
 
-/-- The full actual raw assembly intertwines simultaneous input/output relabeling. -/
+/-- The raw embedding intertwines simultaneous input and output relabeling. -/
 theorem total_intertwines (α β : Perm N) (h : EuclideanSpace ℂ (Perm N)) :
     RawEmbedding.total N (relabelOperator α β h) =
       DatabaseRelabel.operator α β (RawEmbedding.total N h) := by

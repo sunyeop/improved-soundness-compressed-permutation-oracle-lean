@@ -1,12 +1,11 @@
 import QuantumOracle.Model.CompressionAction
 
 /-!
-# The actual compression action on cancelling database amplitudes
+# Compression when extension amplitudes sum to zero
 
-If every fresh-extension sum vanishes, compression fixes the part that already
-defines the queried input. The undefined part is sent to the normalized uniform
-extension in each actual database block. This is an operator theorem about pC;
-it assumes only the displayed coefficient cancellation, not a harmonic isometry.
+If the amplitudes sum to zero over each set of fresh extensions at `x`, compression fixes
+the component on databases already defined at `x`. Each base amplitude contributes uniformly
+to its extensions.
 -/
 
 noncomputable section
@@ -18,7 +17,7 @@ open scoped BigOperators InnerProductSpace
 
 variable {N : ℕ}
 
-/-- Keep exactly the databases in which the queried input is already defined. -/
+/-- Retain the component on databases defined at the queried input. -/
 def definedPart (x : Fin N) : State N →ₗ[ℂ] State N where
   toFun ψ := WithLp.toLp 2 (fun I => if x ∈ I.domain then ψ I else 0)
   map_add' ψ φ := by
@@ -61,7 +60,7 @@ private theorem set_mem_domain (I : Database N) (x y : Fin N) :
     coordinates x (definedPart x ψ) J (some y) = ψ (J.val.set x y.val) := by
   simp [set_mem_domain]
 
-/-- Cancellation of the actual fresh-extension database coordinates. -/
+/-- The amplitudes sum to zero over the fresh extensions of each base database. -/
 def Cancels (x : Fin N) (ψ : State N) : Prop :=
   ∀ J : Base x, ∑ y : Fresh J.val, ψ (J.val.set x y.val) = 0
 
@@ -78,7 +77,7 @@ theorem inner_extensionUniform_coordinates_definedPart (x : Fin N) (ψ : State N
   simp [PiLp.inner_apply, Fintype.sum_option, RCLike.inner_apply,
     set_mem_domain, ← Finset.sum_mul, mul_comm]
 
-/-- The already-defined part is fixed by actual pC whenever the extension sums cancel. -/
+/-- Compression fixes the defined component when the extension amplitudes sum to zero. -/
 theorem pC_definedPart (x : Fin N) (ψ : State N) (h : Cancels x ψ) :
     pC x (definedPart x ψ) = definedPart x ψ := by
   apply state_ext_coordinates x
@@ -103,13 +102,15 @@ theorem coordinates_pC_undefinedPart (x : Fin N) (ψ : State N) (J : Base x) :
   rw [coordinates_pC, coordinates_undefinedPart, map_smul,
     CompressionBlock.compression_empty]
 
-/-- Full compression action once the cancelling defined component is separated. -/
+/-- Compression is the sum of the fixed defined component and the uniform extensions of the base
+amplitudes. -/
 theorem pC_eq_defined_add (x : Fin N) (ψ : State N) (h : Cancels x ψ) :
     pC x ψ = definedPart x ψ + pC x (undefinedPart x ψ) := by
   conv_lhs => rw [← definedPart_add_undefinedPart x ψ]
   rw [map_add, pC_definedPart x ψ h]
 
-/-- Cancellation removes every undefined-base output amplitude. -/
+/-- If the extension amplitudes sum to zero, the compressed state has zero amplitude on the base
+databases. -/
 theorem pC_apply_base (x : Fin N) (ψ : State N) (h : Cancels x ψ) (J : Base x) :
     pC x ψ J.val = 0 := by
   letI := fresh_nonempty J
@@ -117,8 +118,8 @@ theorem pC_apply_base (x : Fin N) (ψ : State N) (h : Cancels x ψ) (J : Base x)
   rw [coordinates_pC, CompressionBlock.compression_apply_none,
     inner_extensionUniform_coordinates, h J, mul_zero]
 
-/-- Each defined database retains its amplitude and receives only the uniform
-extension of its base amplitude. -/
+/-- Each defined database retains its amplitude and gains a uniform contribution from its base
+database. -/
 theorem pC_apply_extension (x : Fin N) (ψ : State N) (h : Cancels x ψ)
     (J : Base x) (y : Fresh J.val) :
     pC x ψ (J.val.set x y.val) = ψ (J.val.set x y.val) +

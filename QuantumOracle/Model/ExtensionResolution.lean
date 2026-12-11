@@ -2,15 +2,11 @@ import QuantumOracle.Model.KnowledgeSpace
 import Mathlib.Analysis.InnerProductSpace.Orthogonal
 
 /-!
-# Exact extension-state resolution and elementary cancellation
+# Resolving a completion state at a fresh input
 
-For a fresh input, summing the actual consistent states over every fresh output
-is sqrt(N-|I|) times the original state. This is the first identity in the proof
-of manuscript `lem:harmonic-cancellation`.
-
-The vanishing statements below assume explicit orthogonality to the actual
-lower-level span in permutation space. They neither construct the harmonic
-embedding W nor identify these inner products with W's database coefficients.
+Sum the normalized completion states over the unused outputs at x. The sum is √(N − |I|)
+times the original completion state. Taking inner products with a vector orthogonal to the
+lower knowledge space gives the cancellation identity.
 -/
 
 noncomputable section
@@ -22,7 +18,7 @@ open scoped BigOperators InnerProductSpace
 
 variable {N : ℕ}
 
-/-- Only unused outputs contribute when resolving a consistent state at a fresh input. -/
+/-- Only unused outputs contribute to the resolution at a fresh input. -/
 theorem sum_fresh_answerProjection (I : Database N) (x : Fin N)
     (hx : x ∉ I.domain) :
     (∑ y : UnusedImage I, answerProjection x y.val (vector I)) = vector I := by
@@ -38,7 +34,7 @@ theorem sum_fresh_answerProjection (I : Database N) (x : Fin N)
       exact answerProjection_vector_of_occupied I x y hx hyImage
     _ = vector I := sum_answerProjection x (vector I)
 
-/-- The same resolution expressed using the normalized fresh extension states. -/
+/-- Express the resolution as a sum of normalized completion states. -/
 theorem inv_sqrt_smul_sum_extensions (I : Database N) (x : Fin N)
     (hx : x ∉ I.domain) :
     ((Real.sqrt (N - I.size : ℕ))⁻¹ : ℂ) •
@@ -53,8 +49,7 @@ theorem inv_sqrt_smul_sum_extensions (I : Database N) (x : Fin N)
       exact (answerProjection_vector_of_fresh I x y.val hx y.property).symm
     _ = vector I := sum_fresh_answerProjection I x hx
 
-/-- Exact extension sum from the proof of `lem:harmonic-cancellation`.
-The freshness hypothesis itself implies `I.size < N`. -/
+/-- Sum the completion states over all fresh outputs at x. -/
 theorem sum_extensions (I : Database N) (x : Fin N) (hx : x ∉ I.domain) :
     (∑ y : UnusedImage I, vector (I.set x y.val)) =
       (Real.sqrt (N - I.size : ℕ) : ℂ) • vector I := by
@@ -78,7 +73,7 @@ theorem sum_inner_extensions_eq_zero (I : Database N) (x : Fin N)
     Submodule.inner_right_of_mem_orthogonal (KnowledgeSpace.vector_mem I rfl) hh
   rw [hz, mul_zero]
 
-/-- The conjugate inner-product convention gives the same zero sum. -/
+/-- Reversing the two inner-product arguments preserves cancellation. -/
 theorem sum_inner_extensions_eq_zero' (I : Database N) (x : Fin N)
     (hx : x ∉ I.domain) (h : EuclideanSpace ℂ (Perm N))
     (hh : h ∈ (KnowledgeSpace.K N I.size)ᗮ) :

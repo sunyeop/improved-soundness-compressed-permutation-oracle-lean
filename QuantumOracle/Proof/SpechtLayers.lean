@@ -2,12 +2,10 @@ import QuantumOracle.Proof.SpechtCharacter
 import QuantumOracle.Model.HarmonicLayers
 
 /-!
-# Actual knowledge and harmonic layers on constructed Specht spaces
+# Knowledge and harmonic spaces on a Specht ideal
 
-The eigenvalue below is the proved finite character sum for the actual extension
-Gram operator. Its vanishing determines the actual kernel, and its nonvanishing
-determines the actual range on each constructed Specht space. These statements
-do not identify the first row of a partition with a harmonic degree.
+On each Specht ideal the Gram eigenvalue is a finite character sum. Whether the
+eigenvalue vanishes determines the Gram kernel and range on that ideal.
 -/
 
 noncomputable section
@@ -17,7 +15,7 @@ namespace QuantumOracle.SpechtLayers
 open PermutationExtensions SpechtGram SpechtCharacter KnowledgeSpace HarmonicLayers
 open scoped InnerProductSpace
 
-/-- Every constructed Specht space contains a nonzero actual permutation vector. -/
+/-- Every constructed Specht space contains a nonzero permutation vector. -/
 theorem exists_ne_zero (N : ℕ) (la : Nat.Partition N) :
     ∃ h ∈ space N la, h ≠ 0 := by
   letI := SpechtFoundation.specht_simple N la
@@ -33,14 +31,15 @@ theorem exists_ne_zero (N : ℕ) (la : Nat.Partition N) :
     simpa only [LinearEquiv.apply_symm_apply, map_zero] using
       congrArg (GramConvolution.equiv N) hz
 
-/-- Zero vectors are excluded precisely where they cannot determine an eigenvalue. -/
+/-- A nonzero Specht vector is orthogonal to the knowledge space if and only if its Gram
+eigenvalue vanishes. -/
 theorem mem_orthogonal_iff {N t : ℕ} {la : Nat.Partition N}
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ space N la) (hne : h ≠ 0) :
     h ∈ (K N t)ᗮ ↔ eigenvalue N t la = 0 := by
   rw [← GramFiltration.ker_gram, LinearMap.mem_ker, gram_eq_eigenvalue N t la hh]
   exact smul_eq_zero.trans (or_iff_left hne)
 
-/-- Nonzero actual Gram eigenvectors belong to its range exactly for nonzero eigenvalues. -/
+/-- Nonzero Gram eigenvectors belong to its range exactly for nonzero eigenvalues. -/
 theorem mem_K_iff {N t : ℕ} {la : Nat.Partition N}
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ space N la) (hne : h ≠ 0) :
     h ∈ K N t ↔ eigenvalue N t la ≠ 0 := by
@@ -58,7 +57,8 @@ theorem mem_H_zero_iff {N : ℕ} {la : Nat.Partition N}
     h ∈ H N 0 ↔ eigenvalue N 0 la ≠ 0 :=
   mem_K_iff hh hne
 
-/-- Adjacent actual Gram eigenvalues characterize the actual orthogonal increment. -/
+/-- The Gram eigenvalues at consecutive levels determine membership in the harmonic
+layer. -/
 theorem mem_H_succ_iff {N t : ℕ} {la : Nat.Partition N}
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ space N la) (hne : h ≠ 0) :
     h ∈ H N (t + 1) ↔ eigenvalue N (t + 1) la ≠ 0 ∧ eigenvalue N t la = 0 := by
@@ -95,7 +95,7 @@ theorem space_le_H_succ_iff (N t : ℕ) (la : Nat.Partition N) :
       eigenvalue N (t + 1) la ≠ 0 ∧ eigenvalue N t la = 0 := by
   rw [H_succ, le_inf_iff, space_le_K_iff, space_le_orthogonal_iff]
 
-/-- The exact character sum is a real nonnegative Rayleigh quotient of the actual Gram map. -/
+/-- The exact character sum is a real nonnegative Rayleigh quotient of the Gram map. -/
 theorem eigenvalue_eq_energy_div_norm_sq {N t : ℕ} {la : Nat.Partition N}
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ space N la) (hne : h ≠ 0) :
     eigenvalue N t la =
@@ -140,13 +140,13 @@ theorem eigenvalue_re_pos_iff (N t : ℕ) (la : Nat.Partition N) :
       rw [eigenvalue_eq_ofReal_re, hz, Complex.ofReal_zero]
     exact lt_of_le_of_ne (eigenvalue_re_nonneg N t la) (Ne.symm hr)
 
-/-- A nonzero vector in the actual knowledge range has a strictly positive real scalar. -/
+/-- A nonzero vector in the knowledge range has a strictly positive real scalar. -/
 theorem eigenvalue_re_pos_of_mem_K {N t : ℕ} {la : Nat.Partition N}
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ space N la) (hne : h ≠ 0)
     (hk : h ∈ K N t) : 0 < (eigenvalue N t la).re :=
   (eigenvalue_re_pos_iff N t la).mpr ((mem_K_iff hh hne).mp hk)
 
-/-- Nonvanishing propagates along the valid actual knowledge filtration. -/
+/-- Nonvanishing propagates along the valid knowledge filtration. -/
 theorem eigenvalue_ne_zero_mono {N s t : ℕ} (la : Nat.Partition N)
     (hst : s ≤ t) (ht : t ≤ N) (he : eigenvalue N s la ≠ 0) :
     eigenvalue N t la ≠ 0 := by
@@ -160,7 +160,7 @@ theorem eigenvalue_eq_zero_of_gt {N t : ℕ} (la : Nat.Partition N) (ht : N < t)
   rw [KnowledgeSpace.eq_bot_of_gt ht, Submodule.bot_orthogonal_eq_top]
   exact le_top
 
-/-- At the full database level the actual Gram eigenvalue cannot vanish. -/
+/-- At the full database level the Gram eigenvalue cannot vanish. -/
 theorem eigenvalue_full_ne_zero (N : ℕ) (la : Nat.Partition N) :
     eigenvalue N N la ≠ 0 := by
   apply (space_le_K_iff N N la).mp

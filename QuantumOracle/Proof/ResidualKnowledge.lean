@@ -3,12 +3,11 @@ import QuantumOracle.Proof.ResidualAdjoint
 import QuantumOracle.Proof.ResidualRemoval
 
 /-!
-# Actual answer restriction preserves the upper knowledge filtration
+# The knowledge filtration after answer restriction
 
-Selecting an answer first either gives zero or a consistent database state
-containing that answer. Removing its prescribed edge then gives a genuine
-residual consistent state, with degree no greater than the original degree.
-The statements include full and out-of-range source levels and `N = 0`.
+Projecting a consistent state onto an answer gives zero or a scalar multiple of a
+consistent state containing the prescribed pair. Removing that pair gives a residual
+consistent state of degree at most the original degree.
 -/
 
 noncomputable section
@@ -42,23 +41,23 @@ theorem answerProjection_vector_eq_smul_recording (I : Database N) (x y : Fin N)
         Or.inr (Database.set_contains I x y),
         answerProjection_vector_of_fresh I x y hx hy⟩
 
-/-- Restricting an actually inserted database returns its residual state with
-its normalization unchanged. -/
+/-- Restricting an inserted database to the prescribed answer recovers its residual
+state with the same normalization. -/
 @[simp] theorem restrict_vector_insert (x y : Fin (N + 1)) (I : Database N) :
     ResidualAdjoint.restrict x y (vector (ResidualDatabase.insert x y I)) =
       vector I := by
   ext σ
   exact ResidualConsistency.vector_insert_apply x y I σ
 
-/-- A recorded edge can be removed directly from the actual consistent state. -/
+/-- A recorded edge can be removed directly from the consistent state. -/
 theorem restrict_vector_of_mem (x y : Fin (N + 1)) (I : Database (N + 1))
     (hxy : (x, y) ∈ I.edges) :
     ResidualAdjoint.restrict x y (vector I) = vector (ResidualRemoval.remove x y I) := by
   rw [← ResidualRemoval.insert_remove x y I hxy, restrict_vector_insert,
     ResidualRemoval.remove_insert]
 
-/-- Every residual restriction of a consistent state is a scalar multiple of
-an actual consistent state whose degree is no greater than the source degree. -/
+/-- Every residual restriction of a consistent state is a scalar multiple of a
+consistent state whose degree is no greater than the source degree. -/
 theorem restrict_vector_eq_smul (x y : Fin (N + 1)) (I : Database (N + 1)) :
     ∃ (J : Database N) (c : ℂ), J.size ≤ I.size ∧
       ResidualAdjoint.restrict x y (vector I) = c • vector J := by
@@ -87,8 +86,8 @@ theorem restrict_vector_mem_K (x y : Fin (N + 1)) (I : Database (N + 1))
     (Nat.le_min.mpr ⟨hsize.trans hI, J.size_le⟩) (Nat.min_le_right t N)
   exact KnowledgeSpace.vector_mem J rfl
 
-/-- The actual restriction maps every source knowledge space into the
-residual space of the same degree, capped at the residual domain size. -/
+/-- The restriction maps every source knowledge space into the residual space of the
+same degree, capped at the residual domain size. -/
 theorem restrict_map_K_le (x y : Fin (N + 1)) :
     (K (N + 1) t).map (ResidualAdjoint.restrict x y) ≤ K N (min t N) := by
   rw [K, Submodule.map_span_le]
@@ -100,7 +99,7 @@ theorem restrict_mem_K (x y : Fin (N + 1))
     ResidualAdjoint.restrict x y h ∈ K N (min t N) :=
   restrict_map_K_le x y (Submodule.mem_map.mpr ⟨h, hh, rfl⟩)
 
-/-- Below the residual domain size no capping is needed. -/
+/-- Below the size of the residual domain, restriction preserves the knowledge bound. -/
 theorem restrict_mem_K_of_le (x y : Fin (N + 1)) (ht : t ≤ N)
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ K (N + 1) t) :
     ResidualAdjoint.restrict x y h ∈ K N t := by

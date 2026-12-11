@@ -2,11 +2,11 @@ import QuantumOracle.Model.RawEmbedding
 import QuantumOracle.Model.Query
 
 /-!
-# Actual inversion symmetry of the knowledge layers and raw embedding
+# Inversion on knowledge spaces and the raw embedding
 
-Permutation inversion and database graph inversion are concrete basis
-permutations. Their intertwining properties are proved for the actual
-consistent-state spans, orthogonal degree projections, and raw assembly.
+Permutation inversion and inversion of the database graph preserve the consistent-state
+spans and commute with their degree projections. The raw embedding intertwines the two
+inversions.
 -/
 
 noncomputable section
@@ -30,11 +30,11 @@ def databaseInverse (N : ℕ) : Equiv.Perm (Database N) where
   left_inv := Database.inverse_inverse
   right_inv := Database.inverse_inverse
 
-/-- Actual inversion of the exact permutation register. -/
+/-- Inversion of the exact permutation register. -/
 def oracle (N : ℕ) : EuclideanSpace ℂ (Perm N) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Perm N) :=
   Query.linearLift (permutationInverse N)
 
-/-- Actual inversion of the partial-injection database register. -/
+/-- Inversion of the partial-injection database register. -/
 def database (N : ℕ) : Compression.State N ≃ₗᵢ[ℂ] Compression.State N :=
   Query.linearLift (databaseInverse N)
 
@@ -57,7 +57,8 @@ theorem oracle_inner_right (N : ℕ) (h k : EuclideanSpace ℂ (Perm N)) :
     ⟪h, oracle N k⟫_ℂ = ⟪oracle N h, k⟫_ℂ := by
   simpa only [oracle_involutive] using (oracle N).inner_map_map (oracle N h) k
 
-/-- Inversion sends each actual consistent state to the inverted database state. -/
+/-- Inversion maps the consistent state for a database to the consistent state for its
+inverse. -/
 @[simp] theorem oracle_vector (I : Database N) :
     oracle N (ConsistentState.vector I) = ConsistentState.vector I.inverse := by
   ext π
@@ -116,7 +117,7 @@ theorem map_H (N t : ℕ) :
   · intro h hh
     exact ⟨oracle N h, oracle_mem_H h hh, oracle_involutive N h⟩
 
-/-- Inversion commutes with every actual harmonic-layer projection. -/
+/-- Inversion commutes with every harmonic-layer projection. -/
 theorem oracle_projection (N t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     oracle N ((HarmonicLayers.H N t).starProjection h) =
       (HarmonicLayers.H N t).starProjection (oracle N h) := by
@@ -126,7 +127,7 @@ theorem oracle_projection (N t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
       (oracle N h) at hp
   simpa only [map_H] using hp
 
-/-- Each actual level adjoint intertwines permutation and database inversion. -/
+/-- Each level adjoint intertwines permutation and database inversion. -/
 theorem raw_intertwines (N t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     RawHarmonic.raw N t (oracle N h) = database N (RawHarmonic.raw N t h) := by
   ext I
@@ -138,7 +139,7 @@ theorem raw_intertwines (N t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
   · rw [RawHarmonic.raw_apply_of_ne N t _ I hI,
       RawHarmonic.raw_apply_of_ne N t _ I.inverse (by simpa using hI)]
 
-/-- The full actual raw assembly has the same inversion intertwiner. -/
+/-- The raw embedding intertwines permutation inversion and database inversion. -/
 theorem total_intertwines (N : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     RawEmbedding.total N (oracle N h) = database N (RawEmbedding.total N h) := by
   rw [RawEmbedding.total_apply, RawEmbedding.total_apply, map_sum]

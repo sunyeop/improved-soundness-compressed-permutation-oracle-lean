@@ -2,11 +2,11 @@ import QuantumOracle.Model.ConsistencyGrowth
 import QuantumOracle.Model.Query
 
 /-!
-# Selecting an answer-dependent slice of the exact permutation register
+# Selecting a workspace slice by the permutation response
 
-An answer register update selects one previous workspace slice for each actual
-permutation answer. The selection is the sum of the concrete answer indicators,
-so its consistency degree increases by at most one.
+For each permutation, the response selects the workspace slice that contributes to the output
+amplitude. Projecting onto each response and summing the slices increases the consistency
+degree by at most one.
 -/
 
 noncomputable section
@@ -18,7 +18,7 @@ open scoped BigOperators
 
 variable {N t : ℕ}
 
-/-- Forward or inverse answer projection, using the same direction convention as Query. -/
+/-- Projection onto a specified response of a forward or inverse query. -/
 def projection (inverse : Bool) (x y : Fin N) :
     EuclideanSpace ℂ (Perm N) →ₗ[ℂ] EuclideanSpace ℂ (Perm N) :=
   if inverse then inverseAnswerProjection x y else answerProjection x y
@@ -36,7 +36,7 @@ theorem projection_mem_succ (ht : t < N) (inverse : Bool) (x y : Fin N)
   · exact answerProjection_mem_K_succ ht x y hv
   · exact inverseAnswerProjection_mem_K_succ ht x y hv
 
-/-- Pick a workspace slice according to the actual forward/inverse permutation answer. -/
+/-- Select the workspace slice indexed by the permutation response. -/
 def select (inverse : Bool) (x : Fin N)
     (v : Fin N → EuclideanSpace ℂ (Perm N)) : EuclideanSpace ℂ (Perm N) :=
   WithLp.toLp 2 (fun π => v (Query.permutationAnswer inverse π x) π)
@@ -54,7 +54,7 @@ theorem select_eq_sum (inverse : Bool) (x : Fin N)
       (fun y => projection inverse x y (v y)) Finset.univ]
   simp
 
-/-- Actual answer selection has the proved one-step degree bound. -/
+/-- Selecting a slice by the response increases the consistency degree by at most one. -/
 theorem select_mem_succ (ht : t < N) (inverse : Bool) (x : Fin N)
     (v : Fin N → EuclideanSpace ℂ (Perm N)) (hv : ∀ y, v y ∈ K N t) :
     select inverse x v ∈ K N (t + 1) := by

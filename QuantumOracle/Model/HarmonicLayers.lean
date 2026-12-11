@@ -2,11 +2,10 @@ import QuantumOracle.Model.KnowledgeSpace
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
-# Orthogonal layers of the actual knowledge filtration
+# Orthogonal layers of the knowledge spaces
 
-These are the successive orthogonal differences of the concrete spaces `K`.
-The decomposition uses only finite-dimensional Hilbert-space geometry; no
-identification with symmetric-group representations or spectrum is assumed.
+Each layer is the orthogonal complement of the preceding knowledge space within the next.
+Their orthogonal sum gives the permutation space.
 -/
 
 noncomputable section
@@ -16,8 +15,8 @@ namespace QuantumOracle.HarmonicLayers
 open PermutationExtensions KnowledgeSpace
 open scoped InnerProductSpace BigOperators
 
-/-- Degree zero is the uniform line; each later degree is the orthogonal
-increment of the actual consistent-state filtration. -/
+/-- Degree zero is the uniform line. Higher degrees are the successive orthogonal increments of
+the knowledge spaces. -/
 def H (N : ℕ) : ℕ → Submodule ℂ (EuclideanSpace ℂ (Perm N))
   | 0 => K N 0
   | t + 1 => K N (t + 1) ⊓ (K N t)ᗮ
@@ -35,14 +34,14 @@ theorem H_le_K (N t : ℕ) : H N t ≤ K N t := by
 theorem H_succ_le_orthogonal (N t : ℕ) : H N (t + 1) ≤ (K N t)ᗮ :=
   inf_le_right
 
-/-- Each valid filtration step splits as the previous level plus its
-orthogonal increment. -/
+/-- Each knowledge space splits as the preceding space plus its orthogonal complement within that
+level. -/
 theorem K_succ_eq_sup {N t : ℕ} (ht : t < N) :
     K N (t + 1) = K N t ⊔ H N (t + 1) := by
   rw [H_succ, inf_comm]
   exact (Submodule.sup_orthogonal_inf_of_hasOrthogonalProjection (le_succ ht)).symm
 
-/-- A higher valid layer is perpendicular to every lower layer. -/
+/-- A higher layer is orthogonal to each lower layer up to level N. -/
 theorem orthogonal_of_lt {N s t : ℕ} (hst : s < t) (ht : t ≤ N) :
     H N t ≤ (H N s)ᗮ := by
   cases t with
@@ -57,7 +56,7 @@ theorem inner_eq_zero_of_lt {N s t : ℕ} (hst : s < t) (ht : t ≤ N)
     inner ℂ v z = 0 :=
   Submodule.inner_right_of_mem_orthogonal hv (orthogonal_of_lt hst ht hz)
 
-/-- Every valid knowledge space is the sum of its actual orthogonal layers. -/
+/-- Each knowledge space up to level N is the sum of its layers. -/
 theorem K_eq_iSup {N t : ℕ} (ht : t ≤ N) :
     K N t = ⨆ i : Fin (t + 1), H N i.val := by
   apply le_antisymm
@@ -74,7 +73,7 @@ theorem K_eq_iSup {N t : ℕ} (ht : t ≤ N) :
     exact (H_le_K N i.val).trans
       (KnowledgeSpace.mono (Nat.le_of_lt_succ i.isLt) ht)
 
-/-- The finitely many layers exhaust the full exact permutation register. -/
+/-- The layers span the permutation space. -/
 theorem iSup_eq_top (N : ℕ) :
     (⨆ i : Fin (N + 1), H N i.val) = ⊤ := by
   rw [← K_eq_iSup (le_refl N), full_eq_top]
@@ -88,7 +87,7 @@ attribute [local irreducible] H KnowledgeSpace.K
 local instance layerInnerProductSpace (N t : ℕ) :
     (i : Fin (t + 1)) → InnerProductSpace ℂ ↥(H N i.val) := fun _ => inferInstance
 
-/-- The inclusions of the degree spaces form a genuine orthogonal family. -/
+/-- The inclusions of the degree spaces form an orthogonal family. -/
 theorem orthogonalFamily {N t : ℕ} (ht : t ≤ N) :
     OrthogonalFamily ℂ (fun i : Fin (t + 1) => ↥(H N i.val))
       (fun i => (H N i.val).subtypeₗᵢ) := by
@@ -106,7 +105,7 @@ theorem sum_projection_of_mem {N t : ℕ} (ht : t ≤ N)
   apply (orthogonalFamily ht).sum_projection_of_mem_iSup
   rwa [← K_eq_iSup ht]
 
-/-- Every exact hidden-register vector has a concrete orthogonal degree decomposition. -/
+/-- Every permutation state decomposes into its orthogonal degree components. -/
 theorem sum_projection (N : ℕ) (v : EuclideanSpace ℂ (Perm N)) :
     (∑ i : Fin (N + 1), (H N i.val).starProjection v) = v := by
   apply sum_projection_of_mem (le_refl N)

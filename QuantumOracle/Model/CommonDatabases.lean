@@ -2,13 +2,10 @@ import QuantumOracle.Model.PermutationExtensions
 import Mathlib.Data.Finset.Powerset
 
 /-!
-# Common consistent databases
+# Databases consistent with two permutations
 
-The combinatorial count in Appendix A, `eq:central-kernel`: size-`t`
-partial injections simultaneously consistent with two actual permutations
-are in bijection with `t`-element subsets of their agreeing input points.
-This proves the count for every `N` and `t`, including empty and oversized
-levels; no representation-theoretic spectrum is asserted here.
+A size-`t` database consistent with two permutations is determined by choosing `t` inputs on
+which they agree. This count gives the entries of the matrix of `T T†`.
 -/
 
 namespace QuantumOracle.CommonDatabases
@@ -17,7 +14,7 @@ open PermutationExtensions
 
 variable {N : ℕ}
 
-/-- The graph of an actual permutation restricted to an input subset. -/
+/-- The graph of a permutation restricted to an input subset. -/
 def restrict (π : Perm N) (S : Finset (Fin N)) : Database N where
   edges := S.image (fun x => (x, π x))
   functional := by
@@ -83,15 +80,15 @@ theorem extends_restrict_of_subset (π σ : Perm N) (S : Finset (Fin N))
   obtain ⟨hx, hy⟩ := (mem_restrict π S x y).mp hxy
   exact ((mem_agreeingInputs π σ x).mp (hS hx)).symm.trans hy
 
-/-- Actual databases of level `t` consistent with both permutations. -/
+/-- Size-`t` databases consistent with both permutations. -/
 def CommonLevel (π σ : Perm N) (t : ℕ) :=
   {I : Database N // I.size = t ∧ Extends I π ∧ Extends I σ}
 
 noncomputable instance (π σ : Perm N) (t : ℕ) : Fintype (CommonLevel π σ t) :=
   by unfold CommonLevel; exact Fintype.ofFinite _
 
-/-- The bijection behind the binomial central kernel. -/
-def commonLevelEquiv (π σ : Perm N) (t : ℕ) :
+/-- Identify a common database with its set of inputs. -/
+def commonLevelEquivSubsets (π σ : Perm N) (t : ℕ) :
     CommonLevel π σ t ≃ {S // S ∈ (agreeingInputs π σ).powersetCard t} where
   toFun := fun I => ⟨I.1.domain, Finset.mem_powersetCard.mpr
     ⟨domain_subset_agreeingInputs I.1 π σ I.2.2.1 I.2.2.2, I.2.1⟩⟩
@@ -109,14 +106,14 @@ def commonLevelEquiv (π σ : Perm N) (t : ℕ) :
     apply Subtype.ext
     exact domain_restrict π S.1
 
-/-- Appendix A's common-database count, valid for all levels. -/
+/-- The number of size-`t` common databases is a binomial coefficient. -/
 theorem card_commonLevel (π σ : Perm N) (t : ℕ) :
     Fintype.card (CommonLevel π σ t) = Nat.choose (agreeingInputs π σ).card t := by
-  rw [Fintype.card_congr (commonLevelEquiv π σ t)]
+  rw [Fintype.card_congr (commonLevelEquivSubsets π σ t)]
   rw [Fintype.card_coe, Finset.card_powersetCard]
 
-/-- Reindexing the same common databases as a predicate on the fixed level. -/
-def levelCommonEquiv (π σ : Perm N) (t : ℕ) :
+/-- Express the common databases as a subset of the size-`t` databases. -/
+def subtypeEquivCommonLevel (π σ : Perm N) (t : ℕ) :
     {I : Database.level N t // Extends I.1 π ∧ Extends I.1 σ} ≃
       CommonLevel π σ t where
   toFun := fun I => ⟨I.1.1, I.1.2, I.2⟩
@@ -124,12 +121,12 @@ def levelCommonEquiv (π σ : Perm N) (t : ℕ) :
   left_inv := by intro I; rfl
   right_inv := by intro I; rfl
 
-/-- A form convenient for the matrix sum defining `T T†`. -/
+/-- The common-database count for the matrix sum defining `T T†`. -/
 theorem card_level_common (π σ : Perm N) (t : ℕ)
     [Fintype {I : Database.level N t // Extends I.1 π ∧ Extends I.1 σ}] :
     Fintype.card {I : Database.level N t // Extends I.1 π ∧ Extends I.1 σ} =
       Nat.choose (agreeingInputs π σ).card t := by
-  rw [Fintype.card_congr (levelCommonEquiv π σ t), card_commonLevel]
+  rw [Fintype.card_congr (subtypeEquivCommonLevel π σ t), card_commonLevel]
 
 /-- Agreement is the fixed-point condition for `π⁻¹ ∘ σ`.
 `Equiv.trans` applies its left argument first. -/
@@ -171,8 +168,8 @@ theorem agreeingInputs_precomp (π σ α : Perm N) :
     simpa only [Equiv.trans_apply, Equiv.apply_symm_apply] using
       (mem_agreeingInputs π σ y).mp hy
 
-/-- The kernel's combinatorial parameter is invariant under simultaneous
-input and output relabeling, as claimed after Appendix A's central-kernel formula. -/
+/-- The number of points of agreement is invariant under simultaneous relabeling of inputs and
+outputs. -/
 theorem card_agreeingInputs_relabel (π σ α β : Perm N) :
     (agreeingInputs ((α.trans π).trans β) ((α.trans σ).trans β)).card =
       (agreeingInputs π σ).card := by

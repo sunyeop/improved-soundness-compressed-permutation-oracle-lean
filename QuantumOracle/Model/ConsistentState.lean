@@ -4,12 +4,10 @@ import QuantumOracle.Model.CompressionIndex
 import Mathlib.Data.Nat.Factorial.Basic
 
 /-!
-# Actual consistent-permutation vectors
+# Permutation states consistent with a database
 
-This is the vector `v_I` in manuscript Section 3.1: its coefficient at an
-actual permutation is the reciprocal square root of `(N - |I|)!` when the
-permutation extends `I`, and zero otherwise. No normalization assertion about
-the harmonic embedding `W_N` is used here.
+The completion state for `I` is uniform on permutations extending `I`. There are
+`(N - |I|)!` such permutations, so each has amplitude `1 / √((N - |I|)!)`.
 -/
 
 noncomputable section
@@ -27,7 +25,7 @@ private theorem sum_apply {ι α : Type*} [Fintype ι] [Fintype α]
     (v : ι → EuclideanSpace ℂ α) (a : α) : (∑ i, v i) a = ∑ i, v i a :=
   map_sum (PiLp.projₗ 2 (𝕜 := ℂ) (fun _ : α => ℂ) a) v Finset.univ
 
-/-- The manuscript's exact factorial amplitude. -/
+/-- The amplitude of a permutation extending the database. -/
 def amplitude (I : Database N) : ℝ :=
   (Real.sqrt ((N - I.size).factorial : ℝ))⁻¹
 
@@ -46,7 +44,7 @@ theorem factorial_mul_amplitude_sq (I : Database N) :
   rw [amplitude, inv_pow, Real.sq_sqrt hpos.le]
   exact mul_inv_cancel₀ hpos.ne'
 
-/-- Uniform superposition over the genuine permutations extending `I`. -/
+/-- The uniform superposition of permutations extending `I`. -/
 def vector (I : Database N) : EuclideanSpace ℂ (Perm N) := by
   classical
   exact WithLp.toLp 2 (fun π => if Extends I π then (amplitude I : ℂ) else 0)
@@ -77,7 +75,7 @@ theorem vector_norm_sq_eq_card (I : Database N) :
     Real.norm_eq_abs, abs_of_nonneg (amplitude_nonneg I), ite_pow]
   simp [Finset.sum_ite]
 
-/-- Unit normalization follows from the proved count of actual extensions. -/
+/-- Counting the extensions gives a unit vector. -/
 @[simp] theorem vector_norm (I : Database N) : ‖vector I‖ = 1 := by
   have hsq : ‖vector I‖ ^ 2 = 1 := by
     rw [vector_norm_sq_eq_card, card_extensions, factorial_mul_amplitude_sq]
@@ -102,7 +100,7 @@ theorem vector_inverse_apply (I : Database N) (π : Perm N) :
   congr 1
   simp [amplitude]
 
-/-- The exact Gram entry counts genuine permutations satisfying both constraints. -/
+/-- The Gram entry is proportional to the number of permutations extending both databases. -/
 theorem inner_vector_eq_card_common (I J : Database N) :
     ⟪vector I, vector J⟫_ℂ =
       (Fintype.card {π : Perm N // Extends I π ∧ Extends J π} : ℂ) *
@@ -130,7 +128,7 @@ theorem inner_vector_eq_zero_of_no_common (I J : Database N)
     ⟨fun π => h π.val π.property⟩
   simp
 
-/-- Adding one fresh edge changes the exact factorial normalization by this factor. -/
+/-- The normalization factors before and after adding a fresh edge. -/
 theorem amplitude_set_of_fresh (I : Database N) (x y : Fin N)
     (hx : x ∉ I.domain) (hy : y ∉ I.image) :
     amplitude I = (Real.sqrt (N - I.size : ℕ))⁻¹ * amplitude (I.set x y) := by
@@ -143,7 +141,7 @@ theorem amplitude_set_of_fresh (I : Database N) (x y : Fin N)
   rw [hfact, Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg _)]
   exact mul_inv _ _
 
-/-- The actual answer-sector indicator on the permutation register. -/
+/-- Project onto permutations with a specified answer at the queried input. -/
 def answerProjection (x y : Fin N) :
     EuclideanSpace ℂ (Perm N) →ₗ[ℂ] EuclideanSpace ℂ (Perm N) where
   toFun v := WithLp.toLp 2 (fun π => if π x = y then v π else 0)
@@ -173,7 +171,7 @@ theorem sum_answerProjection (x : Fin N) (v : EuclideanSpace ℂ (Perm N)) :
   ext π
   simp [sum_apply]
 
-/-- Exact indicator action on a consistent state when both endpoints are fresh. -/
+/-- The response projection of a completion state when the input and output are fresh. -/
 theorem answerProjection_vector_of_fresh (I : Database N) (x y : Fin N)
     (hx : x ∉ I.domain) (hy : y ∉ I.image) :
     answerProjection x y (vector I) =
@@ -190,14 +188,14 @@ theorem answerProjection_vector_fresh_norm (I : Database N) (x y : Fin N)
   rw [answerProjection_vector_of_fresh I x y hx hy, norm_smul, vector_norm, mul_one]
   rw [norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- The squared norm of one fresh answer sector is exactly `1 / (N - |I|)`. -/
+/-- The squared norm of the component for a fresh answer is `1 / (N - |I|)`. -/
 theorem answerProjection_vector_fresh_norm_sq (I : Database N) (x y : Fin N)
     (hx : x ∉ I.domain) (hy : y ∉ I.image) :
     ‖answerProjection x y (vector I)‖ ^ 2 = ((N - I.size : ℕ) : ℝ)⁻¹ := by
   rw [answerProjection_vector_fresh_norm I x y hx hy, inv_pow,
     Real.sq_sqrt (Nat.cast_nonneg _)]
 
-/-- An already recorded answer is fixed by the corresponding exact indicator. -/
+/-- If the database records the answer, the corresponding projection fixes the completion state. -/
 theorem answerProjection_vector_of_mem (I : Database N) (x y : Fin N)
     (hxy : (x, y) ∈ I.edges) : answerProjection x y (vector I) = vector I := by
   ext π

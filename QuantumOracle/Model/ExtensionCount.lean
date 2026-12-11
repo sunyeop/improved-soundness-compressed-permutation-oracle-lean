@@ -3,21 +3,20 @@ import Mathlib.Data.Fintype.Perm
 import Mathlib.Logic.Equiv.Fintype
 
 /-!
-# Counting actual permutation extensions
+# Counting permutation extensions
 
-The permutation extensions of a partial injection are in explicit bijection with
-bijections between its unused inputs and unused outputs. This proves the exact
-factorial normalization in manuscript Section 3.1, without a counting axiom.
+Each permutation extending a partial injection restricts to a bijection from its unused
+inputs to its unused outputs. This gives the factorial count of extensions.
 -/
 
 namespace QuantumOracle.PermutationExtensions
 
 variable {N : ℕ}
 
-/-- Inputs outside the actual graph domain. -/
+/-- Inputs outside the database domain. -/
 abbrev UnusedDomain (I : Database N) := {x : Fin N // x ∉ I.domain}
 
-/-- Outputs outside the actual graph image. -/
+/-- Outputs outside the database image. -/
 abbrev UnusedImage (I : Database N) := {y : Fin N // y ∉ I.image}
 
 noncomputable instance unusedDomainFintype (I : Database N) : Fintype (UnusedDomain I) :=
@@ -26,7 +25,7 @@ noncomputable instance unusedDomainFintype (I : Database N) : Fintype (UnusedDom
 noncomputable instance unusedImageFintype (I : Database N) : Fintype (UnusedImage I) :=
   Fintype.ofFinite _
 
-/-- The actual graph is a bijection between its domain and image. -/
+/-- The database defines a bijection from its domain to its image. -/
 noncomputable def definedEquiv (I : Database N) : I.domain ≃ I.image := by
   classical
   let f : I.domain → I.image := fun x =>
@@ -52,7 +51,7 @@ theorem definedEquiv_apply_of_edge (I : Database N) (x y : Fin N)
     (definedEquiv I ⟨x, hx⟩).val = y := by
   exact I.functional ((Database.mem_domain I x).mp hx).choose_spec hxy rfl
 
-/-- Glue a freely chosen residual bijection to the database's fixed edges. -/
+/-- Complete the database with a bijection between the unused inputs and outputs. -/
 noncomputable def complete (I : Database N) (e : UnusedDomain I ≃ UnusedImage I) :
     Perm N := Equiv.subtypeCongr (definedEquiv I) e
 
@@ -90,12 +89,13 @@ theorem extends_image_iff_domain (I : Database N) (π : Extensions I) (x : Fin N
     rw [π.property x y hy]
     exact (Database.mem_image I y).mpr ⟨x, hy⟩
 
-/-- Restrict an actual consistent permutation to the two unused complements. -/
+/-- Restrict a consistent permutation to the unused inputs and outputs. -/
 noncomputable def restrictUnused (I : Database N) (π : Extensions I) :
     UnusedDomain I ≃ UnusedImage I :=
   π.val.subtypeEquiv (fun x => not_congr (extends_image_iff_domain I π x).symm)
 
-/-- Concrete completions of the database are exactly the arbitrary residual bijections. -/
+/-- Permutation extensions correspond bijectively to bijections between the unused inputs and
+outputs. -/
 noncomputable def extensionsEquivUnused (I : Database N) :
     Extensions I ≃ (UnusedDomain I ≃ UnusedImage I) where
   toFun := restrictUnused I
@@ -137,7 +137,7 @@ theorem card_extensions (I : Database N) :
   rw [Fintype.card_equiv (Fintype.equivOfCardEq
     ((card_unusedDomain I).trans (card_unusedImage I).symm)), card_unusedDomain]
 
-/-- Extension existence holds also for full databases and the empty domain. -/
+/-- Every database has a permutation extension, including a full database. -/
 theorem extensions_nonempty (I : Database N) : Nonempty (Extensions I) := by
   apply Fintype.card_pos_iff.mp
   rw [card_extensions]
@@ -147,7 +147,8 @@ theorem exists_extension (I : Database N) : ∃ π : Perm N, Extends I π := by
   obtain ⟨π⟩ := extensions_nonempty I
   exact ⟨π.val, π.property⟩
 
-/-- Conditioning on a fresh edge is literally extension of the enlarged graph. -/
+/-- Extensions that realize a fresh pair are in bijection with extensions of the enlarged
+database. -/
 noncomputable def edgeFiberEquiv (I : Database N) (x y : Fin N)
     (hx : x ∉ I.domain) (hy : y ∉ I.image) :
     {π : Extensions I // π.val x = y} ≃ Extensions (I.set x y) where
@@ -159,7 +160,7 @@ noncomputable def edgeFiberEquiv (I : Database N) (x y : Fin N)
   left_inv := by intro π; rfl
   right_inv := by intro π; rfl
 
-/-- Exact number of consistent permutations realizing any given fresh output. -/
+/-- The number of consistent permutations sending a fresh input to a specified unused output. -/
 theorem card_edgeFiber (I : Database N) (x y : Fin N)
     (hx : x ∉ I.domain) (hy : y ∉ I.image) :
     Fintype.card {π : Extensions I // π.val x = y} =
@@ -168,8 +169,8 @@ theorem card_edgeFiber (I : Database N) (x y : Fin N)
   rw [Fintype.card_congr (edgeFiberEquiv I x y hx hy), card_extensions,
     Database.set_size_of_fresh I x y hx hy, Nat.sub_add_eq]
 
-/-- The conditioning fibers all have fraction `1 / (N - |I|)` of the extensions,
-stated without division or numerical approximation. -/
+/-- At a fresh input, the extension count is N − |I| times the count for a specified unused
+output. -/
 theorem extensions_card_eq_mul_edgeFiber (I : Database N) (x y : Fin N)
     (hx : x ∉ I.domain) (hy : y ∉ I.image) :
     Fintype.card (Extensions I) = (N - I.size) *

@@ -1,12 +1,11 @@
 import QuantumOracle.Model.ExactExecution
 
 /-!
-# The finite pure/unitary algorithm model
+# Finite unitary query algorithms
 
-An algorithm supplies a finite private-register dimension, normalized initial
-workspace vector, ordinary/marked schedule, workspace unitaries, and a query
-count. It supplies no oracle states, purifications, local errors, or bounds.
-The exact and compressed experiments will execute this same record.
+The same algorithm runs against the exact and compressed oracles. Its data specify the
+private workspace, normalized initial state, workspace unitaries, query count, and schedule
+of ordinary and marked queries.
 -/
 
 noncomputable section
@@ -15,7 +14,7 @@ namespace QuantumOracle.ConcreteExperiment
 
 open ExactCoherentQuery ExactExecution
 
-/-- Finite algorithms in the implemented pure/unitary query model. -/
+/-- An algorithm in the finite unitary query model. -/
 structure Algorithm (N w : ℕ) where
   auxDim : ℕ
   queries : ℕ
@@ -28,33 +27,33 @@ structure Algorithm (N w : ℕ) where
 abbrev Algorithm.Workspace {N w : ℕ} (a : Algorithm N w) :=
   ExactExecution.Workspace (Fin a.auxDim) N w
 
-/-- A concrete oracle-independent initial basis state for a zero-query algorithm. -/
-def zeroWorkspaceKet {N w : ℕ} (x : Fin N) :
+/-- An oracle-independent initial basis state for a zero-query algorithm. -/
+def zeroQueryInitialState {N w : ℕ} (x : Fin N) :
     EuclideanSpace ℂ (ExactExecution.Workspace (Fin 1) N w) := by
   classical
   exact EuclideanSpace.single ((0 : Fin 1),
     (false, ((false, x), (false, fun _ => false)))) 1
 
-theorem zeroWorkspaceKet_norm {N w : ℕ} (x : Fin N) :
-    ‖zeroWorkspaceKet (w := w) x‖ = 1 := by
+theorem zeroQueryInitialState_norm {N w : ℕ} (x : Fin N) :
+    ‖zeroQueryInitialState (w := w) x‖ = 1 := by
   classical
-  simp [zeroWorkspaceKet]
+  simp [zeroQueryInitialState]
 
 /-- A zero-query algorithm with identity workspace gates. -/
-def zeroAlgorithm {N w : ℕ} (x : Fin N) : Algorithm N w where
+def zeroQueryAlgorithm {N w : ℕ} (x : Fin N) : Algorithm N w where
   auxDim := 1
   queries := 0
   marked := fun _ => false
   gates := fun _ => LinearIsometryEquiv.refl ℂ _
-  initial := zeroWorkspaceKet x
-  normalized := zeroWorkspaceKet_norm x
+  initial := zeroQueryInitialState x
+  normalized := zeroQueryInitialState_norm x
 
-@[simp] theorem zeroAlgorithm_queries {N w : ℕ} (x : Fin N) :
-    (zeroAlgorithm (w := w) x).queries = 0 := rfl
+@[simp] theorem zeroQueryAlgorithm_queries {N w : ℕ} (x : Fin N) :
+    (zeroQueryAlgorithm (w := w) x).queries = 0 := rfl
 
-/-- The admissible query-bounded class is nonempty for every positive domain size. -/
+/-- For a positive domain size there is an algorithm using no queries. -/
 theorem exists_algorithm_le {N w : ℕ} (hN : 0 < N) (q : ℕ) :
     ∃ a : Algorithm N w, a.queries ≤ q :=
-  ⟨zeroAlgorithm ⟨0, hN⟩, Nat.zero_le q⟩
+  ⟨zeroQueryAlgorithm ⟨0, hN⟩, Nat.zero_le q⟩
 
 end QuantumOracle.ConcreteExperiment

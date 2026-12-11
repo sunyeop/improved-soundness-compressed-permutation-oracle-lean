@@ -2,12 +2,10 @@ import QuantumOracle.Proof.YoungHookRatio
 import QuantumOracle.Proof.OverlapBounds
 
 /-!
-# Bounds for the actual column-height hook-ratio products
+# Bounds for column-height products
 
-The factors are formed from the column lengths of an actual Young diagram.
-Their mass, positivity and index bounds are proved from the diagram, rather
-than supplied as hypotheses. The final inequalities reuse `OverlapBounds`.
-No identification with oracle overlaps or Gram eigenvalues is asserted here.
+The column lengths of a Young diagram give the positivity and index bounds needed to
+apply the scalar inequalities in `OverlapBounds`.
 -/
 
 noncomputable section
@@ -36,12 +34,12 @@ theorem column_index_lt_card (θ : YoungDiagram) {j : ℕ}
     (hj : j < θ.rowLen 0) : j < θ.card :=
   hj.trans_le (rowLen_zero_le_card θ)
 
-/-- The manuscript's first-row factor, with zero-based column index `j`. -/
+/-- The first-row factor with zero-based column index `j`. -/
 def firstRowDefect (a : ℕ) (θ : YoungDiagram) (j : ℕ) : ℝ :=
   (θ.colLen j : ℝ) /
     (((a : ℝ) - j) * ((a : ℝ) - j - 1 + θ.colLen j))
 
-/-- The product built from the actual tail diagram's column heights. -/
+/-- The product built from the tail diagram's column heights. -/
 def firstRowRatioSq (a : ℕ) (θ : YoungDiagram) : ℝ :=
   ∏ j ∈ Finset.range (θ.rowLen 0), (1 - firstRowDefect a θ j)
 
@@ -83,7 +81,7 @@ theorem firstRowDefect_le (a : ℕ) (θ : YoungDiagram) (ha : θ.card < a)
       _ ≤ _ := mul_le_mul hjb (hjb.trans hhb) (by linarith) (by linarith)
   exact div_le_div_of_nonneg_left (by positivity) (sq_pos_of_pos (by linarith)) hprod
 
-/-- The actual column mass supplies the numerator in the first-row product bound. -/
+/-- Summing the column heights gives the numerator in the first-row product bound. -/
 theorem firstRow_deficit_bound (a : ℕ) (θ : YoungDiagram) (ha : θ.card < a) :
     1 - firstRowRatioSq a θ ≤ (θ.card : ℝ) / ((a : ℝ) - θ.card + 1) ^ 2 := by
   calc
@@ -95,7 +93,7 @@ theorem firstRow_deficit_bound (a : ℕ) (θ : YoungDiagram) (ha : θ.card < a) 
       Finset.sum_le_sum (fun j hj => firstRowDefect_le a θ ha (Finset.mem_range.mp hj))
     _ = _ := by rw [← Finset.sum_div, ← Nat.cast_sum, sum_colLen]
 
-/-- The tail-corner ratio uses the actual column and height of a removable cell. -/
+/-- The tail-corner ratio uses the column and height of a removable cell. -/
 def tailCornerRatioSq (a : ℕ) (θ : YoungDiagram) (c : CornerCells θ) : ℝ :=
   ((a : ℝ) - c.1.val.2 - 1 + θ.colLen c.1.val.2) /
     ((a : ℝ) - c.1.val.2 + θ.colLen c.1.val.2)
@@ -106,7 +104,7 @@ theorem corner_column_lt_rowLen (θ : YoungDiagram) (c : CornerCells θ) :
   exact (YoungDiagram.mem_iff_lt_rowLen.mp hcell).trans_le
     (θ.rowLen_anti 0 c.1.val.1 (Nat.zero_le _))
 
-/-- The actual corner's column lies within the tail and has positive height. -/
+/-- The corner's column lies within the tail and has positive height. -/
 theorem tailCorner_deficit_bound (a : ℕ) (θ : YoungDiagram) (ha : θ.card < a)
     (c : CornerCells θ) :
     1 - tailCornerRatioSq a θ c ≤ 1 / ((a : ℝ) - θ.card + 2) := by
@@ -121,7 +119,7 @@ theorem tailCorner_deficit_bound (a : ℕ) (θ : YoungDiagram) (ha : θ.card < a
   rw [he]
   exact one_div_le_one_div_of_le hbase (by linarith)
 
-/-- Substituting the actual total size `N = a + |θ|` and the quarter-size range. -/
+/-- Substitute the total size `N = a + |θ|` in the quarter-size range. -/
 theorem firstRow_deficit_le_two_div {N : ℕ} (θ : YoungDiagram) (hN : 0 < N)
     (hrange : 4 * θ.card ≤ N) :
     1 - firstRowRatioSq (N - θ.card) θ ≤ 2 / (N : ℝ) := by

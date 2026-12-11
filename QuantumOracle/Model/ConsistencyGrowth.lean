@@ -1,12 +1,11 @@
 import QuantumOracle.Model.KnowledgeSpace
 
 /-!
-# Exact answer indicators raise consistency degree by at most one
+# Answer projections increase the consistency degree by at most one
 
-The proof works with actual consistent-permutation vectors and actual diagonal
-answer projections. It does not assume a Specht decomposition, a harmonic
-embedding, or a query-error estimate. Forward and inverse answer conditions
-are treated on the same permutation register.
+Projecting a completion state onto a specified response either eliminates the state,
+preserves it, or adds one edge to its database. Linear extension gives the bound for the full
+consistency space. Exchanging the two entries of the edge treats an inverse query.
 -/
 
 noncomputable section
@@ -27,9 +26,8 @@ theorem answerProjection_vector_of_disagrees (I : Database N) (x y z : Fin N)
     simp [hneq]
   · simp [hext]
 
-/-- Every exact answer sector is a scalar multiple of one genuine consistent
-state whose database has grown by at most one. This includes zero sectors and
-has no restriction excluding databases of full size. -/
+/-- Projecting a completion state onto a response gives a scalar multiple of a completion state
+with at most one more edge. The scalar may be zero. -/
 theorem answerProjection_vector_eq_smul (I : Database N) (x y : Fin N) :
     ∃ (J : Database N) (c : ℂ), J.size ≤ I.size + 1 ∧
       answerProjection x y (vector I) = c • vector J := by
@@ -49,7 +47,7 @@ theorem answerProjection_vector_eq_smul (I : Database N) (x y : Fin N) :
       · exact le_of_eq (Database.set_size_of_fresh I x y hx hy)
       · exact answerProjection_vector_of_fresh I x y hx hy
 
-/-- A version phrased solely as the span of actual bounded-size generators. -/
+/-- The projected state belongs to the span of completions with at most one more edge. -/
 theorem answerProjection_vector_mem_bounded_span (I : Database N) (x y : Fin N) :
     answerProjection x y (vector I) ∈
       Submodule.span ℂ {v | ∃ J : Database N, J.size ≤ I.size + 1 ∧ vector J = v} := by
@@ -57,8 +55,8 @@ theorem answerProjection_vector_mem_bounded_span (I : Database N) (x y : Fin N) 
   rw [heq]
   exact Submodule.smul_mem _ c (Submodule.subset_span ⟨J, hsize, rfl⟩)
 
-/-- The exact-size spaces in the manuscript grow by at most one under an
-ordinary answer indicator, throughout the nonterminal size range. -/
+/-- Below the full database level, an ordinary response projection increases the consistency
+degree by at most one. -/
 theorem answerProjection_vector_mem_succ (I : Database N) (hI : I.size = t)
     (ht : t < N) (x y : Fin N) :
     answerProjection x y (vector I) ∈ K N (t + 1) := by
@@ -68,7 +66,8 @@ theorem answerProjection_vector_mem_succ (I : Database N) (hI : I.size = t)
   apply KnowledgeSpace.mono (s := J.size) (t := t + 1) (by omega) (by omega)
   exact KnowledgeSpace.vector_mem J rfl
 
-/-- Linear extension of the proved generator action to the full oracle space. -/
+/-- Extend the response-projection bound from the spanning vectors to the whole consistency
+space. -/
 theorem answerProjection_map_K_le (ht : t < N) (x y : Fin N) :
     (K N t).map (answerProjection x y) ≤ K N (t + 1) := by
   rw [K, Submodule.map_span_le]
@@ -99,7 +98,7 @@ def inverseAnswerProjection (x y : Fin N) :
     (v : EuclideanSpace ℂ (Perm N)) (π : Perm N) :
     inverseAnswerProjection x y v π = if π.symm x = y then v π else 0 := rfl
 
-/-- Inverse lookup is exactly the ordinary constraint with exchanged endpoints. -/
+/-- The inverse response condition is the forward condition with input and output exchanged. -/
 theorem inverseAnswerProjection_eq (x y : Fin N) :
     inverseAnswerProjection x y = answerProjection y x := by
   ext v π

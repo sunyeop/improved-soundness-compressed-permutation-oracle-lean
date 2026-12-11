@@ -1,15 +1,12 @@
 import QuantumOracle.Model.OutputExperiment
 import QuantumOracle.Model.PolarEmbedding
 
-/-! # The concrete common purifications in the soundness statement
+/-!
+# Common purifications for the soundness bound
 
-The exact final vector is transported by the actual positive polar embedding
-into the database register of the compressed final vector. Any discarded output
-coordinates become part of that shared ancilla. The normalization and reduction
-proofs below certify that these explicit vectors are purifications of the actual
-outputs; no quantitative soundness estimate is imported or assumed.
-
-The namespace is retained for compatibility with the original public theorem.
+Embed the final permutation state into the database register of the compressed execution. The
+resulting joint vectors purify the two output states, with discarded workspace factors
+included in the common ancilla.
 -/
 
 noncomputable section
@@ -18,7 +15,7 @@ namespace QuantumOracle.FiniteSoundnessWitness
 
 open PermutationExtensions HiddenIsometry FinitePurification OutputDiscard
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N w : ℕ}
 
@@ -29,7 +26,7 @@ def retainedPurification (encode : BasisLookup.Encoding N w)
       (ConcreteExperiment.compressedFinal encode a) where
   ancillaDim := Fintype.card (Database N)
   exactVector := coordinateState
-    (onOracle a.Workspace (PolarEmbedding.candidate N) (ConcreteExperiment.exactVector encode a))
+    (onOracle a.Workspace (PolarEmbedding.isometry N) (ConcreteExperiment.exactVector encode a))
   compressedVector := coordinateState (ConcreteExperiment.compressedVector encode a)
   exact_normalized := by
     rw [coordinateState_norm, norm_onOracle, ConcreteExperiment.exactVector_normalized]
@@ -43,20 +40,20 @@ def retainedPurification (encode : BasisLookup.Encoding N w)
 theorem retainedPurification_distance (encode : BasisLookup.Encoding N w)
     (a : ConcreteExperiment.Algorithm N w) :
     (retainedPurification encode a).distance =
-      ‖onOracle a.Workspace (PolarEmbedding.candidate N)
+      ‖onOracle a.Workspace (PolarEmbedding.isometry N)
         (ConcreteExperiment.exactVector encode a) - ConcreteExperiment.compressedVector encode a‖ := by
   change ‖coordinateIsometry a.Workspace (Database N) _ -
     coordinateIsometry a.Workspace (Database N) _‖ = _
   rw [← map_sub, LinearIsometryEquiv.norm_map]
 
-/-- The discarded coordinates join the actual common database ancilla. -/
+/-- Reassign the discarded coordinates to the common database ancilla. -/
 def outputPurification (encode : BasisLookup.Encoding N w)
     (a : OutputExperiment.Algorithm N w) :
     CommonPurification (OutputExperiment.exactFinal encode a)
       (OutputExperiment.compressedFinal encode a) where
   ancillaDim := Fintype.card (a.Discard × Database N)
   exactVector := coordinateState (discardVector a.split
-    (onOracle a.base.Workspace (PolarEmbedding.candidate N)
+    (onOracle a.base.Workspace (PolarEmbedding.isometry N)
       (ConcreteExperiment.exactVector encode a.base)))
   compressedVector := coordinateState (OutputExperiment.compressedVector encode a)
   exact_normalized := by
@@ -69,8 +66,8 @@ def outputPurification (encode : BasisLookup.Encoding N w)
     exact (OutputExperiment.exactFinal_eq_discardMatrix encode a).symm
   compressed_reduction := reducedState_coordinateState _
 
-/-- Discarding any output factor preserves the distance of this concrete
-purification pair because both vectors undergo the same coordinate isometry. -/
+/-- Moving an output factor to the shared ancilla preserves the distance between the two
+purifications. -/
 theorem outputPurification_distance (encode : BasisLookup.Encoding N w)
     (a : OutputExperiment.Algorithm N w) :
     (outputPurification encode a).distance = (retainedPurification encode a.base).distance := by

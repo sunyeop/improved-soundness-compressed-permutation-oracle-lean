@@ -1,6 +1,11 @@
 import QuantumOracle.Model.Query
 
-/-! Actual lookup amplitudes at arbitrary answer-register values. -/
+/-!
+# Lookup amplitudes
+
+The coordinate formulas describe ordinary and marked lookups for arbitrary initial
+values of the answer register.
+-/
 
 noncomputable section
 

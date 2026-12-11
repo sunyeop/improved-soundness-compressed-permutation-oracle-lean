@@ -3,13 +3,11 @@ import QuantumOracle.Model.WorkspaceKnowledge
 import QuantumOracle.Model.ExactCoherentQuery
 
 /-!
-# Degree growth of actual coherent exact queries
+# Growth of the knowledge spaces under a permutation query
 
-Every output-workspace slice is an answer-dependent selection of input slices.
-The selection theorem applies to the actual forward or inverse answer. This
-covers coherent enable, direction and input registers, arbitrary output values,
-ordinary/marked queries on a common workspace, and an arbitrary finite auxiliary
-register entangled with the query and oracle registers.
+For each permutation, its response selects the input slice that contributes to an output
+slice. This increases the knowledge level by at most one, including for marked or coherently
+controlled queries and in the presence of an auxiliary register.
 -/
 
 noncomputable section
@@ -20,7 +18,7 @@ open PermutationExtensions KnowledgeSpace WorkspaceKnowledge ExactCoherentQuery
 
 variable {N w t : ℕ}
 
-/-- The complete actual query has one-step growth on the exact consistency spaces. -/
+/-- A coherent query increases the knowledge level by at most one. -/
 theorem query_supported (encode : BasisLookup.Encoding N w) (marked : Bool)
     (ht : t < N) {ψ : EuclideanSpace ℂ (Args N w × Perm N)}
     (hψ : Supported (K N t) ψ) :
@@ -37,8 +35,8 @@ theorem query_supported (encode : BasisLookup.Encoding N w) (marked : Bool)
   rw [heq]
   exact h
 
-/-- The actual coherent query, tensored with the identity on an auxiliary register.
-The reassociation keeps the full workspace on the left of the oracle register. -/
+/-- Tensor the query with the identity on an auxiliary register, keeping the workspace to the
+left of the permutation register. -/
 def liftedQuery (Aux : Type*) [Fintype Aux] (encode : BasisLookup.Encoding N w)
     (marked : Bool) :
     EuclideanSpace ℂ ((Aux × Args N w) × Perm N) ≃ₗᵢ[ℂ]
@@ -80,7 +78,7 @@ theorem liftedQuery_supported {Aux : Type*} [Fintype Aux]
   rw [heq]
   exact h
 
-/-- Saturation at the full space makes the growth statement valid for every query count. -/
+/-- Since level N is the full space, the capped degree bound holds for every query count. -/
 theorem liftedQuery_supported_min {Aux : Type*} [Fintype Aux]
     (encode : BasisLookup.Encoding N w) (marked : Bool) (t : ℕ)
     {ψ : EuclideanSpace ℂ ((Aux × Args N w) × Perm N)}

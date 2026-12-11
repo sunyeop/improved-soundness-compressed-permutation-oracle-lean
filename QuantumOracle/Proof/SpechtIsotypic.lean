@@ -1,14 +1,12 @@
 import QuantumOracle.Proof.SpechtLayers
 
 /-!
-# Actual full Specht isotypic blocks of the regular permutation register
+# Specht isotypic components of the permutation register
 
-`SpechtGram.space` is one concrete irreducible left ideal. Here `component`
-contains every isomorphic left submodule of the regular group algebra, and
-`space` transports that whole isotypic component to the actual Hilbert space.
-The actual Gram scalar extends to all these copies and the blocks span the
-register. No Hilbert orthogonality or residual branching statement is claimed
-by the algebraic spanning result.
+`SpechtGram.space` is one irreducible left ideal. `component` is the sum of all
+isomorphic copies in the regular group algebra, and `space` carries that component to
+the permutation register. The Gram scalar is the same on every copy, and the isotypic
+components span the register.
 -/
 
 noncomputable section
@@ -17,7 +15,7 @@ namespace QuantumOracle.SpechtIsotypic
 
 open PermutationExtensions GramConvolution SpechtCharacter
 
-/-- The full regular left-isotypic component of the actual constructed Specht module. -/
+/-- The full regular left-isotypic component of the constructed Specht module. -/
 def component (N : ℕ) (la : Nat.Partition N) :
     Submodule (GroupAlgebra N) (GroupAlgebra N) :=
   isotypicComponent (GroupAlgebra N) (GroupAlgebra N) (SpechtFoundation.specht N la)
@@ -39,7 +37,7 @@ theorem spechtSpace_le_space (N : ℕ) (la : Nat.Partition N) :
     SpechtGram.space N la ≤ space N la :=
   fun _ hh => specht_le_component N la hh
 
-/-- The central actual Gram convolution on the entire regular group algebra. -/
+/-- Central Gram convolution on the regular group algebra. -/
 def algebraGram (N t : ℕ) : GroupAlgebra N →ₗ[GroupAlgebra N] GroupAlgebra N where
   toFun a := kernel N t * a
   map_add' := fun a b => mul_add _ _ _
@@ -50,7 +48,7 @@ def algebraGram (N t : ℕ) : GroupAlgebra N →ₗ[GroupAlgebra N] GroupAlgebra
 @[simp] theorem algebraGram_apply (N t : ℕ) (a : GroupAlgebra N) :
     algebraGram N t a = kernel N t * a := rfl
 
-/-- The already computed scalar on the defining Specht module, in module-action form. -/
+/-- Scalar action of the Gram element on the defining Specht module. -/
 theorem kernel_smul_specht (N t : ℕ) (la : Nat.Partition N)
     (v : SpechtFoundation.specht N la) :
     kernel N t • v = eigenvalue N t la • v := by
@@ -58,7 +56,7 @@ theorem kernel_smul_specht (N t : ℕ) (la : Nat.Partition N)
   rw [← scalar_eq_eigenvalue N t la c hc]
   exact hc v
 
-/-- Module isomorphisms carry the same actual central Gram scalar to every copy. -/
+/-- Module isomorphisms carry the same central Gram scalar to every copy. -/
 theorem algebraGram_eq_eigenvalue (N t : ℕ) (la : Nat.Partition N)
     {a : GroupAlgebra N} (ha : a ∈ component N la) :
     algebraGram N t a = eigenvalue N t la • a := by
@@ -80,7 +78,7 @@ theorem algebraGram_eq_eigenvalue (N t : ℕ) (la : Nat.Partition N)
   change algebraGram N t a - eigenvalue N t la • a = 0 at hz
   exact sub_eq_zero.mp hz
 
-/-- The original extension Gram operator has the proved scalar on the whole block. -/
+/-- The extension Gram operator acts as the same scalar on the full isotypic component. -/
 theorem gram_eq_eigenvalue (N t : ℕ) (la : Nat.Partition N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ space N la) :
     GramFiltration.gram N t h = eigenvalue N t la • h := by
@@ -88,7 +86,8 @@ theorem gram_eq_eigenvalue (N t : ℕ) (la : Nat.Partition N)
   rw [equiv_gram_left, map_smul]
   exact algebraGram_eq_eigenvalue N t la hh
 
-/-- Completeness of the actual constructed Specht modules gives algebraic spanning. -/
+/-- Completeness of the Specht modules implies that their isotypic components span the
+group algebra. -/
 theorem iSup_component_eq_top (N : ℕ) : (⨆ la : Nat.Partition N, component N la) = ⊤ := by
   apply top_unique
   rw [← sSup_isotypicComponents (GroupAlgebra N) (GroupAlgebra N)]
@@ -100,7 +99,7 @@ theorem iSup_component_eq_top (N : ℕ) : (⨆ la : Nat.Partition N, component N
   rw [e.isotypicComponent_eq]
   exact le_iSup (component N) la
 
-/-- The full isotypic blocks exhaust the actual regular permutation register. -/
+/-- The full isotypic blocks exhaust the regular permutation register. -/
 theorem iSup_space_eq_top (N : ℕ) : (⨆ la : Nat.Partition N, space N la) = ⊤ := by
   apply Submodule.map_injective_of_injective (equiv N).injective
   rw [Submodule.map_iSup]

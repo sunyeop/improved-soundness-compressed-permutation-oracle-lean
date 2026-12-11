@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""Check the first-party import boundary between Model, Statement, and Proof.
+"""Check imports between the Model, Statement, and Proof modules.
 
-This is a source-architecture audit, not a Lean parser or a kernel verifier.
-All first-party module references must resolve to source files in this checkout.
-Mathlib, its pinned Aesop tactic dependency, and Lean's own libraries are terminal
-boundaries; Lake separately
-checks external module availability during the build. No definition or proof
-body is classified by this script.
+Each project import must resolve to a source file. Lake checks imports from
+Lean, Mathlib, and their dependencies when it builds the project.
 """
 
 import argparse
@@ -72,8 +68,8 @@ def code_only(text):
     return "".join(out)
 
 
-def imports(text):
-    """Read Lean 4.32's module header, including public/meta/import all.
+def read_imports(text):
+    """Read module names and line numbers from a Lean import header.
 
     Each import takes one module name. Whitespace, including newlines, can
     separate header tokens. Unusual module identifiers fail explicitly instead
@@ -116,12 +112,12 @@ def imports(text):
     return result
 
 
-def layer(module):
+def module_layer(module):
     parts = module.split(".")
     return parts[1] if len(parts) > 2 and parts[1] in LAYERS else "Compatibility/Public"
 
 
-def is_local(module):
+def is_project_module(module):
     return module == "QuantumOracle" or module.startswith("QuantumOracle.")
 
 
@@ -142,19 +138,19 @@ def audit(root):
             continue
         paths[module] = relative
         try:
-            graph[module] = imports(path.read_text(encoding="utf-8-sig"))
+            graph[module] = read_imports(path.read_text(encoding="utf-8-sig"))
         except (OSError, UnicodeError, ValueError) as exc:
             violations.append({"kind": "unreadableImports", "module": module,
                                "path": relative, "detail": str(exc)})
             graph[module] = []
 
     for module, edges in sorted(graph.items()):
-        source_layer = layer(module)
+        source_layer = module_layer(module)
         for edge in edges:
             target = edge["module"]
             details = {"module": module, "path": paths[module], "line": edge["line"],
                        "import": target}
-            if is_local(target) and target not in graph:
+            if is_project_module(target) and target not in graph:
                 violations.append({"kind": "missingFirstPartyModule", **details})
             if source_layer == "Compatibility/Public":
                 continue
@@ -163,8 +159,8 @@ def audit(root):
                 allowed_layers.add("Statement")
             if source_layer == "Proof":
                 allowed_layers.add("Proof")
-            if is_local(target):
-                allowed = layer(target) in allowed_layers
+            if is_project_module(target):
+                allowed = module_layer(target) in allowed_layers
             else:
                 allowed = source_layer == "Proof" or target.split(".")[0] in TRUSTED_ROOTS
             if not allowed:
@@ -172,15 +168,14 @@ def audit(root):
                                    "sourceLayer": source_layer,
                                    "allowedFirstPartyLayers": sorted(allowed_layers)})
 
-    counts = Counter(layer(module) for module in graph)
+    counts = Counter(module_layer(module) for module in graph)
     for required in LAYERS:
         if not counts[required]:
             violations.append({"kind": "missingLayer", "layer": required})
     if STATEMENT not in graph:
         violations.append({"kind": "missingStatement", "module": STATEMENT})
 
-    # Record complete paths from the public proposition so a leak through an
-    # otherwise harmless-looking intermediate import is easy to diagnose.
+    # Keep the import path so a violation can be traced back to the statement.
     pending = deque([(STATEMENT, [STATEMENT])]) if STATEMENT in graph else deque()
     closure, external = set(), set()
     while pending:
@@ -188,11 +183,11 @@ def audit(root):
         if module in closure:
             continue
         closure.add(module)
-        if layer(module) not in {"Model", "Statement"}:
+        if module_layer(module) not in {"Model", "Statement"}:
             violations.append({"kind": "statementProofLeak", "importPath": chain})
         for edge in graph.get(module, []):
             target = edge["module"]
-            if is_local(target):
+            if is_project_module(target):
                 if target in graph:
                     pending.append((target, chain + [target]))
             else:
@@ -210,7 +205,7 @@ def audit(root):
         "layerModules": {name: counts[name] for name in (*LAYERS, "Compatibility/Public")},
         "statementRoot": STATEMENT,
         "statementFirstPartyModules": len(closure),
-        "statementLayerModules": dict(sorted(Counter(layer(module) for module in closure).items())),
+        "statementLayerModules": dict(sorted(Counter(module_layer(module) for module in closure).items())),
         "statementModules": sorted(closure),
         "statementExternalImports": sorted(external),
         "violations": violations,

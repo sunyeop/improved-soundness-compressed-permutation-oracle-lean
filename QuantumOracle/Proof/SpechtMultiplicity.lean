@@ -3,15 +3,12 @@ import Mathlib.Data.Fintype.CardEmbedding
 import Mathlib.RepresentationTheory.Character
 
 /-!
-# Actual tuple multiplicities in the extension Gram spectrum
+# Tuple multiplicities in the Gram spectrum
 
-The permutation representation on ordered tuples of distinct points is
-constructed on functions on `Fin t ↪ Fin N`. Its trace counts fixed tuples.
-The multiplicity below is the actual dimension of an intertwiner space into
-the constructed Specht representation, not a scalar prescribed from Gram.
-
-`SpechtBranchingPaths` proves the branching recurrence for this dimension;
-`SpechtMinimalMultiplicity` computes its tableau count at the first degree.
+The representation on functions on `Fin t ↪ Fin N` permutes the ordered tuples of
+distinct points, so its character counts fixed tuples. The multiplicity is the dimension
+of the space of intertwiners into a Specht module. `SpechtBranchingPaths` gives its
+branching recurrence, and `SpechtMinimalMultiplicity` evaluates it at the first degree.
 -/
 
 noncomputable section
@@ -24,14 +21,14 @@ open scoped BigOperators Classical
 /-- Ordered tuples of distinct points, including the empty tuple. -/
 abbrev Tuple (N t : ℕ) := Fin t ↪ Fin N
 
-/-- Relabel every entry of an actual tuple. -/
+/-- Relabel every entry of a tuple. -/
 def tuplePerm (N t : ℕ) (π : Perm N) : Equiv.Perm (Tuple N t) :=
   Equiv.embeddingCongr (Equiv.refl _) π
 
 @[simp] theorem tuplePerm_apply (N t : ℕ) (π : Perm N) (e : Tuple N t) (i : Fin t) :
     tuplePerm N t π e i = π (e i) := rfl
 
-/-- The actual permutation action on tuple-coordinate functions. -/
+/-- The permutation action on tuple-coordinate functions. -/
 def tupleRepresentation (N t : ℕ) : Representation ℂ (Perm N) (Tuple N t → ℂ) where
   toFun π := LinearMap.funLeft ℂ ℂ (tuplePerm N t π⁻¹)
   map_one' := by
@@ -52,7 +49,7 @@ def tupleRepresentation (N t : ℕ) : Representation ℂ (Perm N) (Tuple N t →
     (f : Tuple N t → ℂ) (e : Tuple N t) :
     tupleRepresentation N t π f e = f (tuplePerm N t π⁻¹ e) := rfl
 
-/-- A fixed tuple is exactly an injection into the actual fixed-point set. -/
+/-- A fixed tuple is exactly an injection into the fixed-point set. -/
 def fixedTupleEquiv (N t : ℕ) (π : Perm N) :
     {e : Tuple N t // tuplePerm N t π e = e} ≃
       (Fin t ↪ {x : Fin N // π x = x}) where
@@ -98,13 +95,13 @@ theorem tuple_character (N t : ℕ) (π : Perm N) :
   change ((Fintype.card {x : Fin N // π.symm x = x}).descFactorial t : ℂ) = _
   rw [card_fixedPoints_symm]
 
-/-- The actual dimension of equivariant maps from the tuple permutation
-representation into the actual Specht module. -/
+/-- The dimension of equivariant maps from the tuple permutation representation into the
+Specht module. -/
 def tupleMultiplicity (N t : ℕ) (la : Nat.Partition N) : ℕ :=
   Module.finrank ℂ
     (Representation.IntertwiningMap (tupleRepresentation N t) (representation N la))
 
-/-- Character orthogonality computes the actual intertwiner dimension. -/
+/-- Character orthogonality computes the intertwiner dimension. -/
 theorem tupleMultiplicity_eq_character_average (N t : ℕ) (la : Nat.Partition N) :
     (tupleMultiplicity N t la : ℂ) =
       (N.factorial : ℂ)⁻¹ * ∑ π : Perm N,
@@ -117,7 +114,7 @@ theorem tupleMultiplicity_eq_character_average (N t : ℕ) (la : Nat.Partition N
     ← character_eq_trace, Nat.card_eq_fintype_card, Fintype.card_perm,
     Fintype.card_fin] using hm.symm
 
-/-- The fixed-tuple character average is an actual natural-number dimension. -/
+/-- The fixed-tuple character average equals the dimension of the intertwiner space. -/
 theorem tupleMultiplicity_eq_fixedPoint_average (N t : ℕ) (la : Nat.Partition N) :
     (tupleMultiplicity N t la : ℂ) =
       (N.factorial : ℂ)⁻¹ * ∑ π : Perm N,
@@ -127,7 +124,7 @@ theorem tupleMultiplicity_eq_fixedPoint_average (N t : ℕ) (la : Nat.Partition 
   simp_rw [tuple_character, mul_comm (character N la _)]
   rfl
 
-/-- The counted Gram kernel is the correctly normalized actual tuple character. -/
+/-- The Gram kernel is the tuple character times its normalization factor. -/
 theorem kernel_coeff_eq_tuple_character (N t : ℕ) (ht : t ≤ N) (π : Perm N) :
     (GramConvolution.kernel N t).coeff π =
       (N.choose t : ℂ) / (N.factorial : ℂ) *
@@ -145,8 +142,8 @@ theorem kernel_coeff_eq_tuple_character (N t : ℕ) (ht : t ≤ N) (π : Perm N)
   rw [← hfactor]
   ring
 
-/-- The actual Gram eigenvalue is a binomial coefficient times the actual
-tuple-intertwiner multiplicity divided by the actual Specht dimension. -/
+/-- The Gram eigenvalue is a binomial coefficient times the tuple-intertwiner
+multiplicity divided by the Specht dimension. -/
 theorem eigenvalue_eq_choose_mul_multiplicity (N t : ℕ) (ht : t ≤ N)
     (la : Nat.Partition N) :
     SpechtCharacter.eigenvalue N t la =

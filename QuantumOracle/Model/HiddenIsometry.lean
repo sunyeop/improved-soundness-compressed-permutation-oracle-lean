@@ -2,12 +2,10 @@ import QuantumOracle.Model.WorkspaceKnowledge
 import QuantumOracle.Model.PurificationDistance
 
 /-!
-# Isometries of an actual hidden register
+# Isometries on the hidden register
 
-Every genuine linear isometry on a finite hidden register lifts to a linear
-isometry of the joint workspace and hidden system. The workspace reduction is
-unchanged. These statements take an actual isometry as input and do not assert
-that any particular harmonic embedding has already been constructed.
+A linear isometry on a finite hidden register acts independently at each workspace coordinate
+and preserves the reduced workspace matrix.
 -/
 
 noncomputable section
@@ -24,15 +22,15 @@ def reduced (ψ : EuclideanSpace ℂ (A × O)) : Matrix A A ℂ :=
   fun a b => ∑ o : O, ψ (a, o) * star (ψ (b, o))
 
 omit [Fintype A] in
-/-- Matrix entries are exactly the inner products of the oracle slices. -/
+/-- The entries of the reduced matrix are inner products of oracle slices. -/
 theorem reduced_eq_inner (ψ : EuclideanSpace ℂ (A × O)) (a b : A) :
     reduced ψ a b = ⟪slice ψ b, slice ψ a⟫_ℂ := rfl
 
-/-- The generic reduction is definitionally the existing finite-index reduction. -/
+/-- With numbered bases, the reduction agrees with `reducedState`. -/
 theorem reduced_eq_reducedState {d n : ℕ} (ψ : PureState d n) :
     reduced ψ = reducedState ψ := rfl
 
-/-- Joint norm squared decomposes into the norms of the hidden-register slices. -/
+/-- The squared joint norm is the sum of the squared norms of the hidden-register slices. -/
 theorem norm_sq_eq_sum_slices (ψ : EuclideanSpace ℂ (A × O)) :
     ‖ψ‖ ^ 2 = ∑ a : A, ‖slice ψ a‖ ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq, Fintype.sum_prod_type]
@@ -41,7 +39,7 @@ theorem norm_sq_eq_sum_slices (ψ : EuclideanSpace ℂ (A × O)) :
   rw [EuclideanSpace.norm_sq_eq]
   rfl
 
-/-- Apply an actual hidden-register isometry independently at each workspace coordinate. -/
+/-- Apply a hidden-register isometry at each workspace coordinate. -/
 def onOracle (A : Type*) [Fintype A]
     (W : EuclideanSpace ℂ O →ₗᵢ[ℂ] EuclideanSpace ℂ P) :
     EuclideanSpace ℂ (A × O) →ₗᵢ[ℂ] EuclideanSpace ℂ (A × P) where
@@ -81,7 +79,7 @@ theorem norm_onOracle
     (ψ : EuclideanSpace ℂ (A × O)) : ‖onOracle A W ψ‖ = ‖ψ‖ :=
   (onOracle A W).norm_map ψ
 
-/-- The actual workspace density matrix is invariant under a hidden isometry. -/
+/-- An isometry on the hidden register preserves the reduced workspace matrix. -/
 theorem reduced_onOracle
     (W : EuclideanSpace ℂ O →ₗᵢ[ℂ] EuclideanSpace ℂ P)
     (ψ : EuclideanSpace ℂ (A × O)) : reduced (onOracle A W ψ) = reduced ψ := by

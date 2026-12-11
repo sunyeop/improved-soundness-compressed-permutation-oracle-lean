@@ -4,13 +4,11 @@ import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Algebra.BigOperators.Intervals
 
 /-!
-# Actual first-row and tail hook factorization
+# Factoring the hook product along the first row
 
-The tail is obtained by deleting the first row of an actual Young diagram and
-shifting the remaining rows up. Hooks below the first row are unchanged. Thus
-the full hook product factors into the first-row hooks and the tail hooks.
-The actual first-row product divided by its row-length factorial is the
-`normalizedRowProduct` previously bounded using actual column heights.
+Removing the first row preserves all hook lengths below it. The hook product thus
+factors into the first-row hooks and the hook product of the tail. Dividing the
+first-row product by the factorial of the row length gives `normalizedRowProduct`.
 -/
 
 noncomputable section
@@ -30,7 +28,7 @@ def shiftRow : (ℕ × ℕ) ↪ (ℕ × ℕ) where
     · exact Nat.add_right_cancel (congrArg Prod.fst hpq)
     · simpa only using congrArg (fun z : ℕ × ℕ => z.2) hpq
 
-/-- Delete the actual first row and reindex every later row by one less. -/
+/-- Delete the first row and reindex every later row by one less. -/
 def tail (μ : YoungDiagram) : YoungDiagram where
   cells := μ.cells.preimage shiftRow shiftRow.injective.injOn
   isLowerSet := by
@@ -84,8 +82,8 @@ theorem tail_map_cells (μ : YoungDiagram) :
       refine Finset.mem_map.mpr ⟨(i, j), ?_, rfl⟩
       exact (mem_tail μ (i, j)).mpr hm
 
-/-- The usual hook statistic on coordinates; equality with actual hook cardinality
-is asserted only for cells of the diagram. -/
+/-- The arm-plus-leg-plus-one formula on coordinates. On a diagram cell it counts the
+cells in the hook. -/
 def hookAt (μ : YoungDiagram) (p : ℕ × ℕ) : ℕ :=
   (μ.rowLen p.1 - p.2) + (μ.colLen p.2 - p.1) - 1
 
@@ -106,11 +104,11 @@ theorem hookAt_shiftRow (μ : YoungDiagram) {p : ℕ × ℕ} (hp : p ∈ tail μ
   simp only [hookAt, tail_rowLen, tail_colLen, shiftRow, Function.Embedding.coeFn_mk]
   omega
 
-/-- Product of the actual hook statistics over the actual first row. -/
+/-- Product of the hook statistics over the first row. -/
 def firstRowHookProduct (μ : YoungDiagram) : ℕ :=
   ∏ p ∈ μ.row 0, hookAt μ p
 
-/-- All hooks below the first row are exactly the tail's hooks. -/
+/-- Removing the first row preserves the hooks of all cells below it. -/
 theorem hookProduct_factorization (μ : YoungDiagram) :
     hookProduct μ = firstRowHookProduct μ * hookProduct (tail μ) := by
   rw [hookProduct_eq_prod_hookAt, hookProduct_eq_prod_hookAt]
@@ -150,8 +148,8 @@ theorem prod_range_sub_eq_factorial (a : ℕ) :
     _ = ∏ j ∈ Finset.range a, (j + 1) := Finset.prod_range_reflect (fun j => j + 1) a
     _ = _ := Finset.prod_range_add_one_eq_factorial a
 
-/-- The normalized row product is the actual first-row hook product divided by
-the actual first-row factorial, including the empty diagram. -/
+/-- Dividing the first-row hook product by the factorial of its length gives the
+normalized row product. -/
 theorem firstRowHookProduct_div_factorial (μ : YoungDiagram) :
     (firstRowHookProduct μ : ℝ) / (μ.rowLen 0).factorial =
       normalizedRowProduct (μ.rowLen 0) (tail μ) := by
@@ -164,7 +162,7 @@ theorem firstRowHookProduct_div_factorial (μ : YoungDiagram) :
   have hj' : j ≤ μ.rowLen 0 := (Finset.mem_range.mp hj).le
   simp only [Nat.cast_add, Nat.cast_sub hj', rowFactor]
 
-/-- The actual full hook ratio also gives the normalized row product. -/
+/-- The full hook ratio also gives the normalized row product. -/
 theorem hookProduct_div_tail_factorial (μ : YoungDiagram) :
     (hookProduct μ : ℝ) / ((μ.rowLen 0).factorial * hookProduct (tail μ)) =
       normalizedRowProduct (μ.rowLen 0) (tail μ) := by
@@ -174,7 +172,7 @@ theorem hookProduct_div_tail_factorial (μ : YoungDiagram) :
     ← firstRowHookProduct_div_factorial]
   exact mul_div_mul_right _ _ ht
 
-/-- The actual diagram splits into its first row and tail, also at the level of cardinality. -/
+/-- The size of the diagram is the sum of its first-row length and its tail size. -/
 theorem card_eq_firstRow_add_tail (μ : YoungDiagram) :
     μ.card = μ.rowLen 0 + (tail μ).card := by
   have h := Finset.card_filter_add_card_filter_not (s := μ.cells) (fun p : ℕ × ℕ => p.1 = 0)
@@ -182,9 +180,8 @@ theorem card_eq_firstRow_add_tail (μ : YoungDiagram) :
   rw [YoungDiagram.rowLen_eq_card]
   exact h.symm
 
-/-- Applying the actual hook formulas identifies the minimal-degree tableau
-count ratio with the previously bounded row product. No representation or
-Gram-eigenvalue identity is assumed here. -/
+/-- The hook formulas express the ratio of tableau counts at the minimal degree as a
+normalized row product. -/
 theorem choose_mul_tableauCount_ratio (μ : YoungDiagram) :
     ((μ.card.choose (tail μ).card : ℕ) : ℝ) * standardTableauCount (tail μ) /
         standardTableauCount μ = normalizedRowProduct (μ.rowLen 0) (tail μ) := by

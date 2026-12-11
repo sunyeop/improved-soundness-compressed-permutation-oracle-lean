@@ -2,12 +2,11 @@ import QuantumOracle.Proof.ResidualPermutation
 import QuantumOracle.Proof.ResidualDatabase
 
 /-!
-# Actual consistency under insertion of a fixed answer
+# Consistency after inserting a prescribed answer
 
-Residual permutations and residual databases use the same increasing
-`Fin.succAbove` coordinates. Their actual extension predicates correspond, and
-the inserted database state has exactly the residual consistent amplitudes in
-its answer sector and zero amplitudes in all other answer sectors.
+Residual permutations and databases both use the increasing `Fin.succAbove` labelings.
+Inserting the prescribed pair preserves the residual amplitudes in its answer subspace
+and gives zero amplitude in the other answer subspaces.
 -/
 
 noncomputable section
@@ -18,7 +17,7 @@ open PermutationExtensions
 
 variable {N : ℕ}
 
-/-- Inserting the same actual answer preserves precisely the residual constraints. -/
+/-- Inserting the same answer preserves precisely the residual constraints. -/
 theorem extends_insert_iff (x y : Fin (N + 1)) (I : Database N) (σ : Perm N) :
     Extends (ResidualDatabase.insert x y I) (ResidualPermutation.insert x y σ) ↔
       Extends I σ := by
@@ -34,14 +33,15 @@ theorem extends_insert_iff (x y : Fin (N + 1)) (I : Database N) (σ : Perm N) :
     · obtain ⟨u, v, huv, rfl, rfl⟩ := hres
       rw [ResidualPermutation.insert_succAbove, h u v huv]
 
-/-- Adding one fixed edge also increases the domain size, leaving its factorial amplitude unchanged. -/
+/-- Insertion increases the domain size and database size together, preserving the
+factorial in the consistent amplitude. -/
 @[simp] theorem amplitude_insert (x y : Fin (N + 1)) (I : Database N) :
     ConsistentState.amplitude (ResidualDatabase.insert x y I) =
       ConsistentState.amplitude I := by
   unfold ConsistentState.amplitude
   rw [ResidualDatabase.insert_size, Nat.add_sub_add_right]
 
-/-- Actual normalized consistency coefficients coincide in the matching answer sector. -/
+/-- Normalized consistency coefficients coincide in the matching answer sector. -/
 theorem vector_insert_apply (x y : Fin (N + 1)) (I : Database N) (σ : Perm N) :
     ConsistentState.vector (ResidualDatabase.insert x y I) (ResidualPermutation.insert x y σ) =
       ConsistentState.vector I σ := by
@@ -56,7 +56,8 @@ theorem vector_insert_apply_of_answer_ne (x y : Fin (N + 1)) (I : Database N)
   intro h
   exact hπ (h x y (ResidualDatabase.insert_contains x y I))
 
-/-- In actual answer/residual coordinates, precisely the prescribed answer survives. -/
+/-- In answer and residual coordinates, the inserted state is supported on the
+prescribed answer. -/
 theorem reindex_vector_insert (x y z : Fin (N + 1)) (I : Database N) (σ : Perm N) :
     ResidualPermutation.reindex x (ConsistentState.vector (ResidualDatabase.insert x y I))
         (z, σ) = if z = y then ConsistentState.vector I σ else 0 := by

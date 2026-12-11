@@ -1,11 +1,11 @@
 import QuantumOracle.Proof.TailBranching
 
-/-! # The two actual corner-branching cases
+/-!
+# Removing a corner from the first row or the tail
 
-Removing a corner either shortens the first row and leaves the tail unchanged,
-or preserves the first row and removes one actual corner of the tail. The
-corresponding quotients of actual normalized row products satisfy the sparse
-degree estimates, without any eigenvalue or overlap hypothesis.
+Removing a corner either shortens the first row and preserves the tail, or preserves the
+first row and removes a tail corner. The corresponding ratios of normalized row products
+give the bounds in the sparse-degree range.
 -/
 
 noncomputable section
@@ -42,7 +42,7 @@ theorem rowLen_eq_of_erase_below {mu nu : YoungDiagram} {p : ℕ × ℕ}
     exact hp (congrArg Prod.fst he).symm
   exact and_iff_right hne
 
-/-- This is the exact corner classification; no sparsity assumption is needed. -/
+/-- Removing a corner either shortens the first row or removes a tail corner. -/
 theorem branching_cases {N : ℕ} (la : Nat.Partition (N + 1))
     (mu : Nat.Partition N) (hmu : mu ∈ removeCorners la) :
     ((diagram mu).rowLen 0 + 1 = (diagram la).rowLen 0 ∧
@@ -112,7 +112,7 @@ theorem tail_product_ratio {N : ℕ} (la : Nat.Partition (N + 1))
   rw [heq, hc]
   exact normalizedRowProduct_tailCorner_ratio _ _ ha c
 
-/-- The quotient orientation specified by which actual row the branch removes. -/
+/-- The order of the row products in the quotient depends on which row loses a corner. -/
 def branchRatio {N : ℕ} (la : Nat.Partition (N + 1)) (mu : Nat.Partition N) : ℝ :=
   if (diagram mu).rowLen 0 = (diagram la).rowLen 0 then
     normalizedRowProduct ((diagram mu).rowLen 0) (tail (diagram mu)) /
@@ -128,7 +128,8 @@ theorem branchRatio_pos {N : ℕ} (la : Nat.Partition (N + 1))
   unfold branchRatio
   split <;> exact div_pos (by assumption) (by assumption)
 
-/-- The two manuscript scalar estimates applied to actual partition branches. -/
+/-- The deficit of the row-product ratio obeys the same upper bound in both branching
+cases. -/
 theorem branchRatio_deficit_le_two_div {N : ℕ} (la : Nat.Partition (N + 1))
     (mu : Nat.Partition N) (hmu : mu ∈ removeCorners la)
     (hsparse : 4 * (tail (diagram la)).card ≤ N + 1) :

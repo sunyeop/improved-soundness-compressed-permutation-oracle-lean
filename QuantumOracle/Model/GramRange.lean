@@ -1,7 +1,10 @@
 import QuantumOracle.Model.KnowledgeSpace
 
-/-! The range equality used after Appendix A's spectrum lemma is finite-dimensional
-linear algebra and is independent of the symmetric-group spectral calculation. -/
+/-!
+# Range of the Gram operator
+
+The completion map and its Gram operator have the same range.
+-/
 
 noncomputable section
 
@@ -43,7 +46,7 @@ theorem range_comp_adjoint (A : EuclideanSpace ℂ C →ₗ[ℂ] EuclideanSpace 
   have hh := congrArg Submodule.orthogonal h
   simpa only [Submodule.orthogonal_orthogonal] using hh
 
-/-- The range of the actual `T T†` is exactly the span of size-t consistent states. -/
+/-- The range of `T T†` is the span of the size-t completion states. -/
 theorem range_T_comp_adjoint (N t : ℕ) :
     LinearMap.range ((ExtensionOperator.T N t).comp (ExtensionOperator.T N t).adjoint) =
       KnowledgeSpace.K N t := by

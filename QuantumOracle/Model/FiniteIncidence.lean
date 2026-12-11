@@ -1,8 +1,12 @@
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Data.Fintype.Card
 
-/-! Finite incidence matrices and their actual Euclidean adjoints. These are
-general algebraic counting identities, to be instantiated by permutation extensions. -/
+/-!
+# Incidence matrices and their adjoints
+
+An entry of the Gram matrix counts the columns incident to both row indices, weighted by the
+squared magnitude of the incidence amplitude.
+-/
 
 noncomputable section
 
@@ -40,7 +44,7 @@ theorem toEuclideanLin_mul {D : Type*} [Fintype D] [DecidableEq C] [DecidableEq 
     Matrix.mulVec A (Matrix.mulVec B (WithLp.ofLp ψ)) r
   rw [Matrix.mulVec_mulVec]
 
-/-- The matrix product here is the actual operator composed with its adjoint. -/
+/-- The matrix product represents the operator composed with its adjoint. -/
 theorem gram_operator [DecidableEq R] [DecidableEq C] (A : Matrix R C ℂ) :
     (A * A.conjTranspose).toEuclideanLin =
       A.toEuclideanLin.comp A.toEuclideanLin.adjoint := by

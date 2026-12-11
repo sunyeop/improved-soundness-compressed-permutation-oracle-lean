@@ -1,5 +1,5 @@
-# Invoke from any directory using the exact local toolchain selected by the project.
-# Package artifact downloads are disabled; setup.ps1 fetches the mathlib cache explicitly.
+# Run Lake with the project's local Lean toolchain.
+# setup.ps1 downloads the Mathlib cache.
 $ErrorActionPreference = 'Stop'
 $toolchainSpec = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'lean-toolchain') -Raw).Trim()
 if ($toolchainSpec -notmatch '^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)$') {

@@ -2,12 +2,11 @@ import QuantumOracle.Proof.GramFiltration
 import QuantumOracle.Model.HarmonicLayers
 
 /-!
-# The concrete extension Gram operators on actual harmonic layers
+# Extension Gram operators on harmonic layers
 
-Each Gram operator preserves every orthogonal degree space. Its restriction is
-self-adjoint and nonnegative, and the own-degree restriction is strictly
-positive and invertible. These statements include degree zero and empty
-out-of-range layers, with no assumptions about representation-theoretic spectra.
+Each Gram operator preserves every harmonic layer. Its restriction is self-adjoint and
+nonnegative. On the layer whose degree equals the database size, the restriction is
+positive definite and invertible.
 -/
 
 noncomputable section
@@ -17,14 +16,14 @@ namespace QuantumOracle.HarmonicGram
 open PermutationExtensions HarmonicLayers GramFiltration
 open scoped InnerProductSpace
 
-/-- All actual Gram operators preserve every actual harmonic degree. -/
+/-- All Gram operators preserve every harmonic degree. -/
 theorem gram_mem_H {N t : ℕ} (s : ℕ) {v : EuclideanSpace ℂ (Perm N)}
     (hv : v ∈ H N t) : gram N s v ∈ H N t := by
   cases t with
   | zero => exact gram_mem_knowledge s hv
   | succ t => exact gram_mem_layer s hv
 
-/-- The actual size-s Gram operator acting within harmonic degree t. -/
+/-- The size-s Gram operator acting within harmonic degree t. -/
 def gramOnLayer (N s t : ℕ) : H N t →ₗ[ℂ] H N t :=
   (gram N s).restrict fun _ hv => gram_mem_H s hv
 
@@ -60,7 +59,7 @@ theorem re_inner_gramOnLayer_nonneg (N s t : ℕ) (v : H N t) :
     0 ≤ (⟪v, gramOnLayer N s t v⟫_ℂ).re :=
   re_inner_gram_nonneg N s v
 
-/-- The own-degree Gram form is strictly positive on every nonzero layer vector. -/
+/-- On a nonzero vector of degree `t`, the size-`t` Gram form is strictly positive. -/
 theorem re_inner_gramOnLayer_pos (N t : ℕ) (v : H N t) (hne : v ≠ 0) :
     0 < (⟪v, gramOnLayer N t t v⟫_ℂ).re := by
   apply re_inner_gram_pos (H_le_K N t v.property)
@@ -81,7 +80,7 @@ theorem gramOnLayer_injective (N t : ℕ) : Function.Injective (gramOnLayer N t 
     (fun x : KnowledgeSpace.K N t => (x : EuclideanSpace ℂ (Perm N)))
     (gramRestrict_injective N t hK))
 
-/-- The own-degree Gram operator is an automorphism of the concrete harmonic layer. -/
+/-- The size-`t` Gram operator restricts to an automorphism of harmonic degree `t`. -/
 def gramLayerEquiv (N t : ℕ) : H N t ≃ₗ[ℂ] H N t :=
   LinearEquiv.ofInjectiveEndo (gramOnLayer N t t) (gramOnLayer_injective N t)
 

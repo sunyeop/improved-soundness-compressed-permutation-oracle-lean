@@ -2,12 +2,11 @@ import QuantumOracle.Proof.ConditioningSpechtBounds
 import QuantumOracle.Proof.ConditioningSoundness
 
 /-!
-# Assembly of the actual joint-component conditioning bounds
+# Combining bounds on joint Specht components
 
-The actual spectral decomposition and all numerical branch estimates are
-internal. Two structural obligations are explicit: corner support of the actual
-joint spaces, and orthogonality of the actual error images on distinct allowed
-joint spaces. Input Parseval alone is not used to claim output orthogonality.
+Assume that the joint components are supported on corner deletions and that the
+conditioning errors on distinct such components are orthogonal. Summing their squared
+errors then gives the bound on the knowledge space.
 -/
 
 noncomputable section
@@ -18,18 +17,18 @@ open PermutationExtensions SpechtFoundation HookRowFactorization
 open JointSpectralDecomposition
 open scoped BigOperators InnerProductSpace
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N : ℕ}
 
-/-- The actual conditioning discrepancy, as a complex linear map. -/
+/-- The difference between conditioning and decompression as a complex linear map. -/
 def error (x : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗ[ℂ] EuclideanSpace ℂ (Database (N + 1)) :=
   (Conditioning.J x).toLinearMap -
-    (Compression.pC x).toLinearEquiv.toLinearMap.comp (PolarEmbedding.candidate (N + 1)).toLinearMap
+    (Compression.pC x).toLinearEquiv.toLinearMap.comp (PolarEmbedding.isometry (N + 1)).toLinearMap
 
 @[simp] theorem error_apply (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
-    error x h = Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h) := rfl
+    error x h = Conditioning.J x h - Compression.pC x (PolarEmbedding.isometry (N + 1) h) := rfl
 
 /-- A reachable input has no joint component whose full tail degree exceeds its level. -/
 theorem project_eq_zero_of_tail_gt (x : Fin (N + 1)) (label : Labels N) {q : ℕ}
@@ -59,7 +58,8 @@ private theorem norm_sum_sq {I E : Type*} [Fintype I] [NormedAddCommGroup E]
     rfl
   · simp
 
-/-- The precise two structural inputs still needed to assemble the branch bounds. -/
+/-- Corner support and orthogonality of the error images give the conditioning bound on
+the knowledge space. -/
 theorem bound_of_support_and_error_orthogonality (q : ℕ) (hq : 4 * q ≤ N + 1)
     (hsupport : ∀ (x : Fin (N + 1)) (label : Labels N)
       (h : EuclideanSpace ℂ (Perm (N + 1))), h ∈ space x label → h ≠ 0 →

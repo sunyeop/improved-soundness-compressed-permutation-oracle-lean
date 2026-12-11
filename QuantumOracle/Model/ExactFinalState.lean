@@ -3,12 +3,10 @@ import QuantumOracle.Model.HiddenIsometry
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
-# Actual final reduced states of exact executions
+# Reduced workspace states of permutation-oracle executions
 
-The workspace density matrix is obtained by the concrete finite partial trace
-of the previously constructed exact execution. Its Hermitian, positive
-semidefinite, and unit-trace properties are proved, rather than included as
-assumptions about an externally supplied matrix.
+The partial trace over the permutation register gives the final workspace state. For a
+normalized execution, its matrix is positive semidefinite and Hermitian with trace one.
 -/
 
 noncomputable section
@@ -22,12 +20,12 @@ section Reduction
 
 variable {A O : Type*} [Fintype A] [Fintype O]
 
-/-- The actual amplitudes, arranged as workspace rows and hidden-register columns. -/
+/-- Arrange the amplitudes as a matrix with workspace rows and hidden-register columns. -/
 def coefficientMatrix (ψ : EuclideanSpace ℂ (A × O)) : Matrix A O ℂ :=
   fun a o => ψ (a, o)
 
 omit [Fintype A] in
-/-- The finite partial trace is exactly the Gram matrix of the amplitudes. -/
+/-- The partial trace is the Gram matrix formed from the amplitude rows. -/
 theorem reduced_eq_gram (ψ : EuclideanSpace ℂ (A × O)) :
     reduced ψ = coefficientMatrix ψ * (coefficientMatrix ψ).conjTranspose := by
   ext a b
@@ -61,7 +59,7 @@ section ExactRun
 
 variable {N w : ℕ} {Aux : Type*} [Fintype Aux]
 
-/-- The exact algorithm's actual final workspace density matrix after `q` queries. -/
+/-- The reduced workspace state after q permutation queries. -/
 def finalReduced (encode : BasisLookup.Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -99,7 +97,7 @@ theorem finalReduced_trace (encode : BasisLookup.Encoding N w) (marked : ℕ →
     Matrix.trace (finalReduced encode marked gates φ q) = ((‖φ‖ ^ 2 : ℝ) : ℂ) := by
   rw [finalReduced, trace_reduced, run_norm]
 
-/-- Every normalized actual exact execution produces a genuine density matrix. -/
+/-- A normalized execution yields a workspace density matrix. -/
 theorem finalReduced_trace_one (encode : BasisLookup.Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))

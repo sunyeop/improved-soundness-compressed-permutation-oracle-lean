@@ -1,10 +1,10 @@
 import QuantumOracle.Proof.KernelEquivariance
 
 /-!
-# Actual input/output relabeling of partial-injection databases
+# Relabeling partial-injection databases
 
-The edge graph is transported by `(x,y) ↦ (α x, β y)`. This is the database
-counterpart of the actual permutation relabeling `π ↦ β π α⁻¹`.
+Relabeling each pair by `(x,y) ↦ (α x, β y)` corresponds to the permutation relabeling
+`π ↦ β π α⁻¹`.
 -/
 
 noncomputable section
@@ -15,7 +15,7 @@ open PermutationExtensions
 
 variable {N : ℕ}
 
-/-- Transport every actual edge by the input and output bijections. -/
+/-- Transport every edge by the input and output bijections. -/
 def relabel (α β : Perm N) (I : Database N) : Database N where
   edges := I.edges.map (Equiv.prodCongr α β).toEmbedding
   functional := by
@@ -47,14 +47,14 @@ def relabel (α β : Perm N) (I : Database N) : Database N where
     relabel α β (relabel α.symm β.symm I) = I := by
   simpa only [Equiv.symm_symm] using relabel_symm_relabel α.symm β.symm I
 
-/-- Actual basis permutation of all databases, with the inverse relabeling. -/
+/-- Relabeling the inputs and outputs permutes the database basis. -/
 def equiv (α β : Perm N) : Equiv.Perm (Database N) where
   toFun := relabel α β
   invFun := relabel α.symm β.symm
   left_inv := relabel_symm_relabel α β
   right_inv := relabel_relabel_symm α β
 
-/-- The actual database-register relabeling, extended linearly and isometrically. -/
+/-- The database-register relabeling, extended linearly and isometrically. -/
 def operator (α β : Perm N) :
     EuclideanSpace ℂ (Database N) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Database N) :=
   Query.linearLift (equiv α β)
@@ -68,7 +68,7 @@ def operator (α β : Perm N) :
     operator α β ψ (relabel α β I) = ψ I := by
   rw [operator_apply, relabel_symm_relabel]
 
-/-- Relabeling preserves precisely the actual extension constraints. -/
+/-- Relabeling preserves the extension relation. -/
 theorem extends_relabel_iff (α β : Perm N) (I : Database N) (π : Perm N) :
     Extends (relabel α β I) (KernelEquivariance.relabelPerm α β π) ↔ Extends I π := by
   constructor
