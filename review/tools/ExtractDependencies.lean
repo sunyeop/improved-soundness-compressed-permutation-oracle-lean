@@ -104,7 +104,7 @@ def extract : MetaM Unit := do
       continue
     let instanceDecl := isInstanceCore env n
     let typeDecl ← isTypeFormerType ci.type
-    let category := if proof then "proof-obligation" else if instanceDecl then "instance"
+    let category := if proof then "proof" else if instanceDecl then "instance"
       else if typeDecl then "type" else "definition"
     let typeDeps ← expressionDeps ci.type
     let value := if proof || n == rootName then none else ci.value? (allowOpaque := true)
@@ -134,7 +134,7 @@ def extract : MetaM Unit := do
       ("structuralDependencies", toJson structureDeps),
       ("dependencies", toJson deps)]
   let report := Json.mkObj [
-    ("schemaVersion", toJson (1 : Nat)),
+    ("schemaVersion", toJson (2 : Nat)),
     ("root", toJson rootName),
     ("rootTraversal", toJson "type of the theorem"),
     ("scope", toJson "Dependencies of the soundness statement"),
@@ -143,7 +143,7 @@ def extract : MetaM Unit := do
     ("boundaryModulePrefixes", toJson #["Mathlib", "Lean", "Std", "Init"]),
     ("sourceCoordinates", toJson "Lines start at 1 and Unicode code-point columns at 0. The end position is exclusive."),
     ("declarationCount", toJson nodes.size),
-    ("proofObligationCount", toJson proofCount),
+    ("proofDeclarationCount", toJson proofCount),
     ("traversedValueCount", toJson valueCount),
     ("externalBoundaryCount", toJson boundary.size),
     ("missingDeclarations", toJson (sortedNames missing)),
@@ -151,7 +151,7 @@ def extract : MetaM Unit := do
     ("externalBoundary", toJson boundary)]
   let path := "review/semantic-dependencies.json"
   IO.FS.writeFile path (report.pretty ++ "\n")
-  IO.println s!"Wrote {path}: {nodes.size} local declarations, {proofCount} proof obligations, {boundary.size} boundary declarations, {missing.size} missing."
+  IO.println s!"Wrote {path}: {nodes.size} local declarations, {proofCount} proof declarations, {boundary.size} boundary declarations, {missing.size} missing."
 
 end StatementReview
 

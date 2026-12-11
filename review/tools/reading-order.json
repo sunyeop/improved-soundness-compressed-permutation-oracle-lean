@@ -65,7 +65,7 @@
       "QuantumOracle.ExtensionOperator.T", "QuantumOracle.KnowledgeSpace.K",
       "QuantumOracle.HarmonicLayers.H", "QuantumOracle.RawHarmonic.raw",
       "QuantumOracle.RawEmbedding.total", "QuantumOracle.MatrixPolar.gramSqrt",
-      "QuantumOracle.MatrixPolar.normalize", "QuantumOracle.PolarEmbedding.candidate",
+      "QuantumOracle.MatrixPolar.normalize", "QuantumOracle.PolarEmbedding.isometry",
       "QuantumOracle.FiniteSoundnessWitness.outputPurification"
     ]
   },

@@ -20,25 +20,25 @@ open scoped InnerProductSpace
 
 variable {N : ℕ}
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 /-- Split off the answer, embed the residual permutation and insert the recorded pair. -/
 def J (x : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database (N + 1)) :=
   (ResidualDatabase.jointIota x).comp
-    ((HiddenIsometry.onOracle (Fin (N + 1)) (PolarEmbedding.candidate N)).comp
+    ((HiddenIsometry.onOracle (Fin (N + 1)) (PolarEmbedding.isometry N)).comp
       (ResidualPermutation.reindex x).toLinearIsometry)
 
 theorem J_apply (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
     J x h = ResidualDatabase.jointIota x
-      (HiddenIsometry.onOracle (Fin (N + 1)) (PolarEmbedding.candidate N)
+      (HiddenIsometry.onOracle (Fin (N + 1)) (PolarEmbedding.isometry N)
         (ResidualPermutation.reindex x h)) := rfl
 
 /-- The amplitude of an inserted database is its residual polar coefficient. -/
 @[simp] theorem J_apply_insert (x y : Fin (N + 1))
     (h : EuclideanSpace ℂ (Perm (N + 1))) (I : Database N) :
     J x h (ResidualDatabase.insert x y I) =
-      PolarEmbedding.candidate N (WorkspaceKnowledge.slice (ResidualPermutation.reindex x h) y) I := by
+      PolarEmbedding.isometry N (WorkspaceKnowledge.slice (ResidualPermutation.reindex x h) y) I := by
   rw [J_apply, ResidualDatabase.jointIota_apply_insert, HiddenIsometry.onOracle_apply]
 
 theorem J_apply_of_notMem (x : Fin (N + 1))
@@ -67,25 +67,25 @@ theorem J_inner (x : Fin (N + 1)) (h k : EuclideanSpace ℂ (Perm (N + 1))) :
 
 /-- The range of the polar embedding. -/
 abbrev Image (N : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Database N)) :=
-  LinearMap.range (PolarEmbedding.candidate N).toLinearMap
+  LinearMap.range (PolarEmbedding.isometry N).toLinearMap
 
 local instance imageInnerProductSpace (N : ℕ) : InnerProductSpace ℂ ↥(Image N) :=
   inferInstance
 
 /-- Condition on an encoded state by first inverting the polar embedding on its range. -/
 def D (x : Fin (N + 1)) : Image (N + 1) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database (N + 1)) :=
-  (J x).comp (PolarEmbedding.candidate (N + 1)).equivRange.symm.toLinearIsometry
+  (J x).comp (PolarEmbedding.isometry (N + 1)).equivRange.symm.toLinearIsometry
 
 /-- Applying `D` to the encoded state gives `J` applied to the original state. -/
-@[simp] theorem D_candidate (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
-    D x ((PolarEmbedding.candidate (N + 1)).equivRange h) = J x h := by
-  change J x ((PolarEmbedding.candidate (N + 1)).equivRange.symm
-    ((PolarEmbedding.candidate (N + 1)).equivRange h)) = _
+@[simp] theorem D_isometry (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
+    D x ((PolarEmbedding.isometry (N + 1)).equivRange h) = J x h := by
+  change J x ((PolarEmbedding.isometry (N + 1)).equivRange.symm
+    ((PolarEmbedding.isometry (N + 1)).equivRange h)) = _
   rw [LinearIsometryEquiv.symm_apply_apply]
 
-theorem D_apply_candidate (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
-    D x ⟨PolarEmbedding.candidate (N + 1) h, ⟨h, rfl⟩⟩ = J x h :=
-  D_candidate x h
+theorem D_apply_isometry (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
+    D x ⟨PolarEmbedding.isometry (N + 1) h, ⟨h, rfl⟩⟩ = J x h :=
+  D_isometry x h
 
 @[simp] theorem D_norm (x : Fin (N + 1)) (ψ : Image (N + 1)) : ‖D x ψ‖ = ‖ψ‖ :=
   (D x).norm_map ψ
@@ -95,23 +95,23 @@ theorem D_inner (x : Fin (N + 1)) (ψ φ : Image (N + 1)) :
 
 theorem D_apply_of_undefined (x : Fin (N + 1)) (ψ : Image (N + 1))
     (I : Database (N + 1)) (hx : x ∉ I.domain) : D x ψ I = 0 :=
-  J_apply_of_undefined x ((PolarEmbedding.candidate (N + 1)).equivRange.symm ψ) I hx
+  J_apply_of_undefined x ((PolarEmbedding.isometry (N + 1)).equivRange.symm ψ) I hx
 
 /-- The adjoint inverts the isometry on its image. -/
-@[simp] theorem candidate_adjoint_candidate (N : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
-    (PolarEmbedding.candidate N).toLinearMap.adjoint (PolarEmbedding.candidate N h) = h := by
+@[simp] theorem isometry_adjoint_isometry (N : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
+    (PolarEmbedding.isometry N).toLinearMap.adjoint (PolarEmbedding.isometry N h) = h := by
   apply ext_inner_right ℂ
   intro k
   rw [LinearMap.adjoint_inner_left]
-  exact (PolarEmbedding.candidate N).inner_map_map h k
+  exact (PolarEmbedding.isometry N).inner_map_map h k
 
 /-- On the image of `W`, `D` is `J` composed with the adjoint of `W`. -/
 theorem D_eq_J_adjoint (x : Fin (N + 1)) (ψ : Image (N + 1)) :
-    D x ψ = J x ((PolarEmbedding.candidate (N + 1)).toLinearMap.adjoint ψ.val) := by
+    D x ψ = J x ((PolarEmbedding.isometry (N + 1)).toLinearMap.adjoint ψ.val) := by
   rcases ψ with ⟨_, ⟨h, rfl⟩⟩
-  change D x ((PolarEmbedding.candidate (N + 1)).equivRange h) =
-    J x ((PolarEmbedding.candidate (N + 1)).toLinearMap.adjoint
-      (PolarEmbedding.candidate (N + 1) h))
-  rw [D_candidate, candidate_adjoint_candidate]
+  change D x ((PolarEmbedding.isometry (N + 1)).equivRange h) =
+    J x ((PolarEmbedding.isometry (N + 1)).toLinearMap.adjoint
+      (PolarEmbedding.isometry (N + 1) h))
+  rw [D_isometry, isometry_adjoint_isometry]
 
 end QuantumOracle.Conditioning

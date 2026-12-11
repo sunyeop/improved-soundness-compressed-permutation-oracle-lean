@@ -26,7 +26,7 @@ omit [Fintype A] in
 theorem reduced_eq_inner (ψ : EuclideanSpace ℂ (A × O)) (a b : A) :
     reduced ψ a b = ⟪slice ψ b, slice ψ a⟫_ℂ := rfl
 
-/-- With numbered bases, the reduction agrees with `reducedState` . -/
+/-- With numbered bases, the reduction agrees with `reducedState`. -/
 theorem reduced_eq_reducedState {d n : ℕ} (ψ : PureState d n) :
     reduced ψ = reducedState ψ := rfl
 

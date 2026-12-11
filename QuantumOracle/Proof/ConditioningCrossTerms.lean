@@ -15,7 +15,7 @@ open PermutationExtensions HarmonicLayers Compression CompressionIndex
 open CompressionCancellation DatabaseDegree
 open scoped BigOperators InnerProductSpace
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N t u : ℕ}
 
@@ -77,26 +77,27 @@ theorem project_pC_J_eq_raw (x : Fin (N + 1))
         ⟨I, hx⟩ hI, RawHarmonic.raw_apply_of_size (N + 1) t h I hI]
   · rw [if_neg hI, RawHarmonic.raw_apply_of_ne (N + 1) t h I hI, mul_zero]
 
-/-- The lower-degree bilinear overlap, with an arbitrary first input. -/
-theorem inner_J_pC_candidate_lower (x : Fin (N + 1))
+/-- When the restrictions of `h` have the same degree as `k`, the overlap is a scalar
+multiple of their inner product. -/
+theorem inner_J_pC_isometry_of_same_degree (x : Fin (N + 1))
     {h k : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t)
     (hk : k ∈ H (N + 1) t) (gk gr : ℝ) (hgk : 0 < gk) (hgr : 0 < gr)
     (hfull : GramFiltration.gram (N + 1) t k = (gk : ℂ) • k)
     (hresidual : ∀ y, GramFiltration.gram N t (ResidualAdjoint.restrict x y h) =
       (gr : ℂ) • ResidualAdjoint.restrict x y h) :
-    ⟪Conditioning.J x h, pC x (PolarEmbedding.candidate (N + 1) k)⟫_ℂ =
+    ⟪Conditioning.J x h, pC x (PolarEmbedding.isometry (N + 1) k)⟫_ℂ =
       ((Real.sqrt gk / Real.sqrt gr : ℝ) : ℂ) * ⟪h, k⟫_ℂ := by
   rw [inner_pC_swap]
   have hp := (project_eq_self_iff (N + 1) t _).mpr
-    (PolarDegree.candidate_mem_exactLevel hk)
+    (PolarDegree.isometry_mem_exactLevel hk)
   calc
     _ = ⟪project (N + 1) t (pC x (Conditioning.J x h)),
-        PolarEmbedding.candidate (N + 1) k⟫_ℂ := by
+        PolarEmbedding.isometry (N + 1) k⟫_ℂ := by
       rw [project_isSymmetric, hp]
     _ = _ := by
       rw [project_pC_J_eq_raw x hres gr hresidual,
-        PolarSpectrum.candidate_of_gram_eigen hk gk hfull,
+        PolarSpectrum.isometry_of_gram_eigen hk gk hfull,
         inner_smul_left, inner_smul_right, inner_raw_raw, hfull, inner_smul_right]
       simp only [map_inv₀, Complex.conj_ofReal, Complex.ofReal_inv]
       have ha : (Real.sqrt gk : ℂ) ≠ 0 :=
@@ -109,8 +110,9 @@ theorem inner_J_pC_candidate_lower (x : Fin (N + 1))
       field_simp
       rw [← hs]
 
-/-- The adjacent-degree bilinear overlap comes from the defined part. -/
-theorem inner_J_pC_candidate_tail (x : Fin (N + 1))
+/-- When the restrictions of `h` and `k` have degree one less than `k`, only databases
+with a recorded answer at `x` contribute to the overlap. -/
+theorem inner_J_pC_isometry_of_residual_degree_one_less (x : Fin (N + 1))
     {h k : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
     (hk : k ∈ H (N + 1) (u + 1))
@@ -119,22 +121,22 @@ theorem inner_J_pC_candidate_tail (x : Fin (N + 1))
     (hfull : GramFiltration.gram (N + 1) (u + 1) k = (gk : ℂ) • k)
     (hresidual : ∀ y, GramFiltration.gram N u (ResidualAdjoint.restrict x y k) =
       (gr : ℂ) • ResidualAdjoint.restrict x y k) :
-    ⟪Conditioning.J x h, pC x (PolarEmbedding.candidate (N + 1) k)⟫_ℂ =
+    ⟪Conditioning.J x h, pC x (PolarEmbedding.isometry (N + 1) k)⟫_ℂ =
       ((Real.sqrt gr / Real.sqrt gk : ℝ) : ℂ) * ⟪h, k⟫_ℂ := by
   have hp := (project_eq_self_iff (N + 1) (u + 1) _).mpr
     (ConditioningSpectrum.J_mem_exactLevel x hres)
   calc
     _ = ⟪project (N + 1) (u + 1) (Conditioning.J x h),
-        pC x (PolarEmbedding.candidate (N + 1) k)⟫_ℂ := by rw [hp]
+        pC x (PolarEmbedding.isometry (N + 1) k)⟫_ℂ := by rw [hp]
     _ = _ := by
-      rw [project_isSymmetric, CompressionDegree.project_pC_candidate x hk,
-        ConditioningSpectrum.definedPart_candidate_eq_ratio_J x hk kres gk gr hgk hgr
+      rw [project_isSymmetric, CompressionDegree.project_pC_isometry x hk,
+        ConditioningSpectrum.definedPart_isometry_eq_ratio_J x hk kres gk gr hgk hgr
           hfull hresidual, inner_smul_right, Conditioning.J_inner]
 
 /-- The cross terms between orthogonal inputs vanish for matching and adjacent degrees
 by the bilinear overlap identities, and for the remaining degrees by disjoint
 support. -/
-theorem inner_J_pC_candidate_eq_zero {v : ℕ} (x : Fin (N + 1))
+theorem inner_J_pC_isometry_eq_zero {v : ℕ} (x : Fin (N + 1))
     {h k : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
     (hk : k ∈ H (N + 1) t)
@@ -146,10 +148,10 @@ theorem inner_J_pC_candidate_eq_zero {v : ℕ} (x : Fin (N + 1))
     (kresidual : ∀ y, GramFiltration.gram N v (ResidualAdjoint.restrict x y k) =
       (gkres : ℂ) • ResidualAdjoint.restrict x y k)
     (hbranch : v = t ∨ v + 1 = t) (horth : ⟪h, k⟫_ℂ = 0) :
-    ⟪Conditioning.J x h, pC x (PolarEmbedding.candidate (N + 1) k)⟫_ℂ = 0 := by
+    ⟪Conditioning.J x h, pC x (PolarEmbedding.isometry (N + 1) k)⟫_ℂ = 0 := by
   by_cases hu : u = t
   · subst u
-    rw [inner_J_pC_candidate_lower x hres hk gk ghres hgk hghres hfull hresidual,
+    rw [inner_J_pC_isometry_of_same_degree x hres hk gk ghres hgk hghres hfull hresidual,
       horth, mul_zero]
   · by_cases hut : u + 1 = t
     · rcases hbranch with hvt | hvt
@@ -159,21 +161,21 @@ theorem inner_J_pC_candidate_eq_zero {v : ℕ} (x : Fin (N + 1))
             hut ▸ ConditioningSpectrum.J_mem_exactLevel x hres)
         calc
           _ = ⟪project (N + 1) t (Conditioning.J x h),
-              pC x (PolarEmbedding.candidate (N + 1) k)⟫_ℂ := by rw [hp]
+              pC x (PolarEmbedding.isometry (N + 1) k)⟫_ℂ := by rw [hp]
           _ = 0 := by
-            rw [project_isSymmetric, CompressionDegree.project_pC_candidate x hk,
-              ConditioningFirstRow.definedPart_candidate_eq_zero x hk kres gk hfull,
+            rw [project_isSymmetric, CompressionDegree.project_pC_isometry x hk,
+              ConditioningFirstRow.definedPart_isometry_eq_zero x hk kres gk hfull,
               inner_zero_right]
       · have hvu : v = u := by omega
         subst v
         subst t
-        rw [inner_J_pC_candidate_tail x hres hk kres gk gkres hgk hgkres hfull kresidual,
+        rw [inner_J_pC_isometry_of_residual_degree_one_less x hres hk kres gk gkres hgk hgkres hfull kresidual,
           horth, mul_zero]
     · rw [PiLp.inner_apply]
       apply Finset.sum_eq_zero
       intro I _
       by_cases hI : I.size = u + 1
-      · rw [PolarDegree.pC_candidate_supported_two_levels x hk I (by omega) (by omega),
+      · rw [PolarDegree.pC_isometry_supported_two_levels x hk I (by omega) (by omega),
           inner_zero_right]
       · rw [ConditioningSpectrum.J_mem_exactLevel x hres I hI, inner_zero_left]
 
@@ -192,16 +194,16 @@ theorem branch_degrees {N : ℕ} (la : Nat.Partition (N + 1)) (mu : Nat.Partitio
 
 /-- The cross overlap vanishes between distinct joint components associated with corner
 deletions. -/
-theorem inner_J_pC_candidate_joint_eq_zero (x : Fin (N + 1))
+theorem inner_J_pC_isometry_joint_eq_zero (x : Fin (N + 1))
     (a b : JointSpectralDecomposition.Labels N) (hne : a ≠ b)
     (hbranch : b.2 ∈ removeCorners b.1)
     {h k : EuclideanSpace ℂ (Perm (N + 1))}
     (hh : h ∈ JointSpectralDecomposition.space x a)
     (hk : k ∈ JointSpectralDecomposition.space x b) :
-    ⟪Conditioning.J x h, pC x (PolarEmbedding.candidate (N + 1) k)⟫_ℂ = 0 := by
+    ⟪Conditioning.J x h, pC x (PolarEmbedding.isometry (N + 1) k)⟫_ℂ = 0 := by
   have hr := (ResidualSpectralDecomposition.mem_space x a.2 h).mp hh.2
   have kr := (ResidualSpectralDecomposition.mem_space x b.2 k).mp hk.2
-  exact inner_J_pC_candidate_eq_zero x
+  exact inner_J_pC_isometry_eq_zero x
     (fun y => SpechtSpectralFormula.space_le_H_minimal N a.2 (hr y))
     (SpechtSpectralFormula.space_le_H_minimal (N + 1) b.1 hk.1)
     (fun y => SpechtSpectralFormula.space_le_H_minimal N b.2 (kr y))
@@ -224,14 +226,14 @@ theorem error_inner_eq_zero (x : Fin (N + 1))
     {h k : EuclideanSpace ℂ (Perm (N + 1))}
     (hh : h ∈ JointSpectralDecomposition.space x a)
     (hk : k ∈ JointSpectralDecomposition.space x b) :
-    ⟪Conditioning.J x h - pC x (PolarEmbedding.candidate (N + 1) h),
-      Conditioning.J x k - pC x (PolarEmbedding.candidate (N + 1) k)⟫_ℂ = 0 := by
+    ⟪Conditioning.J x h - pC x (PolarEmbedding.isometry (N + 1) h),
+      Conditioning.J x k - pC x (PolarEmbedding.isometry (N + 1) k)⟫_ℂ = 0 := by
   have horth := JointSpectralDecomposition.inner_eq_zero hne hh hk
-  have hcross := inner_J_pC_candidate_joint_eq_zero x a b hne hb hh hk
+  have hcross := inner_J_pC_isometry_joint_eq_zero x a b hne hb hh hk
   have kcross := (inner_eq_zero_symm (𝕜 := ℂ)).mp
-    (inner_J_pC_candidate_joint_eq_zero x b a (Ne.symm hne) ha hk hh)
+    (inner_J_pC_isometry_joint_eq_zero x b a (Ne.symm hne) ha hk hh)
   rw [inner_sub_left, inner_sub_right, inner_sub_right, Conditioning.J_inner,
-    (pC x).inner_map_map, (PolarEmbedding.candidate (N + 1)).inner_map_map,
+    (pC x).inner_map_map, (PolarEmbedding.isometry (N + 1)).inner_map_map,
     horth, hcross, kcross]
   ring
 

@@ -28,32 +28,32 @@ abbrev Algorithm.Workspace {N w : ℕ} (a : Algorithm N w) :=
   ExactExecution.Workspace (Fin a.auxDim) N w
 
 /-- An oracle-independent initial basis state for a zero-query algorithm. -/
-def zeroWorkspaceKet {N w : ℕ} (x : Fin N) :
+def zeroQueryInitialState {N w : ℕ} (x : Fin N) :
     EuclideanSpace ℂ (ExactExecution.Workspace (Fin 1) N w) := by
   classical
   exact EuclideanSpace.single ((0 : Fin 1),
     (false, ((false, x), (false, fun _ => false)))) 1
 
-theorem zeroWorkspaceKet_norm {N w : ℕ} (x : Fin N) :
-    ‖zeroWorkspaceKet (w := w) x‖ = 1 := by
+theorem zeroQueryInitialState_norm {N w : ℕ} (x : Fin N) :
+    ‖zeroQueryInitialState (w := w) x‖ = 1 := by
   classical
-  simp [zeroWorkspaceKet]
+  simp [zeroQueryInitialState]
 
 /-- A zero-query algorithm with identity workspace gates. -/
-def zeroAlgorithm {N w : ℕ} (x : Fin N) : Algorithm N w where
+def zeroQueryAlgorithm {N w : ℕ} (x : Fin N) : Algorithm N w where
   auxDim := 1
   queries := 0
   marked := fun _ => false
   gates := fun _ => LinearIsometryEquiv.refl ℂ _
-  initial := zeroWorkspaceKet x
-  normalized := zeroWorkspaceKet_norm x
+  initial := zeroQueryInitialState x
+  normalized := zeroQueryInitialState_norm x
 
-@[simp] theorem zeroAlgorithm_queries {N w : ℕ} (x : Fin N) :
-    (zeroAlgorithm (w := w) x).queries = 0 := rfl
+@[simp] theorem zeroQueryAlgorithm_queries {N w : ℕ} (x : Fin N) :
+    (zeroQueryAlgorithm (w := w) x).queries = 0 := rfl
 
 /-- For a positive domain size there is an algorithm using no queries. -/
 theorem exists_algorithm_le {N w : ℕ} (hN : 0 < N) (q : ℕ) :
     ∃ a : Algorithm N w, a.queries ≤ q :=
-  ⟨zeroAlgorithm ⟨0, hN⟩, Nat.zero_le q⟩
+  ⟨zeroQueryAlgorithm ⟨0, hN⟩, Nat.zero_le q⟩
 
 end QuantumOracle.ConcreteExperiment

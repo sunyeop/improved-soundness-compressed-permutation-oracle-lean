@@ -27,8 +27,8 @@ import QuantumOracle
 #print axioms QuantumOracle.CompressionIndex.databaseEquiv
 #print axioms QuantumOracle.UniformState.uniform_norm
 #print axioms QuantumOracle.UniformState.extensionUniform_norm
-#print axioms QuantumOracle.orthonormalSwap_left
-#print axioms QuantumOracle.orthonormalSwap_fixed
+#print axioms QuantumOracle.swapReflection_left
+#print axioms QuantumOracle.swapReflection_fixed
 #print axioms QuantumOracle.CompressionBlock.compression_empty
 #print axioms QuantumOracle.CompressionBlock.compression_involutive
 #print axioms QuantumOracle.BlockOperator.transport_involutive
@@ -39,7 +39,7 @@ import QuantumOracle
 #print axioms QuantumOracle.Compression.pC_plusState
 #print axioms QuantumOracle.Compression.pC_embedBlock_fixed
 #print axioms QuantumOracle.CompressedQuery.ordinary_isometry
-#print axioms QuantumOracle.CompressedQuery.markedTwoSided_isometry
+#print axioms QuantumOracle.CompressedQuery.markedBidirectional_isometry
 #print axioms QuantumOracle.CompressedQuery.ordinary_involutive
 #print axioms QuantumOracle.CompressedQuery.marked_involutive
 #print axioms QuantumOracle.CompressedQuery.inverseOrdinary_involutive
@@ -50,8 +50,8 @@ import QuantumOracle
 #print axioms QuantumOracle.CompressedSupport.marked_supported
 #print axioms QuantumOracle.CompressedSupport.inverseOrdinary_supported
 #print axioms QuantumOracle.CompressedSupport.inverseMarked_supported
-#print axioms QuantumOracle.CompressedSupport.controlledOrdinaryTwoSided_supported
-#print axioms QuantumOracle.CompressedSupport.controlledMarkedTwoSided_supported
+#print axioms QuantumOracle.CompressedSupport.controlledOrdinaryBidirectional_supported
+#print axioms QuantumOracle.CompressedSupport.controlledMarkedBidirectional_supported
 #print axioms QuantumOracle.CompressedSupport.ordinary_schedule_supported
 #print axioms QuantumOracle.PermutationExtensions.definedEquiv
 #print axioms QuantumOracle.PermutationExtensions.extensionsEquivUnused
@@ -67,7 +67,7 @@ import QuantumOracle
 #print axioms QuantumOracle.ConsistentState.answerProjection_vector_fresh_norm_sq
 #print axioms QuantumOracle.ConsistentState.answerProjection_vector_of_occupied
 #print axioms QuantumOracle.ConsistentState.sum_answerProjection
-#print axioms QuantumOracle.CommonDatabases.commonLevelEquiv
+#print axioms QuantumOracle.CommonDatabases.commonLevelEquivSubsets
 #print axioms QuantumOracle.CommonDatabases.card_commonLevel_fixedPoints
 #print axioms QuantumOracle.CommonDatabases.card_commonLevel_relabel
 #print axioms QuantumOracle.FiniteIncidence.kernel_entry
@@ -146,8 +146,8 @@ import QuantumOracle
 #print axioms QuantumOracle.CompressedExecution.finalReduced_isHermitian
 #print axioms QuantumOracle.CompressedExecution.finalReduced_trace_one
 #print axioms QuantumOracle.FinitePurification.reducedState_coordinateState
-#print axioms QuantumOracle.FinitePurification.anyHidden
-#print axioms QuantumOracle.FinitePurification.sameSpace_distance
+#print axioms QuantumOracle.FinitePurification.sumAncillaPurification
+#print axioms QuantumOracle.FinitePurification.sharedAncillaPurification_distance
 #print axioms QuantumOracle.FinitePurification.purificationDistance_self
 #print axioms QuantumOracle.FinitePurification.purificationDistance_le_hiddenIsometry
 #print axioms QuantumOracle.ProductReduction.reduced_productState_eq
@@ -248,12 +248,12 @@ import QuantumOracle
 #print axioms QuantumOracle.MatrixPolar.range_isometry
 #print axioms QuantumOracle.PolarEmbedding.matrix_entry
 #print axioms QuantumOracle.PolarEmbedding.matrix_mulVec_injective
-#print axioms QuantumOracle.PolarEmbedding.candidate
-#print axioms QuantumOracle.PolarEmbedding.candidate_uniform
-#print axioms QuantumOracle.PolarEmbedding.range_candidate
-#print axioms QuantumOracle.PolarEmbedding.candidate_cancels
-#print axioms QuantumOracle.PolarEmbedding.pC_definedPart_candidate
-#print axioms QuantumOracle.PolarEmbedding.pC_candidate_apply_base
+#print axioms QuantumOracle.PolarEmbedding.isometry
+#print axioms QuantumOracle.PolarEmbedding.isometry_uniform
+#print axioms QuantumOracle.PolarEmbedding.range_isometry
+#print axioms QuantumOracle.PolarEmbedding.isometry_cancels
+#print axioms QuantumOracle.PolarEmbedding.pC_definedPart_isometry
+#print axioms QuantumOracle.PolarEmbedding.pC_isometry_apply_base
 #print axioms QuantumOracle.PolarComparison.run_error_le
 #print axioms QuantumOracle.PolarComparison.vector_error_le
 #print axioms QuantumOracle.PolarComparison.dist_le_of_local_error
@@ -275,10 +275,10 @@ import QuantumOracle
 #print axioms QuantumOracle.PolarDegree.domainProjection_isHermitian
 #print axioms QuantumOracle.PolarDegree.databaseProjection_isHermitian
 #print axioms QuantumOracle.PolarDegree.matrix_intertwines_projection
-#print axioms QuantumOracle.PolarDegree.candidate_intertwines_projection
-#print axioms QuantumOracle.PolarDegree.candidate_mem_exactLevel
-#print axioms QuantumOracle.PolarDegree.candidate_apply_eq_zero_of_mem_K
-#print axioms QuantumOracle.PolarDegree.pC_candidate_supported_two_levels
+#print axioms QuantumOracle.PolarDegree.isometry_intertwines_projection
+#print axioms QuantumOracle.PolarDegree.isometry_mem_exactLevel
+#print axioms QuantumOracle.PolarDegree.isometry_apply_eq_zero_of_mem_K
+#print axioms QuantumOracle.PolarDegree.pC_isometry_supported_two_levels
 #print axioms QuantumOracle.InversionSymmetry.oracle_vector
 #print axioms QuantumOracle.InversionSymmetry.oracle_mem_K
 #print axioms QuantumOracle.InversionSymmetry.oracle_mem_H
@@ -287,9 +287,9 @@ import QuantumOracle
 #print axioms QuantumOracle.InversionSymmetry.total_intertwines
 #print axioms QuantumOracle.PolarInversion.oracleMatrix_isHermitian
 #print axioms QuantumOracle.PolarInversion.databaseMatrix_isHermitian
-#print axioms QuantumOracle.PolarInversion.candidate_intertwines_linearMap
-#print axioms QuantumOracle.PolarInversion.candidate_cancels_inverse
-#print axioms QuantumOracle.PolarInversion.pC_definedPart_candidate_inverse
+#print axioms QuantumOracle.PolarInversion.isometry_intertwines_linearMap
+#print axioms QuantumOracle.PolarInversion.isometry_cancels_inverse
+#print axioms QuantumOracle.PolarInversion.pC_definedPart_isometry_inverse
 #print axioms QuantumOracle.EmbeddedExecution.supported_onOracle
 #print axioms QuantumOracle.EmbeddedExecution.run_norm
 #print axioms QuantumOracle.EmbeddedExecution.run_normalized
@@ -304,8 +304,8 @@ import QuantumOracle
 #print axioms QuantumOracle.PolarEigenvector.normalize_mulVec_of_eigenvector
 #print axioms QuantumOracle.PolarEigenvector.isometry_apply_of_gram_eigenvector
 #print axioms QuantumOracle.PolarSpectrum.eigenvalue_pos
-#print axioms QuantumOracle.PolarSpectrum.candidate_of_gram_eigen_pos
-#print axioms QuantumOracle.PolarSpectrum.candidate_of_gram_eigen
+#print axioms QuantumOracle.PolarSpectrum.isometry_of_gram_eigen_pos
+#print axioms QuantumOracle.PolarSpectrum.isometry_of_gram_eigen
 #print axioms QuantumOracle.DatabaseRelabel.equiv
 #print axioms QuantumOracle.DatabaseRelabel.operator
 #print axioms QuantumOracle.DatabaseRelabel.relabel_size
@@ -319,9 +319,9 @@ import QuantumOracle
 #print axioms QuantumOracle.PolarUnitary.gram_commute_of_unitary_intertwines
 #print axioms QuantumOracle.PolarUnitary.normalize_intertwines
 #print axioms QuantumOracle.PolarUnitary.isometry_intertwines
-#print axioms QuantumOracle.PolarRelabel.candidate_intertwines_linearMap
-#print axioms QuantumOracle.PolarRelabel.candidate_apply_relabel
-#print axioms QuantumOracle.PolarRelabel.candidate_cancels_relabel
+#print axioms QuantumOracle.PolarRelabel.isometry_intertwines_linearMap
+#print axioms QuantumOracle.PolarRelabel.isometry_apply_relabel
+#print axioms QuantumOracle.PolarRelabel.isometry_cancels_relabel
 #print axioms QuantumOracle.ResidualPermutation.insert_remove
 #print axioms QuantumOracle.ResidualPermutation.remove_insert
 #print axioms QuantumOracle.ResidualPermutation.fiberEquiv
@@ -345,9 +345,9 @@ import QuantumOracle
 #print axioms QuantumOracle.Conditioning.J_norm
 #print axioms QuantumOracle.Conditioning.J_inner
 #print axioms QuantumOracle.Conditioning.D
-#print axioms QuantumOracle.Conditioning.D_apply_candidate
+#print axioms QuantumOracle.Conditioning.D_apply_isometry
 #print axioms QuantumOracle.Conditioning.D_norm
-#print axioms QuantumOracle.Conditioning.candidate_adjoint_candidate
+#print axioms QuantumOracle.Conditioning.isometry_adjoint_isometry
 #print axioms QuantumOracle.Conditioning.D_eq_J_adjoint
 #print axioms QuantumOracle.ConditioningQuery.ordinary_intertwines
 #print axioms QuantumOracle.ConditioningQuery.marked_intertwines
@@ -392,16 +392,16 @@ import QuantumOracle
 #print axioms QuantumOracle.ResidualLayers.restrict_mem_zero
 #print axioms QuantumOracle.ResidualLayers.restrict_mem_two_layers
 #print axioms QuantumOracle.ResidualLayers.restrict_decomposition
-#print axioms QuantumOracle.PolarOrthogonal.candidate_apply_projection
-#print axioms QuantumOracle.PolarOrthogonal.candidate_apply_eq_zero_of_orthogonal_size
-#print axioms QuantumOracle.PolarOrthogonal.candidate_apply_eq_zero_of_orthogonal_K
-#print axioms QuantumOracle.PolarOrthogonal.candidate_mem_exactLevel_iff
+#print axioms QuantumOracle.PolarOrthogonal.isometry_apply_projection
+#print axioms QuantumOracle.PolarOrthogonal.isometry_apply_eq_zero_of_orthogonal_size
+#print axioms QuantumOracle.PolarOrthogonal.isometry_apply_eq_zero_of_orthogonal_K
+#print axioms QuantumOracle.PolarOrthogonal.isometry_mem_exactLevel_iff
 #print axioms QuantumOracle.ConditioningDegree.J_apply_eq_zero_of_mem_K
 #print axioms QuantumOracle.ConditioningDegree.J_apply_eq_zero_of_low_size
 #print axioms QuantumOracle.ConditioningDegree.J_supported_two_levels
 #print axioms QuantumOracle.ConditioningDegree.JInverse_supported_two_levels
 #print axioms QuantumOracle.ConditioningDegree.D_supported_two_levels
-#print axioms QuantumOracle.ConditioningInverseComparison.onOracle_candidate_inversion
+#print axioms QuantumOracle.ConditioningInverseComparison.onOracle_isometry_inversion
 #print axioms QuantumOracle.ConditioningInverseComparison.inverse_ordinary_error_eq
 #print axioms QuantumOracle.ConditioningInverseComparison.inverse_marked_error_eq
 #print axioms QuantumOracle.ConditioningInverseComparison.inverse_ordinary_error_le
@@ -432,7 +432,7 @@ import QuantumOracle
 #check @QuantumOracle.ExperimentFamily.conditional_soundness_in_range
 
 -- Growth of database support under a marked query.
-#check @QuantumOracle.CompressedSupport.controlledMarkedTwoSided_supported
+#check @QuantumOracle.CompressedSupport.controlledMarkedBidirectional_supported
 
 -- The extension operator and the action of an answer projection.
 #check @QuantumOracle.ExtensionOperator.T_adjoint_basis_entry
@@ -453,28 +453,28 @@ import QuantumOracle
 #check @QuantumOracle.OutputExperiment.dist_le_of_local_error
 
 -- Action of the polar isometry on the initial state.
-#check @QuantumOracle.PolarEmbedding.candidate_uniform
+#check @QuantumOracle.PolarEmbedding.isometry_uniform
 #check @QuantumOracle.PolarComparison.dist_le_of_local_error
 
 -- Degree and inversion for the polar isometry.
 #check @QuantumOracle.RawDegree.total_adjoint_total_of_mem_H
-#check @QuantumOracle.PolarDegree.candidate_mem_exactLevel
-#check @QuantumOracle.PolarDegree.candidate_apply_eq_zero_of_mem_K
-#check @QuantumOracle.PolarDegree.pC_candidate_supported_two_levels
-#check @QuantumOracle.PolarInversion.candidate_intertwines
+#check @QuantumOracle.PolarDegree.isometry_mem_exactLevel
+#check @QuantumOracle.PolarDegree.isometry_apply_eq_zero_of_mem_K
+#check @QuantumOracle.PolarDegree.pC_isometry_supported_two_levels
+#check @QuantumOracle.PolarInversion.isometry_intertwines
 #check @QuantumOracle.EmbeddedExecution.run_supported_min
 #check @QuantumOracle.EmbeddedExecution.afterQuery_supported_min
 
 -- Polar normalization on a Gram eigenvector.
 #check @QuantumOracle.PolarEigenvector.isometry_apply_of_gram_eigenvector
-#check @QuantumOracle.PolarSpectrum.candidate_of_gram_eigen
+#check @QuantumOracle.PolarSpectrum.isometry_of_gram_eigen
 
 -- Relabeling and conditioning on the query response.
-#check @QuantumOracle.PolarRelabel.candidate_intertwines
+#check @QuantumOracle.PolarRelabel.isometry_intertwines
 #check @QuantumOracle.Conditioning.J
 #check @QuantumOracle.Conditioning.J_norm
 #check @QuantumOracle.Conditioning.D
-#check @QuantumOracle.Conditioning.D_apply_candidate
+#check @QuantumOracle.Conditioning.D_apply_isometry
 #check @QuantumOracle.ConditioningQuery.ordinary_intertwines
 #check @QuantumOracle.ConditioningQuery.marked_intertwines
 #check @QuantumOracle.ConditioningInverse.ordinary_intertwines
@@ -496,7 +496,7 @@ import QuantumOracle
 -- Degrees and support after removing a pair.
 #check @QuantumOracle.ResidualLayers.restrict_mem_zero
 #check @QuantumOracle.ResidualLayers.restrict_mem_two_layers
-#check @QuantumOracle.PolarOrthogonal.candidate_mem_exactLevel_iff
+#check @QuantumOracle.PolarOrthogonal.isometry_mem_exactLevel_iff
 #check @QuantumOracle.ConditioningDegree.J_supported_two_levels
 #check @QuantumOracle.ConditioningDegree.JInverse_supported_two_levels
 #check @QuantumOracle.ConditioningDegree.D_supported_two_levels
@@ -507,11 +507,11 @@ import QuantumOracle
 
 -- Degree components and extension to a finite workspace.
 #print axioms QuantumOracle.CompressionDegree.pC_undefinedPart_mem_succ
-#print axioms QuantumOracle.CompressionDegree.project_pC_candidate
-#print axioms QuantumOracle.CompressionDegree.project_succ_pC_candidate
-#print axioms QuantumOracle.CompressionDegree.candidate_components_inner_eq_zero
-#print axioms QuantumOracle.CompressionDegree.pC_candidate_decomposition
-#print axioms QuantumOracle.CompressionDegree.candidate_components_norm_sq
+#print axioms QuantumOracle.CompressionDegree.project_pC_isometry
+#print axioms QuantumOracle.CompressionDegree.project_succ_pC_isometry
+#print axioms QuantumOracle.CompressionDegree.isometry_components_inner_eq_zero
+#print axioms QuantumOracle.CompressionDegree.pC_isometry_decomposition
+#print axioms QuantumOracle.CompressionDegree.isometry_components_norm_sq
 #print axioms QuantumOracle.ConditioningError.slice_discrepancy
 #print axioms QuantumOracle.ConditioningError.error_sq_eq_sum_slices
 #print axioms QuantumOracle.ConditioningError.error_le_of_slice_bounds
@@ -520,17 +520,17 @@ import QuantumOracle
 #check @QuantumOracle.ConditioningError.error_le_of_supported_K
 
 -- Overlaps when the Gram eigenvector loses a box below the first row.
-#print axioms QuantumOracle.ConditioningSpectrum.candidate_apply_insert_of_gram_eigen
+#print axioms QuantumOracle.ConditioningSpectrum.isometry_apply_insert_of_gram_eigen
 #print axioms QuantumOracle.ConditioningSpectrum.J_apply_insert_of_gram_eigen
-#print axioms QuantumOracle.ConditioningSpectrum.candidate_apply_insert_eq_ratio_J
-#print axioms QuantumOracle.ConditioningSpectrum.definedPart_candidate_eq_ratio_J
+#print axioms QuantumOracle.ConditioningSpectrum.isometry_apply_insert_eq_ratio_J_of_size_eq
+#print axioms QuantumOracle.ConditioningSpectrum.definedPart_isometry_eq_ratio_J
 #print axioms QuantumOracle.ConditioningSpectrum.J_mem_exactLevel
-#print axioms QuantumOracle.ConditioningSpectrum.inner_J_pC_candidate
-#print axioms QuantumOracle.ConditioningSpectrum.norm_pC_candidate_sub_J_sq
+#print axioms QuantumOracle.ConditioningSpectrum.inner_J_pC_isometry
+#print axioms QuantumOracle.ConditioningSpectrum.norm_pC_isometry_sub_J_sq
 #print axioms QuantumOracle.ConditioningSpectrum.sqrt_ratio_pos_le_one
 #print axioms QuantumOracle.ConditioningSpectrum.residual_eigenvalue_le
-#check @QuantumOracle.ConditioningSpectrum.inner_J_pC_candidate
-#check @QuantumOracle.ConditioningSpectrum.norm_pC_candidate_sub_J_sq
+#check @QuantumOracle.ConditioningSpectrum.inner_J_pC_isometry
+#check @QuantumOracle.ConditioningSpectrum.norm_pC_isometry_sub_J_sq
 
 -- The hook-length formula adapted from ProofAtlas (Apache-2.0).
 #print axioms QuantumOracle.HookLengthCompat.coeff_eq_sum
@@ -558,17 +558,17 @@ import QuantumOracle
 -- Equal-degree overlaps for Gram eigenvectors.
 #print axioms QuantumOracle.ConditioningFirstRow.raw_apply_eq_zero_of_defined
 #print axioms QuantumOracle.ConditioningFirstRow.definedPart_raw_eq_zero
-#print axioms QuantumOracle.ConditioningFirstRow.definedPart_candidate_eq_zero
+#print axioms QuantumOracle.ConditioningFirstRow.definedPart_isometry_eq_zero
 #print axioms QuantumOracle.ConditioningFirstRow.J_apply_extension_of_gram_eigen
 #print axioms QuantumOracle.ConditioningFirstRow.pC_J_apply_base_of_gram_eigen
-#print axioms QuantumOracle.ConditioningFirstRow.pC_J_apply_base_eq_ratio_candidate
-#print axioms QuantumOracle.ConditioningFirstRow.inner_J_pC_candidate
-#print axioms QuantumOracle.ConditioningFirstRowBounds.norm_pC_candidate_sub_J_sq
+#print axioms QuantumOracle.ConditioningFirstRow.pC_J_apply_base_eq_ratio_isometry
+#print axioms QuantumOracle.ConditioningFirstRow.inner_J_pC_isometry
+#print axioms QuantumOracle.ConditioningFirstRowBounds.norm_pC_isometry_sub_J_sq
 #print axioms QuantumOracle.ConditioningFirstRowBounds.sqrt_ratio_pos_le_one
 #print axioms QuantumOracle.ConditioningFirstRowBounds.full_eigenvalue_le
-#check @QuantumOracle.ConditioningFirstRow.definedPart_candidate_eq_zero
-#check @QuantumOracle.ConditioningFirstRow.inner_J_pC_candidate
-#check @QuantumOracle.ConditioningFirstRowBounds.norm_pC_candidate_sub_J_sq
+#check @QuantumOracle.ConditioningFirstRow.definedPart_isometry_eq_zero
+#check @QuantumOracle.ConditioningFirstRow.inner_J_pC_isometry
+#check @QuantumOracle.ConditioningFirstRowBounds.norm_pC_isometry_sub_J_sq
 #check @QuantumOracle.ConditioningFirstRowBounds.sqrt_ratio_pos_le_one
 #check @QuantumOracle.ConditioningFirstRowBounds.full_eigenvalue_le
 
@@ -1093,11 +1093,11 @@ open scoped BigOperators Classical
 #print axioms QuantumOracle.ConditioningCrossTerms.inner_raw_raw
 #print axioms QuantumOracle.ConditioningCrossTerms.pC_J_apply_defined_of_size_ne
 #print axioms QuantumOracle.ConditioningCrossTerms.project_pC_J_eq_raw
-#print axioms QuantumOracle.ConditioningCrossTerms.inner_J_pC_candidate_lower
-#print axioms QuantumOracle.ConditioningCrossTerms.inner_J_pC_candidate_tail
-#print axioms QuantumOracle.ConditioningCrossTerms.inner_J_pC_candidate_eq_zero
+#print axioms QuantumOracle.ConditioningCrossTerms.inner_J_pC_isometry_of_same_degree
+#print axioms QuantumOracle.ConditioningCrossTerms.inner_J_pC_isometry_of_residual_degree_one_less
+#print axioms QuantumOracle.ConditioningCrossTerms.inner_J_pC_isometry_eq_zero
 #print axioms QuantumOracle.ConditioningCrossTerms.branch_degrees
-#print axioms QuantumOracle.ConditioningCrossTerms.inner_J_pC_candidate_joint_eq_zero
+#print axioms QuantumOracle.ConditioningCrossTerms.inner_J_pC_isometry_joint_eq_zero
 #print axioms QuantumOracle.ConditioningCrossTerms.error_inner_eq_zero
 
 -- ResidualBranchSupport

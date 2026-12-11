@@ -17,7 +17,7 @@ open PermutationExtensions SpechtFoundation HookRowFactorization
 open JointSpectralDecomposition
 open scoped BigOperators InnerProductSpace
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N : ℕ}
 
@@ -25,10 +25,10 @@ variable {N : ℕ}
 def error (x : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗ[ℂ] EuclideanSpace ℂ (Database (N + 1)) :=
   (Conditioning.J x).toLinearMap -
-    (Compression.pC x).toLinearEquiv.toLinearMap.comp (PolarEmbedding.candidate (N + 1)).toLinearMap
+    (Compression.pC x).toLinearEquiv.toLinearMap.comp (PolarEmbedding.isometry (N + 1)).toLinearMap
 
 @[simp] theorem error_apply (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
-    error x h = Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h) := rfl
+    error x h = Conditioning.J x h - Compression.pC x (PolarEmbedding.isometry (N + 1) h) := rfl
 
 /-- A reachable input has no joint component whose full tail degree exceeds its level. -/
 theorem project_eq_zero_of_tail_gt (x : Fin (N + 1)) (label : Labels N) {q : ℕ}

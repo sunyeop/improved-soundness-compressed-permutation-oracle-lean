@@ -4,8 +4,8 @@ import QuantumOracle.Model.GramRange
 /-!
 # Coefficients of the adjoint completion map
 
-At database `I` , the coefficient of `T† h` is the inner product of the completion state for
-`I` with `h` . Summing these coefficients over extensions of a database gives zero when `h`
+At database `I`, the coefficient of `T† h` is the inner product of the completion state for
+`I` with `h`. Summing these coefficients over extensions of a database gives zero when `h`
 is orthogonal to the lower level.
 -/
 
@@ -18,7 +18,7 @@ open scoped BigOperators InnerProductSpace
 
 variable {N t : ℕ}
 
-/-- The coefficient at `I` is the inner product of its completion state with `h` . -/
+/-- The coefficient at `I` is the inner product of its completion state with `h`. -/
 theorem adjoint_apply (N t : ℕ) (h : EuclideanSpace ℂ (Perm N))
     (I : Level N t) :
     (T N t).adjoint h I = ⟪ConsistentState.vector I.val, h⟫_ℂ := by

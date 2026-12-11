@@ -17,7 +17,7 @@ namespace QuantumOracle.ConditioningSoundness
 open BasisLookup PermutationExtensions WorkspaceKnowledge HiddenIsometry
 open KnowledgeSpace ExactCoherentQuery CoherentComparison ConditioningLocalBound
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N t w : ℕ}
 

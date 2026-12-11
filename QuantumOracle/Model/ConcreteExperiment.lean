@@ -45,7 +45,7 @@ def compressedFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
 uses the comparison isometry for the soundness bound. -/
 def purification (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     CommonPurification (exactFinal encode a) (compressedFinal encode a) :=
-  anyHidden (exactVector encode a) (compressedVector encode a)
+  sumAncillaPurification (exactVector encode a) (compressedVector encode a)
     (exactVector_normalized encode a) (compressedVector_normalized encode a)
 
 /-- The family of output states from exact and compressed runs. -/

@@ -16,7 +16,7 @@ namespace QuantumOracle.ConditioningHookBounds
 open PermutationExtensions HarmonicLayers
 open AtlasKnownTheorems.HookLengthFormula HookRatioBounds HookRatioProducts
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 private theorem error_le_of_sq_deficit {e m a b D : ℝ}
     (he : 0 ≤ e) (hm : 0 ≤ m) (ha : 0 < a) (hb : 0 < b) (hD : 0 < D)
@@ -56,7 +56,7 @@ theorem firstRow_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     (hresidual : ∀ y, GramFiltration.gram N θ.card (ResidualAdjoint.restrict x y h) =
       (normalizedRowProduct (N + 1 - θ.card - 1) θ : ℂ) •
         ResidualAdjoint.restrict x y h) :
-    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h)‖ ≤
+    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.isometry (N + 1) h)‖ ≤
       (2 / Real.sqrt (N + 1 : ℕ)) * ‖h‖ := by
   by_cases hz : h = 0
   · simp only [hz, map_zero, sub_self, norm_zero, mul_zero, le_refl]
@@ -67,7 +67,7 @@ theorem firstRow_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     normalizedRowProduct_pos _ θ (by omega)
   have hratio := (ConditioningFirstRowBounds.sqrt_ratio_pos_le_one x hh hz hres
     _ _ hp hpr hfull hresidual).2
-  have hsq := ConditioningFirstRowBounds.norm_pC_candidate_sub_J_sq x hh hres
+  have hsq := ConditioningFirstRowBounds.norm_pC_isometry_sub_J_sq x hh hres
     _ _ hp hpr hfull hresidual
   rw [norm_sub_rev] at hsq
   exact error_le_of_sq_deficit (norm_nonneg _) (norm_nonneg h) hp hpr
@@ -86,7 +86,7 @@ theorem tailCorner_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
         (ResidualAdjoint.restrict x y h) =
       (normalizedRowProduct (N + 1 - θ.card) (eraseCorner θ c.1 c.2) : ℂ) •
         ResidualAdjoint.restrict x y h) :
-    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h)‖ ≤
+    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.isometry (N + 1) h)‖ ≤
       (2 / Real.sqrt (N + 1 : ℕ)) * ‖h‖ := by
   by_cases hz : h = 0
   · simp only [hz, map_zero, sub_self, norm_zero, mul_zero, le_refl]
@@ -103,7 +103,7 @@ theorem tailCorner_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     simpa only [hcard] using hfull
   have hratio := (ConditioningSpectrum.sqrt_ratio_pos_le_one x hh' hz hres
     _ _ hp hpr hf' hresidual).2
-  have hsq := ConditioningSpectrum.norm_pC_candidate_sub_J_sq x hh' hres
+  have hsq := ConditioningSpectrum.norm_pC_isometry_sub_J_sq x hh' hres
     _ _ hp hpr hf' hresidual
   rw [norm_sub_rev] at hsq
   exact error_le_of_sq_deficit (norm_nonneg _) (norm_nonneg h) hpr hp

@@ -82,13 +82,13 @@ def inverseMarked (encode : Encoding N w) (x : Fin N) :
   (flip (Bool × Bits w)).trans ((marked encode x).trans (flip (Bool × Bits w)))
 
 /-- A query controlled coherently by the input and direction registers. -/
-def ordinaryTwoSided (encode : Encoding N w) :
+def ordinaryBidirectional (encode : Encoding N w) :
     EuclideanSpace ℂ ((Bool × Fin N) × (Bits w × Database N)) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ ((Bool × Fin N) × (Bits w × Database N)) :=
   BlockOperator.family (fun bx => if bx.1 then inverseOrdinary encode bx.2
     else ordinary encode bx.2)
 
-def markedTwoSided (encode : Encoding N w) :
+def markedBidirectional (encode : Encoding N w) :
     EuclideanSpace ℂ ((Bool × Fin N) × ((Bool × Bits w) × Database N)) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ ((Bool × Fin N) × ((Bool × Bits w) × Database N)) :=
   BlockOperator.family (fun bx => if bx.1 then inverseMarked encode bx.2
@@ -106,11 +106,11 @@ theorem ordinary_isometry (encode : Encoding N w) (x : Fin N) :
 theorem marked_isometry (encode : Encoding N w) (x : Fin N) :
     Isometry (marked encode x) := (marked encode x).isometry
 
-theorem ordinaryTwoSided_isometry (encode : Encoding N w) :
-    Isometry (ordinaryTwoSided encode) := (ordinaryTwoSided encode).isometry
+theorem ordinaryBidirectional_isometry (encode : Encoding N w) :
+    Isometry (ordinaryBidirectional encode) := (ordinaryBidirectional encode).isometry
 
-theorem markedTwoSided_isometry (encode : Encoding N w) :
-    Isometry (markedTwoSided encode) := (markedTwoSided encode).isometry
+theorem markedBidirectional_isometry (encode : Encoding N w) :
+    Isometry (markedBidirectional encode) := (markedBidirectional encode).isometry
 
 /-- An involutive basis permutation lifts to an involutive Hilbert operator. -/
 theorem linearLift_involutive {Y : Type*} [Fintype Y] (e : Equiv.Perm Y)

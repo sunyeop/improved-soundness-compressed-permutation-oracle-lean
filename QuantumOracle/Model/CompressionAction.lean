@@ -116,7 +116,7 @@ theorem embedBlock_sum {ι : Type*} [Fintype ι] (x : Fin N) (J : Base x)
     simp
   · simp [coordinates_embedBlock_other, h]
 
-/-- The uniform superposition of fresh extensions of `J` at `x` . -/
+/-- The uniform superposition of fresh extensions of `J` at `x`. -/
 def plusState (x : Fin N) (J : Base x) : State N :=
   embedBlock x J (UniformState.extensionUniform (Fresh J.val))
 
@@ -162,7 +162,7 @@ theorem plusState_eq_manuscript (x : Fin N) (J : Base x) :
   rw [← embedBlock_empty x J, pC_embedBlock, CompressionBlock.compression_empty]
   rfl
 
-/-- Compression sends the uniform extension state back to `|J⟩` . -/
+/-- Compression sends the uniform extension state back to `|J⟩`. -/
 @[simp] theorem pC_plusState (x : Fin N) (J : Base x) :
     pC x (plusState x J) = ket J.val := by
   rw [← pC_ket_base x J, pC_involutive]

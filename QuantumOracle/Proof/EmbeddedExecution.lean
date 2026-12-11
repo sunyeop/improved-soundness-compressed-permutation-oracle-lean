@@ -21,10 +21,10 @@ open PermutationExtensions HiddenIsometry
 theorem supported_onOracle {N t : ℕ} {A : Type*} [Fintype A]
     {ψ : EuclideanSpace ℂ (A × Perm N)}
     (hψ : WorkspaceKnowledge.Supported (KnowledgeSpace.K N t) ψ) :
-    BlockSupport.Supported t (onOracle A (PolarEmbedding.candidate N) ψ) := by
+    BlockSupport.Supported t (onOracle A (PolarEmbedding.isometry N) ψ) := by
   intro a I hI
   rw [onOracle_apply]
-  exact PolarDegree.candidate_apply_eq_zero_of_mem_K (hψ a) I hI
+  exact PolarDegree.isometry_apply_eq_zero_of_mem_K (hψ a) I hI
 
 section Execution
 
@@ -38,7 +38,7 @@ variable (φ : EuclideanSpace ℂ (Workspace Aux N w))
 
 /-- An exact prefix embedded by the polar isometry. -/
 def run (q : ℕ) : BlockSupport.State (Workspace Aux N w) N :=
-  onOracle (Workspace Aux N w) (PolarEmbedding.candidate N)
+  onOracle (Workspace Aux N w) (PolarEmbedding.isometry N)
     (ExactExecution.run encode marked gates φ q)
 
 @[simp] theorem run_norm (q : ℕ) : ‖run encode marked gates φ q‖ = ‖φ‖ := by
@@ -62,11 +62,11 @@ theorem run_supported (q : ℕ) :
 theorem reduced_run (q : ℕ) :
     reduced (run encode marked gates φ q) =
       reduced (ExactExecution.run encode marked gates φ q) :=
-  reduced_onOracle (PolarEmbedding.candidate N) _
+  reduced_onOracle (PolarEmbedding.isometry N) _
 
 /-- The next coherent exact query, before the following workspace gate. -/
 def afterQuery (q : ℕ) : BlockSupport.State (Workspace Aux N w) N :=
-  onOracle (Workspace Aux N w) (PolarEmbedding.candidate N)
+  onOracle (Workspace Aux N w) (PolarEmbedding.isometry N)
     (ExactQueryGrowth.liftedQuery Aux encode (marked q)
       (ExactExecution.run encode marked gates φ q))
 
@@ -96,7 +96,7 @@ theorem reduced_afterQuery (q : ℕ) :
     reduced (afterQuery encode marked gates φ q) =
       reduced (ExactQueryGrowth.liftedQuery Aux encode (marked q)
         (ExactExecution.run encode marked gates φ q)) :=
-  reduced_onOracle (PolarEmbedding.candidate N) _
+  reduced_onOracle (PolarEmbedding.isometry N) _
 
 end Execution
 

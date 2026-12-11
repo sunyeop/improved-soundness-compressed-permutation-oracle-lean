@@ -1,8 +1,8 @@
 {
-  "createdUtc": "2026-12-11T15:15:42.871414+00:00",
+  "createdUtc": "2026-12-11T15:34:41.656543+00:00",
   "kind": "Source-only export; see the proof checker for kernel verification",
   "fileCount": 1015,
-  "sourceBytes": 18671959,
+  "sourceBytes": 18670666,
   "vendorCommit": "9587adb8833ebd14d6f3c586a39fac0241c9df63",
   "license": "MIT for original project code; third-party exceptions retained",
   "files": [
@@ -23,8 +23,8 @@
     },
     {
       "path": "AxiomAudit.lean",
-      "bytes": 71360,
-      "sha256": "1c26c23e012cfb64e12d5cf340691012133397e5f707c9bf973792ce81378415"
+      "bytes": 71399,
+      "sha256": "911b3aabbb6dfeb4706c8eb87f2386b699d2e5720d427c251d16c3af16fcbaf0"
     },
     {
       "path": "LICENSE",
@@ -38,13 +38,13 @@
     },
     {
       "path": "QuantumOracle/ImprovedSoundness.lean",
-      "bytes": 195,
-      "sha256": "5567b29b0c2fe5644041ba133bee465ae2cec811c1d3b72c4f522ede73058b22"
+      "bytes": 32,
+      "sha256": "976d1b23cfd4a676d9c56cb3309f868755a20a70719befed1dd840d617d5f62c"
     },
     {
       "path": "QuantumOracle/Model/AdjointCoefficients.lean",
-      "bytes": 2887,
-      "sha256": "5a5828465a3bb990b6f4d7eb05faab4ae69d2e4b3a3ec893743ce6ce5ace06ca"
+      "bytes": 2884,
+      "sha256": "d029bfba1b6416b77c481d3a51a91ef41365ea2237af084bce40ca2ba27b7f45"
     },
     {
       "path": "QuantumOracle/Model/AnswerSelection.lean",
@@ -58,68 +58,68 @@
     },
     {
       "path": "QuantumOracle/Model/BlockSupport.lean",
-      "bytes": 6903,
-      "sha256": "463b5d36903ef5e4e5db3a43d18ac7465b557c138603a0fb891c8e9899701dae"
+      "bytes": 6902,
+      "sha256": "87d3718af6421c86295e648b715af4d15e913a6c67a358ecf1351093d70d89af"
     },
     {
       "path": "QuantumOracle/Model/CommonDatabases.lean",
-      "bytes": 7631,
-      "sha256": "f503eb7218d6587c8651bf12bb16bd7d51540ed17394efcd1484d17c9bd2e53d"
+      "bytes": 7657,
+      "sha256": "24833ff437edcda38e173fbea21770dfd4b665d0a424e9f98bcd386fcf9f8582"
     },
     {
       "path": "QuantumOracle/Model/CompressedCoherentQuery.lean",
-      "bytes": 8827,
-      "sha256": "8e0fa4a59b844efeeb20c9ea18b506665c478bdb35578ccf1e2708d03bfe5f0e"
+      "bytes": 8825,
+      "sha256": "09af71cd632312baef0777c89b099dfc475b2b172ccaf1688492ff58a5d8659b"
     },
     {
       "path": "QuantumOracle/Model/CompressedExecution.lean",
-      "bytes": 8654,
-      "sha256": "473be71960b620d23618d636be815f869f6274ba8e68a74d071fb2bac50b8082"
+      "bytes": 8652,
+      "sha256": "411353ed74277bcf173fb8283cab83f2500f826e5a8251883ab6f75d0de9a613"
     },
     {
       "path": "QuantumOracle/Model/CompressedQuery.lean",
-      "bytes": 6579,
-      "sha256": "cf2c4282d8837dbc6042ed7131fc01623bd2f0dcf91bcd8e0e3356dc197acb0b"
+      "bytes": 6619,
+      "sha256": "996a3dce589e03fd485665c2cbe55b54644c88b08f6c42c73017dbf3f00589b2"
     },
     {
       "path": "QuantumOracle/Model/CompressedSupport.lean",
-      "bytes": 10731,
-      "sha256": "b3cf105ebb2231864194653de8f812f034f5287f549f796292b9db0f6539dc4a"
+      "bytes": 10780,
+      "sha256": "4f87b6446e87fa07daae0a71d710a16300580aba9df6666d00b1e5cea246ee36"
     },
     {
       "path": "QuantumOracle/Model/Compression.lean",
-      "bytes": 2932,
-      "sha256": "f1387c7eb018aa62843da5c90683b6cbadb09cba253a04e98f4b2dd0afa6e85e"
+      "bytes": 2930,
+      "sha256": "1bf53f0fa01d6ee6e3dd9b5fa32afa3222b23a9aeeee336a37db99f2b2373421"
     },
     {
       "path": "QuantumOracle/Model/CompressionAction.lean",
-      "bytes": 6723,
-      "sha256": "2bc4a6a535f3826ac6af8b95ae7b67b2ceebcdc4aa2d200e668cb503c7939d70"
+      "bytes": 6721,
+      "sha256": "b43a052c18098038e66c22fa9f794c75a89a3b19a4f193f683a38f9d1e2d4fbb"
     },
     {
       "path": "QuantumOracle/Model/CompressionBlock.lean",
-      "bytes": 3027,
-      "sha256": "259a6b32b27a0bdbe7e956f05bb240e7288e31cbdfbd5fe5f1ae9a05afad820c"
+      "bytes": 3035,
+      "sha256": "3e14aae03e9c94d033965a02f7d541fb25832fea531844038172363315df6caa"
     },
     {
       "path": "QuantumOracle/Model/CompressionCancellation.lean",
-      "bytes": 5567,
-      "sha256": "4e339b9ac911f94a272de1b02a002c6304084de81cabf87d570d9a284b8f33ee"
+      "bytes": 5565,
+      "sha256": "c8e4acf07153d6d4e99947c3c7fbbeede777e1ecdba77f3c4e1de1455c94c845"
     },
     {
       "path": "QuantumOracle/Model/CompressionIndex.lean",
-      "bytes": 5484,
-      "sha256": "da5d7daccd0851eda868adb8f0d2bf0c6d89711660ea91387aefd3404c85566f"
+      "bytes": 5478,
+      "sha256": "67778f13f32b18fccf7dcd18fd5f97888411da17ae5bcc43bc407b179939edde"
     },
     {
       "path": "QuantumOracle/Model/ConcreteAlgorithm.lean",
-      "bytes": 2026,
-      "sha256": "fc3f58d548daebf6e61c0e5d75bc6dbee614624efdb5fcf18b6cd1ff76259af9"
+      "bytes": 2076,
+      "sha256": "3c1304c9fd697e4f9a72175aaf207f080ee375851df1febb4bff576512888ba8"
     },
     {
       "path": "QuantumOracle/Model/ConcreteExperiment.lean",
-      "bytes": 7896,
-      "sha256": "215a2c0bd34f44dec77b6bc0b401e48df59b2f9e8f055039fb3ca71a035d6250"
+      "bytes": 7909,
+      "sha256": "5119d5f9efaad2c0af0e633ec5034931c655dbee3c1c72ffa159802a8b510e3a"
     },
     {
       "path": "QuantumOracle/Model/ConsistencyGrowth.lean",
@@ -128,13 +128,13 @@
     },
     {
       "path": "QuantumOracle/Model/ConsistentState.lean",
-      "bytes": 8966,
-      "sha256": "e658f3ed295d3c6659fb3ad49f0e11ebc18bf052e9a25b1cafede2f7243fa96f"
+      "bytes": 8962,
+      "sha256": "a587841da1b96e532baf3cfd53f3de60001863eb4d1ef6dc07e73a3b9058c38c"
     },
     {
       "path": "QuantumOracle/Model/Database.lean",
-      "bytes": 20861,
-      "sha256": "cae223b96e2d37bd4712fbf89549735bc8550518504d81a990f6483cc76f3f29"
+      "bytes": 20854,
+      "sha256": "97d30de97c96c7e7a36f736ac4257c326ebb0b4f8b65dd04d5f825831423536a"
     },
     {
       "path": "QuantumOracle/Model/DiscardDistance.lean",
@@ -148,8 +148,8 @@
     },
     {
       "path": "QuantumOracle/Model/ExactExecution.lean",
-      "bytes": 5561,
-      "sha256": "6e9719cf38350d09d46445094224ebba59790d72960b5dcc6e4731ce31e1b83a"
+      "bytes": 5560,
+      "sha256": "93db60c067eb7eafb5e8f4b33693aa6cf227d8488f3f42c7c9454860de08a63a"
     },
     {
       "path": "QuantumOracle/Model/ExactFinalState.lean",
@@ -188,8 +188,8 @@
     },
     {
       "path": "QuantumOracle/Model/FinitePurification.lean",
-      "bytes": 6272,
-      "sha256": "8eaa83b3df0c8e52fa519ea0050cb07430173a0c045feaf944bfa973da0a8fe6"
+      "bytes": 6381,
+      "sha256": "3f6feec8d03a1e9f770ef7c723fc92474ec5a70030da5d8dc3e46d44281a363f"
     },
     {
       "path": "QuantumOracle/Model/GramRange.lean",
@@ -203,8 +203,8 @@
     },
     {
       "path": "QuantumOracle/Model/HiddenIsometry.lean",
-      "bytes": 4610,
-      "sha256": "8c9d1c9d0c54320266c0e9ef296faeaebf9a54a0d02824d77c6dd0d8f0407ef7"
+      "bytes": 4609,
+      "sha256": "5ec2efb1e6c6722e6598028e6ed05ba01c9bdd5cda76384b175e9f99346757b5"
     },
     {
       "path": "QuantumOracle/Model/KnowledgeSpace.lean",
@@ -222,19 +222,14 @@
       "sha256": "a623d5a2ab48c8ee609f7fec5437bad5f4b33128c0d6493d30c21f766631ceaa"
     },
     {
-      "path": "QuantumOracle/Model/OrthonormalSwap.lean",
-      "bytes": 3883,
-      "sha256": "f47fdeb6a73128ded31c14e1aa5a4647caef7a785a52bb007480cc88186dfb90"
-    },
-    {
       "path": "QuantumOracle/Model/OutputDiscard.lean",
       "bytes": 3338,
       "sha256": "a4c9af7aacff7b8e65533c5df37d278b4092a4ce69a5729ee1330d92a73e2ea4"
     },
     {
       "path": "QuantumOracle/Model/OutputExperiment.lean",
-      "bytes": 8981,
-      "sha256": "46ed31435cdd0e08ea0c10ef347bd730c28159caf385bddd3c7abb40c59fb3a1"
+      "bytes": 8994,
+      "sha256": "e04d325949532ceef5bf17b9bfa3c9e0adc2599b31afbfe29f0da696d27a786c"
     },
     {
       "path": "QuantumOracle/Model/PermutationExtensions.lean",
@@ -243,8 +238,8 @@
     },
     {
       "path": "QuantumOracle/Model/PolarEmbedding.lean",
-      "bytes": 4666,
-      "sha256": "6281b00540ba894e80183c792d990303467ffe92f535f8fb805ee573a61d47f3"
+      "bytes": 4640,
+      "sha256": "0148d194e0664d300beab83d06ef7a52fc5367adeddad7faa2ab7579ee69352a"
     },
     {
       "path": "QuantumOracle/Model/ProductReduction.lean",
@@ -278,8 +273,13 @@
     },
     {
       "path": "QuantumOracle/Model/SoundnessPurification.lean",
-      "bytes": 3717,
-      "sha256": "733af421ce1e4cf5002f20c353038fc4c0ef21eb63e1fa8a54ff4a5a3fffc603"
+      "bytes": 3713,
+      "sha256": "dbb288183697db63553b2d32499100313059934410b13301222034aea8d69ee8"
+    },
+    {
+      "path": "QuantumOracle/Model/SwapReflection.lean",
+      "bytes": 3865,
+      "sha256": "5a7d453e521107bdf1fe2c1e74fa999530f7342fa731f64dc81bab1ec630dc5a"
     },
     {
       "path": "QuantumOracle/Model/UniformState.lean",
@@ -293,8 +293,8 @@
     },
     {
       "path": "QuantumOracle/Proof/CoherentComparison.lean",
-      "bytes": 13794,
-      "sha256": "a42038def4b784ee4a38087da295af2d5fac7cdefbbfa93a9f96f57b73c3ca52"
+      "bytes": 13762,
+      "sha256": "d8c03bd2cf3b1eb838b9b5bf8a40bf675a5784977e1991610db2b15b8ffc3790"
     },
     {
       "path": "QuantumOracle/Proof/CompressedInvolution.lean",
@@ -303,8 +303,8 @@
     },
     {
       "path": "QuantumOracle/Proof/CompressionDegree.lean",
-      "bytes": 6321,
-      "sha256": "ed49109adb90b7b81e7b01ade16c1e5e6d6e5fbaa3f4be083611b65b09e71dcd"
+      "bytes": 6288,
+      "sha256": "a163fd4c03d9d1aed10561fbc47063e8f5e2321cadabc9809e47a875fb511225"
     },
     {
       "path": "QuantumOracle/Proof/ConcreteHybrid.lean",
@@ -318,48 +318,48 @@
     },
     {
       "path": "QuantumOracle/Proof/Conditioning.lean",
-      "bytes": 5380,
-      "sha256": "1ca885d05c25b718db9837e9060a005309af8a92e1111efabc53b663e85cbddd"
+      "bytes": 5354,
+      "sha256": "2fc24157cdaac6a16fb038e5a027c2a03f092eefd33fb586b07b0a159b972026"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningComparison.lean",
-      "bytes": 3641,
-      "sha256": "ec3ac66c0b75c52e73fde49780022c477c6a7b6a08f2b5be4a8d7e35a62c288b"
+      "bytes": 3634,
+      "sha256": "0725d8124547644f71804818a0c29f67aa37c07ad234e36b89bd442e6b955289"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningCrossTerms.lean",
-      "bytes": 11871,
-      "sha256": "b739e07453ffad8609def14d87b2c29aa04c163ca6ee5cc4bfb21c938c63083f"
+      "bytes": 12031,
+      "sha256": "b534aaea0b7c1aa6634b51e50aecf3d474095f380ebcdf68c17c41fd5e3764b9"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningDegree.lean",
-      "bytes": 4606,
-      "sha256": "609e187869c39e51064a1f107c0f5e7054b59efc5f9a0f4405c5f073cf06a59a"
+      "bytes": 4599,
+      "sha256": "86901aa1ea6389091084d9d10a71b2b2306c6eb3ecfd9efa946c4b4f82689264"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningError.lean",
-      "bytes": 4309,
-      "sha256": "801b0c32ed521459cd004dd9b4472ba1a6d902175ee4f3b94b31a499b54b1d76"
+      "bytes": 4301,
+      "sha256": "566f2ee9cadb74dbd67a373a678b1ea3f2f3b536b202760968ca1b3f6b2f091a"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningFirstRow.lean",
-      "bytes": 9482,
-      "sha256": "b978972552ac0b2023737f69b8233f9d6d2462be412ab53c8313b126129b0189"
+      "bytes": 9458,
+      "sha256": "1fa301690c21986d6842a25c944aa3ae37cc529ece48756312b899afaa735de5"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningFirstRowBounds.lean",
-      "bytes": 3203,
-      "sha256": "38d0c38820677f5bfa2f4911e475f293e7fbcbe0a0fd9cf3be481410ef1a6892"
+      "bytes": 3196,
+      "sha256": "9567cc1ffe685502adc676cd5d5d0658f512d4064f0689cfebf01c8e14be652a"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningHookBounds.lean",
-      "bytes": 5421,
-      "sha256": "2b6d70f9acccda3990dc6cf67870397b31ffb9a87c2820f45af32ab7b91ade3d"
+      "bytes": 5416,
+      "sha256": "ae1963bb94d8e08676dcedb4a4091be9285c66893ca1770a186894dace6adc7b"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningInitialization.lean",
-      "bytes": 5723,
-      "sha256": "b3736f09ee3bca4c92fb3e70f3bd5f226d5ea7d8558fbd38c10bf5f33cfc2017"
+      "bytes": 5721,
+      "sha256": "ede3741195ff7fc035385dc9367ab84cbafdc4ecdadaf87eae0b27104cbba255"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningInverse.lean",
@@ -368,38 +368,38 @@
     },
     {
       "path": "QuantumOracle/Proof/ConditioningInverseComparison.lean",
-      "bytes": 6261,
-      "sha256": "93fb7eb961861b51623588b8e6b2a838cf545c610fe9ed377194d02f7681970c"
+      "bytes": 6238,
+      "sha256": "d1b8dde0e3f26155b5e534a8a24f49366778bce32ea0db1adb01566e4d8037a5"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningJointBound.lean",
-      "bytes": 4864,
-      "sha256": "3aac3c4f123a8611c7d7313b03b73498361292b75706fb35d24f70aa14096642"
+      "bytes": 4861,
+      "sha256": "78f1a7226752ee68aaba0514aa5affc96a75f1da298fdfecbdbf897571da145f"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningLocalBound.lean",
-      "bytes": 6954,
-      "sha256": "678e7d5957b334eb0f261de8a6affdab5670101adfb5b17ff5da74e2c21cec53"
+      "bytes": 6940,
+      "sha256": "5b0b6061dd8cec70f011946c6ed0558de3fe8eba5752171aa6eeaac8d2a2190e"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningQuery.lean",
-      "bytes": 4403,
-      "sha256": "64964c51ca328cf047ff29d69453b658c750c05639859eb11802a0c0ab30c024"
+      "bytes": 4402,
+      "sha256": "19b9c89b7fe2dbd92a8ce4f2b5ad106b3f99dd69c3b5c0bd6a11f8784a8e7045"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningSoundness.lean",
-      "bytes": 5207,
-      "sha256": "7c591250bd736c38dc13bf907587dc779918a51310601b38ad0dc81dc2ab87cd"
+      "bytes": 5206,
+      "sha256": "77ab6f32aba8978fd48a5256ef2f0d74e0a653b9407f34dda6db6ee99aebc037"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningSpechtBounds.lean",
-      "bytes": 3280,
-      "sha256": "818ad124f6973ad92b572f82c09db69275002931c94a73c2558c1a58fd1d2b21"
+      "bytes": 3277,
+      "sha256": "623d63727fc24589792e4bf762d449c3f7657f4854bc6b22005c5256de85a76b"
     },
     {
       "path": "QuantumOracle/Proof/ConditioningSpectrum.lean",
-      "bytes": 12013,
-      "sha256": "ab082b099615701890637b13b09f4ec3edc5dc5f319f969f6fbc5cc489d4f198"
+      "bytes": 12012,
+      "sha256": "3cec465a1f4ebc9fd921e9dac7364f37ce99b8f8f416cbfcfcc3e2cda590c4d8"
     },
     {
       "path": "QuantumOracle/Proof/DatabaseDegree.lean",
@@ -413,8 +413,8 @@
     },
     {
       "path": "QuantumOracle/Proof/EmbeddedExecution.lean",
-      "bytes": 4197,
-      "sha256": "6f6158600aca7c4fdebb8ec78527fb39479d53a8bcdf274d1aa426adf8966aa3"
+      "bytes": 4191,
+      "sha256": "5817af2a33c6598af9c9541b83c83ca1e3a15ad71fcbd94cf87bac870d068f67"
     },
     {
       "path": "QuantumOracle/Proof/FiniteSoundness.lean",
@@ -423,8 +423,8 @@
     },
     {
       "path": "QuantumOracle/Proof/FiniteSoundnessWitness.lean",
-      "bytes": 3956,
-      "sha256": "c1bba90e4cf5089cb046123a297f7b9be98488bd3a3ca23f3a37ca4ccafd8bea"
+      "bytes": 3954,
+      "sha256": "acb32b0e645286c7af6069b4fc2e507245189f9b76e23352e4b7bc7cd94d0a6e"
     },
     {
       "path": "QuantumOracle/Proof/GramConvolution.lean",
@@ -513,13 +513,13 @@
     },
     {
       "path": "QuantumOracle/Proof/PolarComparison.lean",
-      "bytes": 2261,
-      "sha256": "a2a08c1470c12028021489f53feb31d236203beba43a55c7853e80de07028bdb"
+      "bytes": 2254,
+      "sha256": "4efa3ea14cc4f60d22b47249962121f23716f5e0a2dde68a36fb125cfeb55730"
     },
     {
       "path": "QuantumOracle/Proof/PolarDegree.lean",
-      "bytes": 7048,
-      "sha256": "c4bad73e6df2e517b36835a25ca0e41da3515393609a71c4593bb832e79752f9"
+      "bytes": 7027,
+      "sha256": "4399011c188ae30266b3a25f738e16a5c12a264262ded2598aefe02c8387672e"
     },
     {
       "path": "QuantumOracle/Proof/PolarEigenvector.lean",
@@ -533,23 +533,23 @@
     },
     {
       "path": "QuantumOracle/Proof/PolarInversion.lean",
-      "bytes": 4210,
-      "sha256": "779b08e716298396a1a780fdf8fcc85ff4487bebdf9b0f024418c24623561bae"
+      "bytes": 4194,
+      "sha256": "0bda54d17e9b410490f67ce12a65797153a77a614c137f92f2ae71e5a50afa80"
     },
     {
       "path": "QuantumOracle/Proof/PolarOrthogonal.lean",
-      "bytes": 3117,
-      "sha256": "804624677ebeb9b20cd38f9ecdc9fce900e8f5f3af42337cd809c489bce87a9b"
+      "bytes": 3096,
+      "sha256": "8491852e569c0f6c7ca670a4a4f7ecf09c21663a49acd754ca4c6f7af92184de"
     },
     {
       "path": "QuantumOracle/Proof/PolarRelabel.lean",
-      "bytes": 2160,
-      "sha256": "db8956b580ef872661f31ad5357975e11899a85c70f81c51f5fff67b5e144b05"
+      "bytes": 2145,
+      "sha256": "96eaad166863644fa167be7038423cb15144ea6b2400b9fbbab32ca0b3f019a0"
     },
     {
       "path": "QuantumOracle/Proof/PolarSpectrum.lean",
-      "bytes": 2757,
-      "sha256": "8f0b3392e07106ff5699cfa7960ced79140ee131c7b09f51f9e10bc78da77a07"
+      "bytes": 2751,
+      "sha256": "224c8c116ba68bf3a5b3dda841919883220f4863a14b03282230dfc54f0eb25d"
     },
     {
       "path": "QuantumOracle/Proof/PolarUnitary.lean",
@@ -709,7 +709,7 @@
     {
       "path": "QuantumOracle/Proof/TailBranching.lean",
       "bytes": 8438,
-      "sha256": "8d96204912bd2fb77a68abe75aaad12b2b61af044792c8b476d2330df3ae552d"
+      "sha256": "a48ef0bb30ee8effa8029d573145e990964dff04b1155e46033954c62b9a681f"
     },
     {
       "path": "QuantumOracle/Proof/YoungBranchCases.lean",
@@ -748,8 +748,8 @@
     },
     {
       "path": "docs/PROOF_MAP.md",
-      "bytes": 3819,
-      "sha256": "c8ddcb045e5c3795644ced5e8f8a1cf3bdd9fb33a5c9168edb2618c8da0df0a3"
+      "bytes": 3782,
+      "sha256": "10743b583dfb36c8e2d3e226a7812355ece521ed7a05ccddddabd2dedd10dd6e"
     },
     {
       "path": "docs/PUBLISHING.md",
@@ -763,8 +763,8 @@
     },
     {
       "path": "docs/THEOREM_STATEMENT.md",
-      "bytes": 3720,
-      "sha256": "6347bc6d61dc815e984ae855ce052cb2f57704f02edb97892caba9ead6becf4c"
+      "bytes": 3611,
+      "sha256": "7f3300f0a7a270f1959b7caeaf770886c3c4a6fd570031034118e6600ff81b7f"
     },
     {
       "path": "lake-local.ps1",
@@ -788,13 +788,13 @@
     },
     {
       "path": "review/CORE_DEFINITIONS.md",
-      "bytes": 30858,
-      "sha256": "d44c90335573700adbc93b2bd0518d74c7b9afb7931379e826f71076f867883e"
+      "bytes": 30851,
+      "sha256": "1937ad19dd98fb8e064f3965a9a66b447ff1bf8af32f5ca30dfa189b66362e47"
     },
     {
       "path": "review/DEFINITIONS.md",
-      "bytes": 103984,
-      "sha256": "61028838d0a17f3e00ef6d6146d536f143e0804f5a224588de01d4415636c588"
+      "bytes": 103964,
+      "sha256": "c96faca24f281c6ecc1f90046e375843ed229309d98cb9dcd5d8ddd6a19293b5"
     },
     {
       "path": "review/LICENSE",
@@ -808,13 +808,13 @@
     },
     {
       "path": "review/SOURCE_MANIFEST.json",
-      "bytes": 91692,
-      "sha256": "7d574fc2c3a63350137d9b63672769cf0bcd6e6fed1f7d73d9873a6bf187e592"
+      "bytes": 91670,
+      "sha256": "6eb61cbe7683badbdfa933d0f11db5eee14420d68996bdef97b04ef736d810e3"
     },
     {
       "path": "review/Statement.lean",
-      "bytes": 475,
-      "sha256": "459d5ca5cba83c5ca4ab1e96b314887ddecdbf6ba2632bf0df670a1664d03a4b"
+      "bytes": 329,
+      "sha256": "f665bcb598863902f5d68fd8cd2525285dd7174698b430ce19927c15af1611ae"
     },
     {
       "path": "review/VerifyStatement.lean",
@@ -823,13 +823,13 @@
     },
     {
       "path": "review/semantic-dependencies.json",
-      "bytes": 594977,
-      "sha256": "e850fdf0449be1357a7dfb3d66d1554ff7e06121c5dea21076cb6cf45bd728f8"
+      "bytes": 594087,
+      "sha256": "3437fd504f86ad988a26862cc113e3d9415fea205df7fece12d6ca74f6419076"
     },
     {
       "path": "review/tools/ExtractDependencies.lean",
-      "bytes": 6749,
-      "sha256": "c09a5fb7b85034217f4dd9afc4231ff84c6645331ed6aac9fbda40989c5af447"
+      "bytes": 6740,
+      "sha256": "00339b34a415b676e1f53a2fd19bc6ad65dd196953e6836fd9a2cb370f61d658"
     },
     {
       "path": "review/tools/README.md",
@@ -838,13 +838,13 @@
     },
     {
       "path": "review/tools/build-review.py",
-      "bytes": 8493,
-      "sha256": "c2a9f011ec10b12dba57cb97b47033ce76fa699a3c8b4a8ea74ef6c523fb7a0d"
+      "bytes": 8469,
+      "sha256": "7eee0329ec80900bd275cf0ef759a606af3d52c47917b0298386cb28c0d8b957"
     },
     {
       "path": "review/tools/reading-order.json",
-      "bytes": 3929,
-      "sha256": "5b30fa0e6f46a1d55db488f280334cdafec49fc5c63bca71a8e5720546f571d9"
+      "bytes": 3928,
+      "sha256": "e1a89bd2d5b5263c1be1d9fc34e900174f9d4e7be55f57af303b96480042f1d2"
     },
     {
       "path": "scripts/audit-layers.py",

@@ -5,7 +5,7 @@ import Mathlib.Data.Finset.Powerset
 # Databases consistent with two permutations
 
 A size-`t` database consistent with two permutations is determined by choosing `t` inputs on
-which they agree. This count gives the entries of the matrix of `T T†` .
+which they agree. This count gives the entries of the matrix of `T T†`.
 -/
 
 namespace QuantumOracle.CommonDatabases
@@ -88,7 +88,7 @@ noncomputable instance (π σ : Perm N) (t : ℕ) : Fintype (CommonLevel π σ t
   by unfold CommonLevel; exact Fintype.ofFinite _
 
 /-- Identify a common database with its set of inputs. -/
-def commonLevelEquiv (π σ : Perm N) (t : ℕ) :
+def commonLevelEquivSubsets (π σ : Perm N) (t : ℕ) :
     CommonLevel π σ t ≃ {S // S ∈ (agreeingInputs π σ).powersetCard t} where
   toFun := fun I => ⟨I.1.domain, Finset.mem_powersetCard.mpr
     ⟨domain_subset_agreeingInputs I.1 π σ I.2.2.1 I.2.2.2, I.2.1⟩⟩
@@ -109,11 +109,11 @@ def commonLevelEquiv (π σ : Perm N) (t : ℕ) :
 /-- The number of size-`t` common databases is a binomial coefficient. -/
 theorem card_commonLevel (π σ : Perm N) (t : ℕ) :
     Fintype.card (CommonLevel π σ t) = Nat.choose (agreeingInputs π σ).card t := by
-  rw [Fintype.card_congr (commonLevelEquiv π σ t)]
+  rw [Fintype.card_congr (commonLevelEquivSubsets π σ t)]
   rw [Fintype.card_coe, Finset.card_powersetCard]
 
 /-- Express the common databases as a subset of the size-`t` databases. -/
-def levelCommonEquiv (π σ : Perm N) (t : ℕ) :
+def subtypeEquivCommonLevel (π σ : Perm N) (t : ℕ) :
     {I : Database.level N t // Extends I.1 π ∧ Extends I.1 σ} ≃
       CommonLevel π σ t where
   toFun := fun I => ⟨I.1.1, I.1.2, I.2⟩
@@ -121,12 +121,12 @@ def levelCommonEquiv (π σ : Perm N) (t : ℕ) :
   left_inv := by intro I; rfl
   right_inv := by intro I; rfl
 
-/-- The common-database count for the matrix sum defining `T T†` . -/
+/-- The common-database count for the matrix sum defining `T T†`. -/
 theorem card_level_common (π σ : Perm N) (t : ℕ)
     [Fintype {I : Database.level N t // Extends I.1 π ∧ Extends I.1 σ}] :
     Fintype.card {I : Database.level N t // Extends I.1 π ∧ Extends I.1 σ} =
       Nat.choose (agreeingInputs π σ).card t := by
-  rw [Fintype.card_congr (levelCommonEquiv π σ t), card_commonLevel]
+  rw [Fintype.card_congr (subtypeEquivCommonLevel π σ t), card_commonLevel]
 
 /-- Agreement is the fixed-point condition for `π⁻¹ ∘ σ`.
 `Equiv.trans` applies its left argument first. -/

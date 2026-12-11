@@ -15,7 +15,7 @@ namespace QuantumOracle.FiniteSoundnessWitness
 
 open PermutationExtensions HiddenIsometry FinitePurification OutputDiscard
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N w : ℕ}
 
@@ -42,7 +42,7 @@ minimizing over purifications. -/
 theorem vector_error_le_four_mul_div_sqrt (encode : BasisLookup.Encoding N w)
     (hN : 0 < N) (q : ℕ) (hq : 4 * q ≤ N)
     (a : ConcreteExperiment.Algorithm N w) (ha : a.queries ≤ q) :
-    ‖onOracle a.Workspace (PolarEmbedding.candidate N)
+    ‖onOracle a.Workspace (PolarEmbedding.isometry N)
         (ConcreteExperiment.exactVector encode a) - ConcreteExperiment.compressedVector encode a‖ ≤
       4 * (q : ℝ) / Real.sqrt (N : ℝ) := by
   have he := PolarComparison.vector_error_le encode a (4 / Real.sqrt (N : ℝ))

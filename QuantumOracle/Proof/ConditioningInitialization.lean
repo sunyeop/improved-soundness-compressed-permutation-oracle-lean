@@ -76,13 +76,13 @@ theorem J_uniform_eq_sum (x : Fin (N + 1)) :
         ((Database.empty : Database (N + 1)).set x y)
         (UniformState.amplitude (Fin (N + 1)) : ℂ) := by
   classical
-  have hvec : HiddenIsometry.onOracle (Fin (N + 1)) (PolarEmbedding.candidate N)
+  have hvec : HiddenIsometry.onOracle (Fin (N + 1)) (PolarEmbedding.isometry N)
       (ResidualPermutation.reindex x (ConsistentState.vector Database.empty)) =
       ∑ y : Fin (N + 1), EuclideanSpace.single (y, (Database.empty : Database N))
         (UniformState.amplitude (Fin (N + 1)) : ℂ) := by
     ext ⟨y, I⟩
     rw [HiddenIsometry.onOracle_apply, uniform_slice, map_smul,
-      PolarEmbedding.candidate_uniform, sum_apply]
+      PolarEmbedding.isometry_uniform, sum_apply]
     by_cases hI : I = Database.empty
     · subst I
       simp [EuclideanSpace.single_apply, Prod.mk.injEq]

@@ -3,8 +3,8 @@ import QuantumOracle.Model.CompressionAction
 /-!
 # Compression when extension amplitudes sum to zero
 
-If the amplitudes sum to zero over each set of fresh extensions at `x` , compression fixes
-the component on databases already defined at `x` . Each base amplitude contributes uniformly
+If the amplitudes sum to zero over each set of fresh extensions at `x`, compression fixes
+the component on databases already defined at `x`. Each base amplitude contributes uniformly
 to its extensions.
 -/
 

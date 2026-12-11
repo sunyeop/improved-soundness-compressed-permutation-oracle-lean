@@ -20,21 +20,21 @@ variable {N w : ℕ}
 /-- Difference between the next compressed query and the embedded exact query on an
 exact prefix. -/
 def localError (encode : BasisLookup.Encoding N w) (a : Algorithm N w) (j : ℕ) : ℝ :=
-  ConcreteHybrid.localError encode (PolarEmbedding.candidate N) a j
+  ConcreteHybrid.localError encode (PolarEmbedding.isometry N) a j
 
 /-- A bound on the local query errors under the polar embedding bounds the distance
 between the final states. -/
 theorem run_error_le (encode : BasisLookup.Encoding N w) (a : Algorithm N w)
     (q : ℕ) (ε : ℝ) (hlocal : ∀ j < q, localError encode a j ≤ ε) :
-    ‖HiddenIsometry.onOracle a.Workspace (PolarEmbedding.candidate N)
+    ‖HiddenIsometry.onOracle a.Workspace (PolarEmbedding.isometry N)
         (ExactExecution.run encode a.marked a.gates a.initial q) -
       CompressedExecution.run encode a.marked a.gates a.initial q‖ ≤ (q : ℝ) * ε :=
-  ConcreteHybrid.run_error_le encode (PolarEmbedding.candidate N)
-    (PolarEmbedding.candidate_uniform N) a q ε hlocal
+  ConcreteHybrid.run_error_le encode (PolarEmbedding.isometry N)
+    (PolarEmbedding.isometry_uniform N) a q ε hlocal
 
 theorem vector_error_le (encode : BasisLookup.Encoding N w) (a : Algorithm N w)
     (ε : ℝ) (hlocal : ∀ j < a.queries, localError encode a j ≤ ε) :
-    ‖HiddenIsometry.onOracle a.Workspace (PolarEmbedding.candidate N)
+    ‖HiddenIsometry.onOracle a.Workspace (PolarEmbedding.isometry N)
         (exactVector encode a) - compressedVector encode a‖ ≤ (a.queries : ℝ) * ε :=
   run_error_le encode a a.queries ε hlocal
 
@@ -45,7 +45,7 @@ theorem dist_le_of_local_error (encode : BasisLookup.Encoding N w) (hN : 0 < N)
     (hlocal : ∀ a : Algorithm N w, a.queries ≤ q →
       ∀ j < a.queries, localError encode a j ≤ ε) :
     OutputExperiment.Dist encode q ≤ (q : ℝ) * ε :=
-  OutputExperiment.dist_le_of_local_error encode hN (PolarEmbedding.candidate N)
-    (PolarEmbedding.candidate_uniform N) q ε hε hlocal
+  OutputExperiment.dist_le_of_local_error encode hN (PolarEmbedding.isometry N)
+    (PolarEmbedding.isometry_uniform N) q ε hε hlocal
 
 end QuantumOracle.PolarComparison

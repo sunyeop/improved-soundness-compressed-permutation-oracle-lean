@@ -117,7 +117,7 @@ theorem run_supported (encode : Encoding N w) (marked : ℕ → Bool)
     apply supported_onWorkspace
     exact liftedQuery_supported_min encode (marked q) q ih
 
-/-- Up to level N, the permutation-register slices belong to `K N q` . -/
+/-- Up to level N, the permutation-register slices belong to `K N q`. -/
 theorem run_supported_of_le (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))

@@ -106,7 +106,7 @@ theorem compressedFinal_eq_discardMatrix (encode : BasisLookup.Encoding N w)
 /-- Common purifications of the two reduced output states. -/
 def purification (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     CommonPurification (exactFinal encode a) (compressedFinal encode a) :=
-  anyHidden (exactVector encode a) (compressedVector encode a)
+  sumAncillaPurification (exactVector encode a) (compressedVector encode a)
     (exactVector_normalized encode a) (compressedVector_normalized encode a)
 
 def family (encode : BasisLookup.Encoding N w) : ExperimentFamily (Algorithm N w) where

@@ -8,7 +8,7 @@ The [complete list](DEFINITIONS.md) gives the remaining definitions and the prop
 
 A common purification consists of two unit vectors with prescribed reduced states on the output register.
 
-<a id="source-98"></a>
+<a id="source-97"></a>
 ### `QuantumOracle.PureState`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 18–18](../QuantumOracle/Model/PurificationDistance.lean#L18-L18) · `type`
@@ -17,9 +17,9 @@ A common purification consists of two unit vectors with prescribed reduced state
 abbrev PureState (d n : ℕ) := EuclideanSpace ℂ (Fin d × Fin n)
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-98)
+[This excerpt in the complete list](DEFINITIONS.md#source-97)
 
-<a id="source-99"></a>
+<a id="source-98"></a>
 ### `QuantumOracle.ReducedState`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 19–19](../QuantumOracle/Model/PurificationDistance.lean#L19-L19) · `type`
@@ -28,9 +28,9 @@ abbrev PureState (d n : ℕ) := EuclideanSpace ℂ (Fin d × Fin n)
 abbrev ReducedState (d : ℕ) := Matrix (Fin d) (Fin d) ℂ
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-99)
+[This excerpt in the complete list](DEFINITIONS.md#source-98)
 
-<a id="source-100"></a>
+<a id="source-99"></a>
 ### `QuantumOracle.reducedState`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 21–23](../QuantumOracle/Model/PurificationDistance.lean#L21-L23) · `definition`
@@ -41,9 +41,9 @@ def reducedState {d n : ℕ} (ψ : PureState d n) : ReducedState d :=
   fun i j => ∑ a : Fin n, ψ (i, a) * star (ψ (j, a))
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-100)
+[This excerpt in the complete list](DEFINITIONS.md#source-99)
 
-<a id="source-101"></a>
+<a id="source-100"></a>
 ### `QuantumOracle.CommonPurification`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 25–34](../QuantumOracle/Model/PurificationDistance.lean#L25-L34) · `type`
@@ -72,9 +72,9 @@ structure CommonPurification {d : ℕ} (ρ σ : ReducedState d) where
 
 </details>
 
-[This excerpt in the complete list](DEFINITIONS.md#source-101)
+[This excerpt in the complete list](DEFINITIONS.md#source-100)
 
-<a id="source-102"></a>
+<a id="source-101"></a>
 ### `QuantumOracle.CommonPurification.distance`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 36–38](../QuantumOracle/Model/PurificationDistance.lean#L36-L38) · `definition`
@@ -85,9 +85,9 @@ def CommonPurification.distance {d : ℕ} {ρ σ : ReducedState d}
   ‖p.exactVector - p.compressedVector‖
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-102)
+[This excerpt in the complete list](DEFINITIONS.md#source-101)
 
-<a id="source-103"></a>
+<a id="source-102"></a>
 ### `QuantumOracle.purificationDistance`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 49–51](../QuantumOracle/Model/PurificationDistance.lean#L49-L51) · `definition`
@@ -98,7 +98,7 @@ def purificationDistance {d : ℕ} (ρ σ : ReducedState d) : ℝ :=
   sInf (Set.range (CommonPurification.distance (ρ := ρ) (σ := σ)))
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-103)
+[This excerpt in the complete list](DEFINITIONS.md#source-102)
 
 ## Permutations and databases
 
@@ -147,7 +147,7 @@ noncomputable def lookup (I : Database N) (x : Fin N) : Option (Fin N) :=
 
 [This excerpt in the complete list](DEFINITIONS.md#source-43)
 
-<a id="source-93"></a>
+<a id="source-92"></a>
 ### `QuantumOracle.PermutationExtensions.Perm`
 
 [`QuantumOracle/Model/PermutationExtensions.lean`, lines 12–12](../QuantumOracle/Model/PermutationExtensions.lean#L12-L12) · `type`
@@ -156,7 +156,7 @@ noncomputable def lookup (I : Database N) (x : Fin N) : Option (Fin N) :=
 abbrev Perm (N : ℕ) := Equiv.Perm (Fin N)
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-93)
+[This excerpt in the complete list](DEFINITIONS.md#source-92)
 
 <a id="source-48"></a>
 ### `QuantumOracle.BasisLookup.Bits`
@@ -395,7 +395,7 @@ def query (encode : Encoding N w) (marked : Bool) :
 [`QuantumOracle/Model/Compression.lean`, lines 34–37](../QuantumOracle/Model/Compression.lean#L34-L37) · `definition`
 
 ```lean
-/-- Carolan's permutation compression at `x` . -/
+/-- Carolan's permutation compression at `x`. -/
 def pC (x : Fin N) : State N ≃ₗᵢ[ℂ] State N :=
   BlockOperator.transport (databaseEquiv x)
     (fun J => CompressionBlock.compression (Fresh J.val))
@@ -486,7 +486,7 @@ def branch (encode : Encoding N w) (marked inverse : Bool) (x : Fin N) :
 [`QuantumOracle/Model/CompressedCoherentQuery.lean`, lines 75–81](../QuantumOracle/Model/CompressedCoherentQuery.lean#L75-L81) · `definition`
 
 ```lean
-/-- The controlled compressed query on `ExactCoherentQuery.Args` . -/
+/-- The controlled compressed query on `ExactCoherentQuery.Args`. -/
 def query (encode : Encoding N w) (marked : Bool) :
     State (Args N w) N ≃ₗᵢ[ℂ] State (Args N w) N :=
   let R := Query.linearLift (controlsEquiv (N := N) (w := w))
@@ -501,7 +501,7 @@ def query (encode : Encoding N w) (marked : Bool) :
 
 Tracing out the discarded registers gives the two output states. For each algorithm, Dist takes the infimum over their common purifications. It then takes the supremum over algorithms.
 
-<a id="source-86"></a>
+<a id="source-85"></a>
 ### `QuantumOracle.OutputExperiment.Algorithm`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 23–31](../QuantumOracle/Model/OutputExperiment.lean#L23-L31) · `type`
@@ -532,9 +532,9 @@ structure Algorithm (N w : ℕ) where
 
 </details>
 
-[This excerpt in the complete list](DEFINITIONS.md#source-86)
+[This excerpt in the complete list](DEFINITIONS.md#source-85)
 
-<a id="source-85"></a>
+<a id="source-84"></a>
 ### `QuantumOracle.OutputDiscard.discardVector`
 
 [`QuantumOracle/Model/OutputDiscard.lean`, lines 23–24](../QuantumOracle/Model/OutputDiscard.lean#L23-L24) · `definition`
@@ -544,9 +544,9 @@ def discardVector (e : A ≃ B × D) (ψ : EuclideanSpace ℂ (A × O)) :
     EuclideanSpace ℂ (B × (D × O)) := discardIsometry e ψ
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-85)
+[This excerpt in the complete list](DEFINITIONS.md#source-84)
 
-<a id="source-89"></a>
+<a id="source-88"></a>
 ### `QuantumOracle.OutputExperiment.exactFinal`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 60–61](../QuantumOracle/Model/OutputExperiment.lean#L60-L61) · `definition`
@@ -556,9 +556,9 @@ def exactFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     ReducedState (Fintype.card a.Output) := reducedFin (exactVector encode a)
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-89)
+[This excerpt in the complete list](DEFINITIONS.md#source-88)
 
-<a id="source-90"></a>
+<a id="source-89"></a>
 ### `QuantumOracle.OutputExperiment.compressedFinal`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 63–64](../QuantumOracle/Model/OutputExperiment.lean#L63-L64) · `definition`
@@ -568,9 +568,9 @@ def compressedFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     ReducedState (Fintype.card a.Output) := reducedFin (compressedVector encode a)
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-90)
+[This excerpt in the complete list](DEFINITIONS.md#source-89)
 
-<a id="source-104"></a>
+<a id="source-103"></a>
 ### `QuantumOracle.ExperimentFamily`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 70–76](../QuantumOracle/Model/PurificationDistance.lean#L70-L76) · `type`
@@ -597,9 +597,9 @@ structure ExperimentFamily (Algorithm : Type*) where
 
 </details>
 
-[This excerpt in the complete list](DEFINITIONS.md#source-104)
+[This excerpt in the complete list](DEFINITIONS.md#source-103)
 
-<a id="source-91"></a>
+<a id="source-90"></a>
 ### `QuantumOracle.OutputExperiment.family`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 112–117](../QuantumOracle/Model/OutputExperiment.lean#L112-L117) · `definition`
@@ -613,9 +613,9 @@ def family (encode : BasisLookup.Encoding N w) : ExperimentFamily (Algorithm N w
   hasPurifications a := ⟨purification encode a⟩
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-91)
+[This excerpt in the complete list](DEFINITIONS.md#source-90)
 
-<a id="source-105"></a>
+<a id="source-104"></a>
 ### `QuantumOracle.ExperimentFamily.Dist`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 78–82](../QuantumOracle/Model/PurificationDistance.lean#L78-L82) · `definition`
@@ -628,9 +628,9 @@ def ExperimentFamily.Dist {Algorithm : Type*} (F : ExperimentFamily Algorithm) (
     r = purificationDistance (F.exactFinal a) (F.compressedFinal a)}
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-105)
+[This excerpt in the complete list](DEFINITIONS.md#source-104)
 
-<a id="source-92"></a>
+<a id="source-91"></a>
 ### `QuantumOracle.OutputExperiment.Dist`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 119–120](../QuantumOracle/Model/OutputExperiment.lean#L119-L120) · `definition`
@@ -640,7 +640,7 @@ def ExperimentFamily.Dist {Algorithm : Type*} (F : ExperimentFamily Algorithm) (
 def Dist (encode : BasisLookup.Encoding N w) (q : ℕ) : ℝ := (family encode).Dist q
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-92)
+[This excerpt in the complete list](DEFINITIONS.md#source-91)
 
 ## The explicit isometry W and the theorem's purification pair
 
@@ -696,7 +696,7 @@ def H (N : ℕ) : ℕ → Submodule ℂ (EuclideanSpace ℂ (Perm N))
 
 [This excerpt in the complete list](DEFINITIONS.md#source-75)
 
-<a id="source-113"></a>
+<a id="source-112"></a>
 ### `QuantumOracle.RawHarmonic.raw`
 
 [`QuantumOracle/Model/RawHarmonic.lean`, lines 23–26](../QuantumOracle/Model/RawHarmonic.lean#L23-L26) · `definition`
@@ -708,9 +708,9 @@ def raw (N t : ℕ) :
   (LevelEmbedding.embed N t).toLinearMap.comp (T N t).adjoint
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-113)
+[This excerpt in the complete list](DEFINITIONS.md#source-112)
 
-<a id="source-112"></a>
+<a id="source-111"></a>
 ### `QuantumOracle.RawEmbedding.total`
 
 [`QuantumOracle/Model/RawEmbedding.lean`, lines 24–26](../QuantumOracle/Model/RawEmbedding.lean#L24-L26) · `definition`
@@ -721,7 +721,7 @@ def total (N : ℕ) : EuclideanSpace ℂ (Perm N) →ₗ[ℂ] Compression.State 
   ∑ i : Fin (N + 1), (raw N i.val).comp (H N i.val).starProjection.toLinearMap
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-112)
+[This excerpt in the complete list](DEFINITIONS.md#source-111)
 
 <a id="source-80"></a>
 ### `QuantumOracle.MatrixPolar.gramSqrt`
@@ -747,21 +747,21 @@ def normalize (A : Matrix R C ℂ) : Matrix R C ℂ := A * (gramSqrt A)⁻¹
 
 [This excerpt in the complete list](DEFINITIONS.md#source-81)
 
-<a id="source-96"></a>
-### `QuantumOracle.PolarEmbedding.candidate`
+<a id="source-95"></a>
+### `QuantumOracle.PolarEmbedding.isometry`
 
 [`QuantumOracle/Model/PolarEmbedding.lean`, lines 46–49](../QuantumOracle/Model/PolarEmbedding.lean#L46-L49) · `definition`
 
 ```lean
 /-- The permutation-state isometry obtained by polar normalization. -/
-def candidate (N : ℕ) :
+def isometry (N : ℕ) :
     EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] Compression.State N :=
   MatrixPolar.isometry (matrix N) (matrix_mulVec_injective N)
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-96)
+[This excerpt in the complete list](DEFINITIONS.md#source-95)
 
-<a id="source-114"></a>
+<a id="source-113"></a>
 ### `QuantumOracle.FiniteSoundnessWitness.outputPurification`
 
 [`QuantumOracle/Model/SoundnessPurification.lean`, lines 49–67](../QuantumOracle/Model/SoundnessPurification.lean#L49-L67) · `definition`
@@ -774,7 +774,7 @@ def outputPurification (encode : BasisLookup.Encoding N w)
       (OutputExperiment.compressedFinal encode a) where
   ancillaDim := Fintype.card (a.Discard × Database N)
   exactVector := coordinateState (discardVector a.split
-    (onOracle a.base.Workspace (PolarEmbedding.candidate N)
+    (onOracle a.base.Workspace (PolarEmbedding.isometry N)
       (ConcreteExperiment.exactVector encode a.base)))
   compressedVector := coordinateState (OutputExperiment.compressedVector encode a)
   exact_normalized := by
@@ -788,13 +788,13 @@ def outputPurification (encode : BasisLookup.Encoding N w)
   compressed_reduction := reducedState_coordinateState _
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-114)
+[This excerpt in the complete list](DEFINITIONS.md#source-113)
 
 ## Orthogonal projection on the final output
 
 The output projection acts as the identity on the ancillary space. The norm of the projected vector is the square root of the acceptance probability.
 
-<a id="source-97"></a>
+<a id="source-96"></a>
 ### `QuantumOracle.ProjectorPurification.project`
 
 [`QuantumOracle/Model/ProjectorPurification.lean`, lines 24–27](../QuantumOracle/Model/ProjectorPurification.lean#L24-L27) · `definition`
@@ -806,5 +806,5 @@ def project (P : Submodule ℂ (EuclideanSpace ℂ (Fin d))) :
   onWorkspace (Fin n) P.starProjection.toLinearMap
 ```
 
-[This excerpt in the complete list](DEFINITIONS.md#source-97)
+[This excerpt in the complete list](DEFINITIONS.md#source-96)
 

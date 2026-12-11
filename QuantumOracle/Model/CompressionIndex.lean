@@ -6,8 +6,8 @@ import Mathlib.Data.Fintype.Sigma
 /-!
 # Indexing compression blocks by deletion
 
-For fixed `x` , deleting the entry at `x` gives the base database `J` . Each block consists
-of `J` and one extension for each output outside the image of `J` .
+For fixed `x`, deleting the entry at `x` gives the base database `J`. Each block consists
+of `J` and one extension for each output outside the image of `J`.
 -/
 
 namespace QuantumOracle.CompressionIndex
@@ -103,7 +103,7 @@ theorem decode_surjective (x : Fin N) : Function.Surjective (decode x) := by
   · refine ⟨⟨J, none⟩, ?_⟩
     exact Database.erase_eq_self_of_undefined I x hx
 
-/-- The database basis is partitioned by the result of deleting the entry at `x` . -/
+/-- The database basis is partitioned by the result of deleting the entry at `x`. -/
 noncomputable def databaseEquiv (x : Fin N) : Database N ≃ Index x :=
   (Equiv.ofBijective (decode x) ⟨decode_injective x, decode_surjective x⟩).symm
 
@@ -116,14 +116,14 @@ noncomputable def databaseEquiv (x : Fin N) : Database N ≃ Index x :=
 @[simp] theorem databaseEquiv_symm_some (x : Fin N) (J : Base x)
     (y : Fresh J.val) : (databaseEquiv x).symm ⟨J, some y⟩ = J.val.set x y.val := rfl
 
-/-- The block index of a database is its deletion at `x` . -/
+/-- The block index of a database is its deletion at `x`. -/
 @[simp] theorem databaseEquiv_base (x : Fin N) (I : Database N) :
     (databaseEquiv x I).1.val = I.erase x := by
   have h := erase_decode x (databaseEquiv x I)
   rw [← databaseEquiv_symm_apply, Equiv.symm_apply_apply] at h
   exact h.symm
 
-/-- The coordinate within the block is the result of looking up `x` . -/
+/-- The coordinate within the block is the result of looking up `x`. -/
 @[simp] theorem databaseEquiv_lookup (x : Fin N) (I : Database N) :
     (databaseEquiv x I).2.map Subtype.val = I.lookup x := by
   have h := lookup_decode x (databaseEquiv x I)

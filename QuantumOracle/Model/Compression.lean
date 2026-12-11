@@ -5,7 +5,7 @@ import QuantumOracle.Model.BlockOperator
 /-!
 # Permutation compression
 
-For a query at `x` , each block swaps its base database state with the uniform superposition
+For a query at `x`, each block swaps its base database state with the uniform superposition
 of its fresh extensions. Their orthogonal direct sum defines compression on the database
 register.
 -/
@@ -31,7 +31,7 @@ def coordinates (x : Fin N) (ψ : State N) (J : Base x) :
 @[simp] theorem coordinates_apply (x : Fin N) (ψ : State N) (J : Base x)
     (o : Option (Fresh J.val)) : coordinates x ψ J o = ψ (decode x ⟨J, o⟩) := rfl
 
-/-- Carolan's permutation compression at `x` . -/
+/-- Carolan's permutation compression at `x`. -/
 def pC (x : Fin N) : State N ≃ₗᵢ[ℂ] State N :=
   BlockOperator.transport (databaseEquiv x)
     (fun J => CompressionBlock.compression (Fresh J.val))

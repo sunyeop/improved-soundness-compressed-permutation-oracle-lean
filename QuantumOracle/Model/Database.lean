@@ -6,7 +6,7 @@ import Aesop
 /-!
 # Finite partial injective databases
 
-A database is the graph of a partial injection on `Fin N` , which numbers the manuscript's
+A database is the graph of a partial injection on `Fin N`, which numbers the manuscript's
 permutation points from zero. The graph supports lookup, insertion, deletion, and inversion.
 Deleting the entry at the queried input partitions the databases into compression blocks.
 -/
@@ -156,7 +156,7 @@ def inverse (I : Database N) : Database N where
   apply ext
   simp [inverse]
 
-/-- Delete the edge at input `x` , written `I[x → ⊥]` in the manuscript. -/
+/-- Delete the edge at input `x`, written `I[x → ⊥]` in the manuscript. -/
 def erase (I : Database N) (x : Fin N) : Database N where
   edges := I.edges.filter (fun e => e.1 ≠ x)
   functional := by
@@ -195,7 +195,7 @@ theorem erase_size_le (I : Database N) (x : Fin N) : (I.erase x).size ≤ I.size
   simp only [size, erase_domain]
   exact Finset.card_le_card (Finset.erase_subset _ _)
 
-/-- Set `I(x) = y` , deleting any old edge at `x` and any other preimage of `y` . -/
+/-- Set `I(x) = y`, deleting any old edge at `x` and any other preimage of `y`. -/
 def set (I : Database N) (x y : Fin N) : Database N where
   edges := insert (x, y) (I.edges.filter (fun e => e.1 ≠ x ∧ e.2 ≠ y))
   functional := by
@@ -302,7 +302,7 @@ theorem erased_value_fresh (I : Database N) (x y : Fin N)
   obtain ⟨ha, hax⟩ := (mem_erase I x a y).mp ha
   exact hax (I.injective ha hxy rfl)
 
-/-- The compression block `J|^x` is the fiber of deletion at `x` . -/
+/-- The compression block `J|^x` is the fiber of deletion at `x`. -/
 noncomputable def block (x : Fin N) (J : Database N) : Finset (Database N) :=
   Finset.univ.filter (fun I => I.erase x = J)
 
@@ -377,10 +377,10 @@ def ofPermutation (φ : Equiv.Perm (Fin N)) : Database N where
   exact ⟨fun h => (φ.symm_apply_eq.mpr h.symm),
     fun h => (φ.eq_symm_apply.mp h.symm)⟩
 
-/-- The basis databases of size `t` . -/
+/-- The basis databases of size `t`. -/
 def level (N t : ℕ) := {I : Database N // I.size = t}
 
-/-- The basis databases of size at most `t` . -/
+/-- The basis databases of size at most `t`. -/
 def atMost (N t : ℕ) := {I : Database N // I.size ≤ t}
 
 end Database

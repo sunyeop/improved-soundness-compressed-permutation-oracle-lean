@@ -91,7 +91,7 @@ def main():
     external_modules = sorted({n["module"] for n in report["externalBoundary"]})
     stats = {
         "localDeclarations": len(declarations),
-        "proofObligationsIncludingEndpoint": sum(n["isProof"] for n in declarations),
+        "proofDeclarationCount": sum(n["isProof"] for n in declarations),
         "nonProofDeclarations": len(nonproof),
         "sourceCommands": len(groups),
         "sourceFiles": len(sources),
@@ -112,7 +112,7 @@ def main():
             output += [f"## `{last_source}`", ""]
         output += render_group(group)
     output += ["## Propositions", "",
-               f"Lean reports the following types for the {stats['proofObligationsIncludingEndpoint']} named proofs in the graph, including the soundness theorem itself.", ""]
+               f"Lean reports the following types for the {stats['proofDeclarationCount']} named proofs in the graph, including the soundness theorem itself.", ""]
     for node in sorted((d for d in declarations if d["isProof"]), key=lambda d: d["name"]):
         output += [f'### `{node["name"]}`', "", "```text", node["type"], "```", ""]
     output += ["## Library declarations", "",

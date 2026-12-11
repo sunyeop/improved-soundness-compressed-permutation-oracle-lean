@@ -79,25 +79,25 @@ theorem matrix_intertwines_projection {N t : ℕ} (ht : t ≤ N) :
   exact total_intertwines_projection ht
 
 /-- The positive polar map intertwines the input and output degree projections. -/
-theorem candidate_intertwines_projection {N t : ℕ} (ht : t ≤ N) :
-    (PolarEmbedding.candidate N).toLinearMap.comp (H N t).starProjection.toLinearMap =
-      (DatabaseDegree.project N t).comp (PolarEmbedding.candidate N).toLinearMap := by
+theorem isometry_intertwines_projection {N t : ℕ} (ht : t ≤ N) :
+    (PolarEmbedding.isometry N).toLinearMap.comp (H N t).starProjection.toLinearMap =
+      (DatabaseDegree.project N t).comp (PolarEmbedding.isometry N).toLinearMap := by
   have h := PolarIntertwining.normalize_intertwines (PolarEmbedding.matrix N)
     (PolarEmbedding.matrix_mulVec_injective N) (domainProjection N t) (databaseProjection N t)
     (domainProjection_isHermitian N t) (databaseProjection_isHermitian N t)
     (matrix_intertwines_projection ht)
   have hlin := congrArg Matrix.toEuclideanLin h
   simpa only [FiniteIncidence.toEuclideanLin_mul, domainProjection_operator,
-    databaseProjection_operator, ← PolarEmbedding.candidate_toLinearMap] using hlin
+    databaseProjection_operator, ← PolarEmbedding.isometry_toLinearMap] using hlin
 
 /-- A vector of harmonic degree `t` maps to databases of size `t`. -/
-theorem candidate_mem_exactLevel {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
-    (hh : h ∈ H N t) : PolarEmbedding.candidate N h ∈ DatabaseDegree.exactLevel N t := by
+theorem isometry_mem_exactLevel {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
+    (hh : h ∈ H N t) : PolarEmbedding.isometry N h ∈ DatabaseDegree.exactLevel N t := by
   by_cases ht : t ≤ N
   · apply (DatabaseDegree.project_eq_self_iff N t _).mp
-    have h := LinearMap.congr_fun (candidate_intertwines_projection ht) h
-    change PolarEmbedding.candidate N ((H N t).starProjection _) =
-      DatabaseDegree.project N t (PolarEmbedding.candidate N _) at h
+    have h := LinearMap.congr_fun (isometry_intertwines_projection ht) h
+    change PolarEmbedding.isometry N ((H N t).starProjection _) =
+      DatabaseDegree.project N t (PolarEmbedding.isometry N _) at h
     rw [(H N t).starProjection_eq_self_iff.mpr hh] at h
     exact h.symm
   · have hz : h = 0 := by
@@ -105,45 +105,45 @@ theorem candidate_mem_exactLevel {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
     rw [hz, map_zero]
     exact (DatabaseDegree.exactLevel N t).zero_mem
 
-theorem candidate_apply_eq_zero_of_size_ne {N t : ℕ}
+theorem isometry_apply_eq_zero_of_size_ne {N t : ℕ}
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ H N t) (I : Database N) (hI : I.size ≠ t) :
-    PolarEmbedding.candidate N h I = 0 := candidate_mem_exactLevel hh I hI
+    PolarEmbedding.isometry N h I = 0 := isometry_mem_exactLevel hh I hI
 
 private theorem sum_apply {ι α : Type*} [Fintype ι] [Fintype α]
     (v : ι → EuclideanSpace ℂ α) (a : α) : (∑ i, v i) a = ∑ i, v i a :=
   map_sum (PiLp.projₗ 2 (𝕜 := ℂ) (fun _ : α => ℂ) a) v Finset.univ
 
 /-- A bound on knowledge level gives the same upper bound on database size. -/
-theorem candidate_apply_eq_zero_of_mem_K {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
+theorem isometry_apply_eq_zero_of_mem_K {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ KnowledgeSpace.K N t) (I : Database N) (hI : t < I.size) :
-    PolarEmbedding.candidate N h I = 0 := by
+    PolarEmbedding.isometry N h I = 0 := by
   have ht : t ≤ N := (Nat.le_of_lt hI).trans I.size_le
   rw [← sum_projection_of_mem ht h hh, map_sum, sum_apply]
   apply Finset.sum_eq_zero
   intro i _
-  apply candidate_apply_eq_zero_of_size_ne ((H N i.val).starProjection_apply_mem h)
+  apply isometry_apply_eq_zero_of_size_ne ((H N i.val).starProjection_apply_mem h)
   have hi := i.isLt
   omega
 
 /-- Compressing the polar image of a vector of degree `t` gives no component of size
 less than `t`. -/
-theorem pC_candidate_supported_two_levels {N t : ℕ} (x : Fin N)
+theorem pC_isometry_supported_two_levels {N t : ℕ} (x : Fin N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ H N t) (I : Database N)
     (ht : I.size ≠ t) (ht' : I.size ≠ t + 1) :
-    Compression.pC x (PolarEmbedding.candidate N h) I = 0 := by
+    Compression.pC x (PolarEmbedding.isometry N h) I = 0 := by
   obtain ⟨⟨J, o⟩, rfl⟩ := CompressionIndex.decode_surjective x I
   cases o with
-  | none => exact PolarEmbedding.pC_candidate_apply_base x h J
+  | none => exact PolarEmbedding.pC_isometry_apply_base x h J
   | some y =>
     change (J.val.set x y.val).size ≠ t at ht
     change (J.val.set x y.val).size ≠ t + 1 at ht'
     rw [CompressionIndex.decode_some,
-      CompressionCancellation.pC_apply_extension x _ (PolarEmbedding.candidate_cancels x h) J y,
-      candidate_apply_eq_zero_of_size_ne hh _ ht]
+      CompressionCancellation.pC_apply_extension x _ (PolarEmbedding.isometry_cancels x h) J y,
+      isometry_apply_eq_zero_of_size_ne hh _ ht]
     have hbase : J.val.size ≠ t := by
       intro heq
       apply ht'
       simp only [Database.set_size_of_fresh J.val x y.val J.property y.property, heq]
-    rw [candidate_apply_eq_zero_of_size_ne hh _ hbase, zero_mul, zero_add]
+    rw [isometry_apply_eq_zero_of_size_ne hh _ hbase, zero_mul, zero_add]
 
 end QuantumOracle.PolarDegree

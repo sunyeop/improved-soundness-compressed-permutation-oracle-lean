@@ -14,9 +14,8 @@ namespace QuantumOracle.TailBranching
 
 open SpechtFoundation HookRowFactorization
 open AtlasKnownTheorems.HookLengthFormula
+open RepresentationTheory.Combinatorics.YoungDiagram.CornerStatistics.YoungDiagram (auxiliaryCellPredicate)
 open scoped BigOperators Classical
-
-private abbrev CS := RepresentationTheory.Combinatorics.YoungDiagram.CornerStatistics.YoungDiagram.auxiliaryCellPredicate
 
 theorem diagram_injective (N : ℕ) : Function.Injective (diagram (N := N)) := by
   intro la mu h
@@ -31,7 +30,7 @@ theorem diagram_injective (N : ℕ) : Function.Injective (diagram (N := N)) := b
 
 /-- A corner of the tail is a corner one row lower in the full diagram. -/
 theorem tail_corner_shift (mu : YoungDiagram) (c : CornerCells (tail mu)) :
-    CS mu (c.1.val.1 + 1) c.1.val.2 := by
+    auxiliaryCellPredicate mu (c.1.val.1 + 1) c.1.val.2 := by
   refine ⟨(mem_tail mu c.1.val).mp c.1.property, ?_, ?_⟩
   · intro hm
     have hd : (c.1.val.1 + 1, c.1.val.2) ∈ (tail mu).cells :=
@@ -102,7 +101,7 @@ theorem removeTailCorner_injective {N : ℕ} (mu : Nat.Partition (N + 1)) :
   have hcd := (Finset.erase_inj _ ((mem_tail _ _).mp c.1.property)).mp hh
   exact Subtype.ext (Subtype.ext (shiftRow.injective hcd))
 
-/-- Containment with an one-cell cardinality difference removes one corner. -/
+/-- A subdiagram with one fewer cell is obtained by deleting a corner. -/
 theorem exists_erased_corner {mu nu : YoungDiagram} (hle : nu ≤ mu)
     (hcard : nu.card + 1 = mu.card) :
     ∃ c : CornerCells mu, nu.cells = mu.cells.erase c.1.val := by

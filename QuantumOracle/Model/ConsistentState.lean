@@ -6,8 +6,8 @@ import Mathlib.Data.Nat.Factorial.Basic
 /-!
 # Permutation states consistent with a database
 
-The completion state for `I` is uniform on permutations extending `I` . There are
-`(N - |I|)!` such permutations, so each has amplitude `1 / √((N - |I|)!)` .
+The completion state for `I` is uniform on permutations extending `I`. There are
+`(N - |I|)!` such permutations, so each has amplitude `1 / √((N - |I|)!)`.
 -/
 
 noncomputable section
@@ -44,7 +44,7 @@ theorem factorial_mul_amplitude_sq (I : Database N) :
   rw [amplitude, inv_pow, Real.sq_sqrt hpos.le]
   exact mul_inv_cancel₀ hpos.ne'
 
-/-- The uniform superposition of permutations extending `I` . -/
+/-- The uniform superposition of permutations extending `I`. -/
 def vector (I : Database N) : EuclideanSpace ℂ (Perm N) := by
   classical
   exact WithLp.toLp 2 (fun π => if Extends I π then (amplitude I : ℂ) else 0)
@@ -188,7 +188,7 @@ theorem answerProjection_vector_fresh_norm (I : Database N) (x y : Fin N)
   rw [answerProjection_vector_of_fresh I x y hx hy, norm_smul, vector_norm, mul_one]
   rw [norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- The squared norm of the component for a fresh answer is `1 / (N - |I|)` . -/
+/-- The squared norm of the component for a fresh answer is `1 / (N - |I|)`. -/
 theorem answerProjection_vector_fresh_norm_sq (I : Database N) (x y : Fin N)
     (hx : x ∉ I.domain) (hy : y ∉ I.image) :
     ‖answerProjection x y (vector I)‖ ^ 2 = ((N - I.size : ℕ) : ℝ)⁻¹ := by

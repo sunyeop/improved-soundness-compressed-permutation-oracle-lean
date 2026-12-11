@@ -18,7 +18,7 @@ namespace QuantumOracle.ConditioningSpechtBounds
 open PermutationExtensions SpechtFoundation HookRowFactorization
 open AtlasKnownTheorems.HookLengthFormula
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N : ℕ}
 
@@ -28,7 +28,7 @@ theorem error_le (x : Fin (N + 1)) (la : Nat.Partition (N + 1)) (mu : Nat.Partit
     (hbranch : mu ∈ removeCorners la) (hsparse : 4 * (tail (diagram la)).card ≤ N + 1)
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ SpechtIsotypic.space (N + 1) la)
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ SpechtIsotypic.space N mu) :
-    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h)‖ ≤
+    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.isometry (N + 1) h)‖ ≤
       (2 / Real.sqrt (N + 1 : ℕ)) * ‖h‖ := by
   have hdegree := SpechtSpectralFormula.space_le_H_minimal (N + 1) la hh
   have hresdegree := fun y => SpechtSpectralFormula.space_le_H_minimal N mu (hres y)
@@ -55,7 +55,7 @@ theorem error_project_le (x : Fin (N + 1)) (la : Nat.Partition (N + 1))
     (hsparse : 4 * (tail (diagram la)).card ≤ N + 1)
     (h : EuclideanSpace ℂ (Perm (N + 1))) :
     ‖Conditioning.J x (JointSpectralDecomposition.project x (la, mu) h) -
-        Compression.pC x (PolarEmbedding.candidate (N + 1)
+        Compression.pC x (PolarEmbedding.isometry (N + 1)
           (JointSpectralDecomposition.project x (la, mu) h))‖ ≤
       (2 / Real.sqrt (N + 1 : ℕ)) * ‖JointSpectralDecomposition.project x (la, mu) h‖ := by
   have hp := JointSpectralDecomposition.project_mem x (la, mu) h

@@ -118,7 +118,7 @@ section Coherent
 
 variable {C : Type*} [Fintype C]
 
-/-- Reassociate the registers to put the database last, as required by `Supported` . -/
+/-- Reassociate the registers to put the database last, as required by `Supported`. -/
 def associate (ψ : EuclideanSpace ℂ (C × (Y × Database N))) : State (C × Y) N :=
   WithLp.toLp 2 (fun p => ψ (p.1.1, (p.1.2, p.2)))
 
@@ -144,10 +144,10 @@ theorem family_supported {t s : ℕ}
   exact supported_indexed hU hψ
 
 /-- The size bound holds for a superposition of query inputs and directions. -/
-theorem ordinaryTwoSided_supported (encode : Encoding N w) {t : ℕ}
+theorem ordinaryBidirectional_supported (encode : Encoding N w) {t : ℕ}
     {ψ : EuclideanSpace ℂ ((Bool × Fin N) × (Bits w × Database N))}
     (hψ : Supported t (associate ψ)) :
-    Supported (t + 1) (associate (CompressedQuery.ordinaryTwoSided encode ψ)) := by
+    Supported (t + 1) (associate (CompressedQuery.ordinaryBidirectional encode ψ)) := by
   apply family_supported _ ?_ hψ
   intro bx φ hφ
   cases bx.1
@@ -156,10 +156,10 @@ theorem ordinaryTwoSided_supported (encode : Encoding N w) {t : ℕ}
   · simp only [↓reduceIte]
     exact inverseOrdinary_supported encode bx.2 hφ
 
-theorem markedTwoSided_supported (encode : Encoding N w) {t : ℕ}
+theorem markedBidirectional_supported (encode : Encoding N w) {t : ℕ}
     {ψ : EuclideanSpace ℂ ((Bool × Fin N) × ((Bool × Bits w) × Database N))}
     (hψ : Supported t (associate ψ)) :
-    Supported (t + 1) (associate (CompressedQuery.markedTwoSided encode ψ)) := by
+    Supported (t + 1) (associate (CompressedQuery.markedBidirectional encode ψ)) := by
   apply family_supported _ ?_ hψ
   intro bx φ hφ
   cases bx.1
@@ -220,19 +220,19 @@ theorem controlled_grouped_supported
   · exact hU φ hφ (c, y) I hI
 
 /-- The support bound for a query controlled by its input, direction, and enable bit. -/
-theorem controlledOrdinaryTwoSided_supported (encode : Encoding N w) {t : ℕ}
+theorem controlledOrdinaryBidirectional_supported (encode : Encoding N w) {t : ℕ}
     {ψ : EuclideanSpace ℂ (Bool × ((Bool × Fin N) × (Bits w × Database N)))}
     (hψ : Supported t (associateControlled ψ)) :
     Supported (t + 1) (associateControlled
-      (CompressedQuery.controlled (CompressedQuery.ordinaryTwoSided encode) ψ)) :=
-  controlled_grouped_supported _ (fun _ h => ordinaryTwoSided_supported encode h) hψ
+      (CompressedQuery.controlled (CompressedQuery.ordinaryBidirectional encode) ψ)) :=
+  controlled_grouped_supported _ (fun _ h => ordinaryBidirectional_supported encode h) hψ
 
-theorem controlledMarkedTwoSided_supported (encode : Encoding N w) {t : ℕ}
+theorem controlledMarkedBidirectional_supported (encode : Encoding N w) {t : ℕ}
     {ψ : EuclideanSpace ℂ (Bool × ((Bool × Fin N) × ((Bool × Bits w) × Database N)))}
     (hψ : Supported t (associateControlled ψ)) :
     Supported (t + 1) (associateControlled
-      (CompressedQuery.controlled (CompressedQuery.markedTwoSided encode) ψ)) :=
-  controlled_grouped_supported _ (fun _ h => markedTwoSided_supported encode h) hψ
+      (CompressedQuery.controlled (CompressedQuery.markedBidirectional encode) ψ)) :=
+  controlled_grouped_supported _ (fun _ h => markedBidirectional_supported encode h) hψ
 
 end Coherent
 

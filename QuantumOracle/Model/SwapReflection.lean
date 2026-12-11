@@ -14,31 +14,31 @@ namespace QuantumOracle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- Reflection in the hyperplane perpendicular to `e - u` . -/
-def orthonormalSwap (e u : E) : E ≃ₗᵢ[ℂ] E :=
+/-- Reflection in the hyperplane perpendicular to `e - u`. -/
+def swapReflection (e u : E) : E ≃ₗᵢ[ℂ] E :=
   (ℂ ∙ (e - u))ᗮ.reflection
 
 @[simp]
-theorem orthonormalSwap_involutive (e u : E) (v : E) :
-    orthonormalSwap e u (orthonormalSwap e u v) = v :=
+theorem swapReflection_involutive (e u : E) (v : E) :
+    swapReflection e u (swapReflection e u v) = v :=
   Submodule.reflection_reflection _ _
 
-theorem orthonormalSwap_neg_sub (e u : E) :
-    orthonormalSwap e u (e - u) = -(e - u) :=
+theorem swapReflection_neg_sub (e u : E) :
+    swapReflection e u (e - u) = -(e - u) :=
   Submodule.reflection_orthogonalComplement_singleton_eq_neg _
 
 /-- The operation fixes the common orthogonal complement pointwise. -/
-theorem orthonormalSwap_fixed (e u v : E)
+theorem swapReflection_fixed (e u v : E)
     (hev : inner ℂ e v = 0) (huv : inner ℂ u v = 0) :
-    orthonormalSwap e u v = v := by
+    swapReflection e u v = v := by
   apply Submodule.reflection_mem_subspace_eq_self
   rw [Submodule.mem_orthogonal_singleton_iff_inner_left]
   rw [inner_eq_zero_symm]
   simp [inner_sub_left, hev, huv]
 
-theorem orthonormalSwap_add (e u : E) (hnorm : ‖e‖ = ‖u‖)
+theorem swapReflection_add (e u : E) (hnorm : ‖e‖ = ‖u‖)
     (horth : inner ℂ e u = 0) :
-    orthonormalSwap e u (e + u) = e + u := by
+    swapReflection e u (e + u) = e + u := by
   apply Submodule.reflection_mem_subspace_eq_self
   rw [Submodule.mem_orthogonal_singleton_iff_inner_left]
   have hue : inner ℂ u e = 0 := by
@@ -48,35 +48,35 @@ theorem orthonormalSwap_add (e u : E) (hnorm : ‖e‖ = ‖u‖)
     hnorm]
 
 /-- The reflection sends the first vector to the second. -/
-theorem orthonormalSwap_left (e u : E) (hnorm : ‖e‖ = ‖u‖)
-    (horth : inner ℂ e u = 0) : orthonormalSwap e u e = u := by
-  have hsum := orthonormalSwap_add e u hnorm horth
-  have hdiff := orthonormalSwap_neg_sub e u
-  have heq : orthonormalSwap e u e + orthonormalSwap e u e = u + u := by
+theorem swapReflection_left (e u : E) (hnorm : ‖e‖ = ‖u‖)
+    (horth : inner ℂ e u = 0) : swapReflection e u e = u := by
+  have hsum := swapReflection_add e u hnorm horth
+  have hdiff := swapReflection_neg_sub e u
+  have heq : swapReflection e u e + swapReflection e u e = u + u := by
     have h := congr_arg₂ (· + ·) hsum hdiff
     simp only [map_add, map_sub] at h
     calc
-      orthonormalSwap e u e + orthonormalSwap e u e =
-          (orthonormalSwap e u e + orthonormalSwap e u u) +
-            (orthonormalSwap e u e - orthonormalSwap e u u) := by abel
+      swapReflection e u e + swapReflection e u e =
+          (swapReflection e u e + swapReflection e u u) +
+            (swapReflection e u e - swapReflection e u u) := by abel
       _ = (e + u) + -(e - u) := h
       _ = u + u := by abel
   exact (smul_right_injective E (by norm_num : (2 : ℂ) ≠ 0)) (by
     simpa only [two_smul] using heq)
 
 /-- The reflection sends the second vector to the first. -/
-theorem orthonormalSwap_right (e u : E) (hnorm : ‖e‖ = ‖u‖)
-    (horth : inner ℂ e u = 0) : orthonormalSwap e u u = e := by
+theorem swapReflection_right (e u : E) (hnorm : ‖e‖ = ‖u‖)
+    (horth : inner ℂ e u = 0) : swapReflection e u u = e := by
   calc
-    orthonormalSwap e u u =
-        orthonormalSwap e u (orthonormalSwap e u e) :=
-      congrArg (orthonormalSwap e u) (orthonormalSwap_left e u hnorm horth).symm
-    _ = e := orthonormalSwap_involutive e u e
+    swapReflection e u u =
+        swapReflection e u (swapReflection e u e) :=
+      congrArg (swapReflection e u) (swapReflection_left e u hnorm horth).symm
+    _ = e := swapReflection_involutive e u e
 
 /-- The coordinate formula for reflection when the two vectors are orthonormal. -/
-theorem orthonormalSwap_apply (e u v : E) (he : ‖e‖ = 1) (hu : ‖u‖ = 1)
+theorem swapReflection_apply_of_orthonormal (e u v : E) (he : ‖e‖ = 1) (hu : ‖u‖ = 1)
     (horth : inner ℂ e u = 0) :
-    orthonormalSwap e u v = v + (inner ℂ e v - inner ℂ u v) • (u - e) := by
+    swapReflection e u v = v + (inner ℂ e v - inner ℂ u v) • (u - e) := by
   have hue : inner ℂ u e = 0 := inner_eq_zero_symm.mpr horth
   have hn : (‖e - u‖ : ℂ) ^ 2 = 2 := by
     calc

@@ -16,7 +16,7 @@ namespace QuantumOracle.ConditioningFirstRow
 open PermutationExtensions HarmonicLayers Compression CompressionIndex
 open scoped BigOperators InnerProductSpace
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N t : ℕ}
 
@@ -50,12 +50,12 @@ theorem definedPart_raw_eq_zero (x : Fin (N + 1))
   · simp [CompressionCancellation.definedPart_apply, hx]
 
 /-- The Gram eigenvector equation gives the same vanishing for the polar embedding. -/
-theorem definedPart_candidate_eq_zero (x : Fin (N + 1))
+theorem definedPart_isometry_eq_zero (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) t)
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t)
     (gh : ℝ) (hfull : GramFiltration.gram (N + 1) t h = (gh : ℂ) • h) :
-    CompressionCancellation.definedPart x (PolarEmbedding.candidate (N + 1) h) = 0 := by
-  rw [PolarSpectrum.candidate_of_gram_eigen hh gh hfull, map_smul,
+    CompressionCancellation.definedPart x (PolarEmbedding.isometry (N + 1) h) = 0 := by
+  rw [PolarSpectrum.isometry_of_gram_eigen hh gh hfull, map_smul,
     definedPart_raw_eq_zero x hres, smul_zero]
 
 /-- At a fresh extension, the J coefficient is the residual scalar normalization of the
@@ -121,7 +121,7 @@ theorem pC_J_apply_base_of_gram_eigen (x : Fin (N + 1))
 
 /-- At the original database size, every undefined pC J coefficient is the positive
 full-to-residual square-root ratio times the polar coefficient. -/
-theorem pC_J_apply_base_eq_ratio_candidate (x : Fin (N + 1))
+theorem pC_J_apply_base_eq_ratio_isometry (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) t)
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t)
     (gh gr : ℝ) (hgh : 0 < gh) (hgr : 0 < gr)
@@ -131,9 +131,9 @@ theorem pC_J_apply_base_eq_ratio_candidate (x : Fin (N + 1))
     (B : Base x) (hB : B.val.size = t) :
     pC x (Conditioning.J x h) B.val =
       ((Real.sqrt gh / Real.sqrt gr : ℝ) : ℂ) *
-        PolarEmbedding.candidate (N + 1) h B.val := by
+        PolarEmbedding.isometry (N + 1) h B.val := by
   rw [pC_J_apply_base_of_gram_eigen x hres gr hresidual B hB,
-    PolarSpectrum.candidate_of_gram_eigen hh gh hfull, PiLp.smul_apply, smul_eq_mul,
+    PolarSpectrum.isometry_of_gram_eigen hh gh hfull, PiLp.smul_apply, smul_eq_mul,
     RawHarmonic.raw_apply_of_size (N + 1) t h B.val hB]
   have hh0 : (Real.sqrt gh : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr hgh).ne'
@@ -144,49 +144,49 @@ theorem pC_J_apply_base_eq_ratio_candidate (x : Fin (N + 1))
 
 /-- When restriction preserves the degree, the two Gram eigenvalues determine the
 overlap with the compressed state. -/
-theorem inner_J_pC_candidate (x : Fin (N + 1))
+theorem inner_J_pC_isometry (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) t)
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t)
     (gh gr : ℝ) (hgh : 0 < gh) (hgr : 0 < gr)
     (hfull : GramFiltration.gram (N + 1) t h = (gh : ℂ) • h)
     (hresidual : ∀ y, GramFiltration.gram N t (ResidualAdjoint.restrict x y h) =
       (gr : ℂ) • ResidualAdjoint.restrict x y h) :
-    ⟪Conditioning.J x h, pC x (PolarEmbedding.candidate (N + 1) h)⟫_ℂ =
+    ⟪Conditioning.J x h, pC x (PolarEmbedding.isometry (N + 1) h)⟫_ℂ =
       ((Real.sqrt gh / Real.sqrt gr : ℝ) : ℂ) * (‖h‖ ^ 2 : ℝ) := by
   classical
   let c : ℂ := ((Real.sqrt gh / Real.sqrt gr : ℝ) : ℂ)
-  have hinner : ⟪pC x (Conditioning.J x h), PolarEmbedding.candidate (N + 1) h⟫_ℂ =
-      ⟪c • PolarEmbedding.candidate (N + 1) h, PolarEmbedding.candidate (N + 1) h⟫_ℂ := by
+  have hinner : ⟪pC x (Conditioning.J x h), PolarEmbedding.isometry (N + 1) h⟫_ℂ =
+      ⟪c • PolarEmbedding.isometry (N + 1) h, PolarEmbedding.isometry (N + 1) h⟫_ℂ := by
     rw [PiLp.inner_apply, PiLp.inner_apply]
     apply Finset.sum_congr rfl
     intro I _
     by_cases hI : I.size = t
     · by_cases hx : x ∈ I.domain
-      · have hz : PolarEmbedding.candidate (N + 1) h I = 0 := by
+      · have hz : PolarEmbedding.isometry (N + 1) h I = 0 := by
           have hc := congrArg (fun ψ : State (N + 1) => ψ I)
-            (definedPart_candidate_eq_zero x hh hres gh hfull)
+            (definedPart_isometry_eq_zero x hh hres gh hfull)
           simpa [CompressionCancellation.definedPart_apply, hx] using hc
         rw [hz]
         simp
-      · have hc := pC_J_apply_base_eq_ratio_candidate x hh hres gh gr hgh hgr
+      · have hc := pC_J_apply_base_eq_ratio_isometry x hh hres gh gr hgh hgr
           hfull hresidual ⟨I, hx⟩ hI
         change inner ℂ (pC x (Conditioning.J x h) I)
-            (PolarEmbedding.candidate (N + 1) h I) =
-          inner ℂ (c * PolarEmbedding.candidate (N + 1) h I)
-            (PolarEmbedding.candidate (N + 1) h I)
+            (PolarEmbedding.isometry (N + 1) h I) =
+          inner ℂ (c * PolarEmbedding.isometry (N + 1) h I)
+            (PolarEmbedding.isometry (N + 1) h I)
         rw [hc]
-    · rw [PolarDegree.candidate_apply_eq_zero_of_size_ne hh I hI]
+    · rw [PolarDegree.isometry_apply_eq_zero_of_size_ne hh I hI]
       simp
   calc
-    _ = ⟪pC x (Conditioning.J x h), PolarEmbedding.candidate (N + 1) h⟫_ℂ := by
+    _ = ⟪pC x (Conditioning.J x h), PolarEmbedding.isometry (N + 1) h⟫_ℂ := by
       simpa only [pC_involutive] using
         ((pC x).inner_map_map (Conditioning.J x h)
-          (pC x (PolarEmbedding.candidate (N + 1) h))).symm
-    _ = ⟪c • PolarEmbedding.candidate (N + 1) h, PolarEmbedding.candidate (N + 1) h⟫_ℂ :=
+          (pC x (PolarEmbedding.isometry (N + 1) h))).symm
+    _ = ⟪c • PolarEmbedding.isometry (N + 1) h, PolarEmbedding.isometry (N + 1) h⟫_ℂ :=
       hinner
     _ = _ := by
       rw [inner_smul_left, inner_self_eq_norm_sq_to_K,
-        (PolarEmbedding.candidate (N + 1)).norm_map]
+        (PolarEmbedding.isometry (N + 1)).norm_map]
       simp [c, ← Complex.ofReal_pow]
 
 end QuantumOracle.ConditioningFirstRow

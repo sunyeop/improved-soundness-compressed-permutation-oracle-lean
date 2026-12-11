@@ -72,7 +72,7 @@ def controlsEquiv :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The controlled compressed query on `ExactCoherentQuery.Args` . -/
+/-- The controlled compressed query on `ExactCoherentQuery.Args`. -/
 def query (encode : Encoding N w) (marked : Bool) :
     State (Args N w) N ≃ₗᵢ[ℂ] State (Args N w) N :=
   let R := Query.linearLift (controlsEquiv (N := N) (w := w))
@@ -107,7 +107,7 @@ theorem markedSlice_query_disabled (encode : Encoding N w) (marked inverse : Boo
   ext ⟨z, I⟩
   rfl
 
-/-- The enabled, marked forward branch acts by `pC P pC` . -/
+/-- The enabled, marked forward branch acts by `pC P pC`. -/
 theorem markedSlice_query_forward (encode : Encoding N w) (x : Fin N)
     (ψ : State (Args N w) N) :
     markedSlice (query encode true ψ) true false x =

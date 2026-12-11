@@ -1,5 +1,5 @@
 import QuantumOracle.Model.UniformState
-import QuantumOracle.Model.OrthonormalSwap
+import QuantumOracle.Model.SwapReflection
 
 /-!
 # Compression within a database block
@@ -18,22 +18,22 @@ open scoped InnerProductSpace
 /-- The local compression swap as a linear isometry. -/
 def compression (α : Type*) [Fintype α] :
     EuclideanSpace ℂ (Option α) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Option α) :=
-  orthonormalSwap (emptyKet α) (extensionUniform α)
+  swapReflection (emptyKet α) (extensionUniform α)
 
 @[simp] theorem compression_involutive (α : Type*) [Fintype α]
     (v : EuclideanSpace ℂ (Option α)) :
     compression α (compression α v) = v :=
-  orthonormalSwap_involutive _ _ _
+  swapReflection_involutive _ _ _
 
 @[simp] theorem compression_empty (α : Type*) [Fintype α] [Nonempty α] :
     compression α (emptyKet α) = extensionUniform α := by
-  apply orthonormalSwap_left
+  apply swapReflection_left
   · simp
   · simp
 
 @[simp] theorem compression_uniform (α : Type*) [Fintype α] [Nonempty α] :
     compression α (extensionUniform α) = emptyKet α := by
-  apply orthonormalSwap_right
+  apply swapReflection_right
   · simp
   · simp
 
@@ -41,14 +41,14 @@ theorem compression_fixed (α : Type*) [Fintype α]
     (v : EuclideanSpace ℂ (Option α))
     (he : ⟪emptyKet α, v⟫_ℂ = 0) (hu : ⟪extensionUniform α, v⟫_ℂ = 0) :
     compression α v = v :=
-  orthonormalSwap_fixed _ _ _ he hu
+  swapReflection_fixed _ _ _ he hu
 
 theorem compression_apply (α : Type*) [Fintype α] [Nonempty α]
     (v : EuclideanSpace ℂ (Option α)) :
     compression α v =
       v + (⟪emptyKet α, v⟫_ℂ - ⟪extensionUniform α, v⟫_ℂ) •
         (extensionUniform α - emptyKet α) :=
-  orthonormalSwap_apply _ _ _ (emptyKet_norm α) (extensionUniform_norm α)
+  swapReflection_apply_of_orthonormal _ _ _ (emptyKet_norm α) (extensionUniform_norm α)
     (emptyKet_inner_extensionUniform α)
 
 @[simp] theorem compression_norm (α : Type*) [Fintype α]

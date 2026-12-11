@@ -15,7 +15,7 @@ namespace QuantumOracle.FiniteSoundnessWitness
 
 open PermutationExtensions HiddenIsometry FinitePurification OutputDiscard
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N w : ℕ}
 
@@ -26,7 +26,7 @@ def retainedPurification (encode : BasisLookup.Encoding N w)
       (ConcreteExperiment.compressedFinal encode a) where
   ancillaDim := Fintype.card (Database N)
   exactVector := coordinateState
-    (onOracle a.Workspace (PolarEmbedding.candidate N) (ConcreteExperiment.exactVector encode a))
+    (onOracle a.Workspace (PolarEmbedding.isometry N) (ConcreteExperiment.exactVector encode a))
   compressedVector := coordinateState (ConcreteExperiment.compressedVector encode a)
   exact_normalized := by
     rw [coordinateState_norm, norm_onOracle, ConcreteExperiment.exactVector_normalized]
@@ -40,7 +40,7 @@ def retainedPurification (encode : BasisLookup.Encoding N w)
 theorem retainedPurification_distance (encode : BasisLookup.Encoding N w)
     (a : ConcreteExperiment.Algorithm N w) :
     (retainedPurification encode a).distance =
-      ‖onOracle a.Workspace (PolarEmbedding.candidate N)
+      ‖onOracle a.Workspace (PolarEmbedding.isometry N)
         (ConcreteExperiment.exactVector encode a) - ConcreteExperiment.compressedVector encode a‖ := by
   change ‖coordinateIsometry a.Workspace (Database N) _ -
     coordinateIsometry a.Workspace (Database N) _‖ = _
@@ -53,7 +53,7 @@ def outputPurification (encode : BasisLookup.Encoding N w)
       (OutputExperiment.compressedFinal encode a) where
   ancillaDim := Fintype.card (a.Discard × Database N)
   exactVector := coordinateState (discardVector a.split
-    (onOracle a.base.Workspace (PolarEmbedding.candidate N)
+    (onOracle a.base.Workspace (PolarEmbedding.isometry N)
       (ConcreteExperiment.exactVector encode a.base)))
   compressedVector := coordinateState (OutputExperiment.compressedVector encode a)
   exact_normalized := by

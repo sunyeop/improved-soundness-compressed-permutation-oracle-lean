@@ -37,15 +37,13 @@ The proof [constructs a pair of purifications](../QuantumOracle/Model/SoundnessP
 It applies the isometry $W_N$ to the hidden permutation register in the
 random-permutation experiment, so the resulting vector and the compressed
 experiment's final vector lie in the same space. The common ancilla consists
-of the database register and the discarded workspace. Lean calls this pair
-`p := outputPurification encode a`. The type of `p` records the normalization
-and the two reduced-state identities.
+of the database register and the discarded workspace.
 
 ## The three conclusions
 
 | In the Lean statement | Meaning |
 | --- | --- |
-| [`p.distance ≤ 4 * (q : ℝ) / Real.sqrt (N : ℝ)`](../QuantumOracle/Proof/FiniteSoundnessWitness.lean) | The constructed purifications are at Euclidean distance at most $4q/\sqrt N$. |
+| [`(outputPurification encode a).distance ≤ 4 * (q : ℝ) / Real.sqrt (N : ℝ)`](../QuantumOracle/Proof/FiniteSoundnessWitness.lean) | The constructed purifications are at Euclidean distance at most $4q/\sqrt N$. |
 | [`OutputExperiment.Dist encode q ≤ 4 * (q : ℝ) / Real.sqrt (N : ℝ)`](../QuantumOracle/Proof/FiniteSoundness.lean) | The same bound holds for the supremum over algorithms. |
 | [The inequality for every output subspace `P`](../QuantumOracle/Proof/ImprovedSoundness.lean) | The absolute difference between the norms of the two projected vectors is at most $\mathsf{Dist}(q)$. |
 

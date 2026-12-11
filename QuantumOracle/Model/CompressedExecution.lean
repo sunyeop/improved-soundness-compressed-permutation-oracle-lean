@@ -81,7 +81,7 @@ theorem supported_full {N : ℕ} (ψ : EuclideanSpace ℂ (A × Database N)) :
   intro a I hI
   exact False.elim (Nat.not_lt_of_ge I.size_le hI)
 
-/-- Cap the database-size bound at `N` . -/
+/-- Cap the database-size bound at `N`. -/
 theorem supported_min {N t : ℕ} {ψ : EuclideanSpace ℂ (A × Database N)}
     (hψ : BlockSupport.Supported t ψ) : BlockSupport.Supported (min t N) ψ := by
   by_cases ht : t ≤ N
@@ -125,7 +125,7 @@ theorem run_normalized (encode : Encoding N w) (marked : ℕ → Bool)
     ‖run encode marked gates φ q‖ = 1 := by
   rw [run_norm, hφ]
 
-/-- After `q` queries, the database has support only on sizes at most `q` , including when the
+/-- After `q` queries, the database has support only on sizes at most `q`, including when the
 execution mixes ordinary and marked queries. -/
 theorem run_supported (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]

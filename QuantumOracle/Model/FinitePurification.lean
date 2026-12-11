@@ -56,7 +56,7 @@ theorem reducedFin_onOracle
 
 /-- Two normalized joint vectors with the same hidden space give common purifications of their
 reductions. -/
-def sameSpace (ψ χ : EuclideanSpace ℂ (A × O))
+def sharedAncillaPurification (ψ χ : EuclideanSpace ℂ (A × O))
     (hψ : ‖ψ‖ = 1) (hχ : ‖χ‖ = 1) :
     CommonPurification (reducedFin ψ) (reducedFin χ) where
   ancillaDim := Fintype.card O
@@ -67,23 +67,23 @@ def sameSpace (ψ χ : EuclideanSpace ℂ (A × O))
   exact_reduction := reducedState_coordinateState ψ
   compressed_reduction := reducedState_coordinateState χ
 
-@[simp] theorem sameSpace_distance (ψ χ : EuclideanSpace ℂ (A × O))
+@[simp] theorem sharedAncillaPurification_distance (ψ χ : EuclideanSpace ℂ (A × O))
     (hψ : ‖ψ‖ = 1) (hχ : ‖χ‖ = 1) :
-    (sameSpace ψ χ hψ hχ).distance = ‖ψ - χ‖ := by
+    (sharedAncillaPurification ψ χ hψ hχ).distance = ‖ψ - χ‖ := by
   change ‖coordinateIsometry A O ψ - coordinateIsometry A O χ‖ = _
   rw [← map_sub, (coordinateIsometry A O).norm_map]
 
 theorem purificationDistance_le_norm (ψ χ : EuclideanSpace ℂ (A × O))
     (hψ : ‖ψ‖ = 1) (hχ : ‖χ‖ = 1) :
     purificationDistance (reducedFin ψ) (reducedFin χ) ≤ ‖ψ - χ‖ := by
-  simpa only [sameSpace_distance] using
-    purificationDistance_le_witness (sameSpace ψ χ hψ hχ)
+  simpa only [sharedAncillaPurification_distance] using
+    purificationDistance_le_witness (sharedAncillaPurification ψ χ hψ hχ)
 
 theorem purificationDistance_self (ψ : EuclideanSpace ℂ (A × O))
     (hψ : ‖ψ‖ = 1) : purificationDistance (reducedFin ψ) (reducedFin ψ) = 0 := by
   apply le_antisymm
   · simpa using purificationDistance_le_norm ψ ψ hψ hψ
-  · exact purificationDistance_nonneg ⟨sameSpace ψ ψ hψ hψ⟩
+  · exact purificationDistance_nonneg ⟨sharedAncillaPurification ψ ψ hψ hψ⟩
 
 /-- Include the first hidden space into the common disjoint-sum register. -/
 def inLeft (O P : Type*) [Fintype O] [Fintype P] :
@@ -106,7 +106,7 @@ def inRight (O P : Type*) [Fintype O] [Fintype P] :
     simp [EuclideanSpace.norm_sq_eq, Fintype.sum_sum_type]
 
 /-- Two normalized finite execution states admit common purifications. -/
-def anyHidden (ψ : EuclideanSpace ℂ (A × O)) (χ : EuclideanSpace ℂ (A × P))
+def sumAncillaPurification (ψ : EuclideanSpace ℂ (A × O)) (χ : EuclideanSpace ℂ (A × P))
     (hψ : ‖ψ‖ = 1) (hχ : ‖χ‖ = 1) :
     CommonPurification (reducedFin ψ) (reducedFin χ) where
   ancillaDim := Fintype.card (O ⊕ P)

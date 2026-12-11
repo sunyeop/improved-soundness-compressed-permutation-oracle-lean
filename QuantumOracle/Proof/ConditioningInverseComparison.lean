@@ -18,19 +18,19 @@ open BasisLookup PermutationExtensions HiddenIsometry
 
 variable {N w : ℕ}
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 /-- The polar embedding still commutes with inversion after adjoining a finite
 workspace. -/
-theorem onOracle_candidate_inversion {A : Type*} [Fintype A]
+theorem onOracle_isometry_inversion {A : Type*} [Fintype A]
     (ψ : EuclideanSpace ℂ (A × Perm N)) :
-    onOracle A (PolarEmbedding.candidate N)
+    onOracle A (PolarEmbedding.isometry N)
         (onOracle A (InversionSymmetry.oracle N).toLinearIsometry ψ) =
-      CompressedQuery.flip A (onOracle A (PolarEmbedding.candidate N) ψ) := by
+      CompressedQuery.flip A (onOracle A (PolarEmbedding.isometry N) ψ) := by
   ext ⟨a, I⟩
-  change PolarEmbedding.candidate N (InversionSymmetry.oracle N (WorkspaceKnowledge.slice ψ a)) I =
-    PolarEmbedding.candidate N (WorkspaceKnowledge.slice ψ a) I.inverse
-  rw [PolarInversion.candidate_intertwines]
+  change PolarEmbedding.isometry N (InversionSymmetry.oracle N (WorkspaceKnowledge.slice ψ a)) I =
+    PolarEmbedding.isometry N (WorkspaceKnowledge.slice ψ a) I.inverse
+  rw [PolarInversion.isometry_intertwines]
   rfl
 
 private theorem norm_involutive_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
@@ -55,44 +55,44 @@ theorem inverse_marked_apply (encode : Encoding N w) (x : Fin N)
 theorem inverse_ordinary_error_eq (encode : Encoding N w) (x : Fin N)
     (ψ : EuclideanSpace ℂ (Bits w × Perm N)) :
     ‖CompressedQuery.inverseOrdinary encode x
-        (onOracle (Bits w) (PolarEmbedding.candidate N) ψ) -
-      onOracle (Bits w) (PolarEmbedding.candidate N) (Query.exactOrdinary encode true x ψ)‖ =
+        (onOracle (Bits w) (PolarEmbedding.isometry N) ψ) -
+      onOracle (Bits w) (PolarEmbedding.isometry N) (Query.exactOrdinary encode true x ψ)‖ =
     ‖CompressedQuery.ordinary encode x
-        (onOracle (Bits w) (PolarEmbedding.candidate N)
+        (onOracle (Bits w) (PolarEmbedding.isometry N)
           (onOracle (Bits w) (InversionSymmetry.oracle N).toLinearIsometry ψ)) -
-      onOracle (Bits w) (PolarEmbedding.candidate N)
+      onOracle (Bits w) (PolarEmbedding.isometry N)
         (Query.exactOrdinary encode false x
           (onOracle (Bits w) (InversionSymmetry.oracle N).toLinearIsometry ψ))‖ := by
   rw [inverse_ordinary_apply,
     norm_involutive_sub (CompressedQuery.flip (Bits w)) CompressedQuery.flip_involutive]
-  rw [← onOracle_candidate_inversion ψ,
-    ← onOracle_candidate_inversion (Query.exactOrdinary encode true x ψ),
+  rw [← onOracle_isometry_inversion ψ,
+    ← onOracle_isometry_inversion (Query.exactOrdinary encode true x ψ),
     ConditioningInverse.oracle_exactOrdinary_inverse encode x ψ]
 
 /-- The same exact norm transfer includes arbitrary marker values. -/
 theorem inverse_marked_error_eq (encode : Encoding N w) (x : Fin N)
     (ψ : EuclideanSpace ℂ ((Bool × Bits w) × Perm N)) :
     ‖CompressedQuery.inverseMarked encode x
-        (onOracle (Bool × Bits w) (PolarEmbedding.candidate N) ψ) -
-      onOracle (Bool × Bits w) (PolarEmbedding.candidate N) (Query.exactMarked encode true x ψ)‖ =
+        (onOracle (Bool × Bits w) (PolarEmbedding.isometry N) ψ) -
+      onOracle (Bool × Bits w) (PolarEmbedding.isometry N) (Query.exactMarked encode true x ψ)‖ =
     ‖CompressedQuery.marked encode x
-        (onOracle (Bool × Bits w) (PolarEmbedding.candidate N)
+        (onOracle (Bool × Bits w) (PolarEmbedding.isometry N)
           (onOracle (Bool × Bits w) (InversionSymmetry.oracle N).toLinearIsometry ψ)) -
-      onOracle (Bool × Bits w) (PolarEmbedding.candidate N)
+      onOracle (Bool × Bits w) (PolarEmbedding.isometry N)
         (Query.exactMarked encode false x
           (onOracle (Bool × Bits w) (InversionSymmetry.oracle N).toLinearIsometry ψ))‖ := by
   rw [inverse_marked_apply,
     norm_involutive_sub (CompressedQuery.flip (Bool × Bits w)) CompressedQuery.flip_involutive]
-  rw [← onOracle_candidate_inversion ψ,
-    ← onOracle_candidate_inversion (Query.exactMarked encode true x ψ),
+  rw [← onOracle_isometry_inversion ψ,
+    ← onOracle_isometry_inversion (Query.exactMarked encode true x ψ),
     ConditioningInverse.oracle_exactMarked_inverse encode x ψ]
 
 /-- The two forward conditioning errors bound the inverse ordinary query error. -/
 theorem inverse_ordinary_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1))
     (ψ : EuclideanSpace ℂ (Bits w × Perm (N + 1))) :
     ‖CompressedQuery.inverseOrdinary encode x
-        (onOracle (Bits w) (PolarEmbedding.candidate (N + 1)) ψ) -
-      onOracle (Bits w) (PolarEmbedding.candidate (N + 1))
+        (onOracle (Bits w) (PolarEmbedding.isometry (N + 1)) ψ) -
+      onOracle (Bits w) (PolarEmbedding.isometry (N + 1))
         (Query.exactOrdinary encode true x ψ)‖ ≤
       ConditioningComparison.error (Bits w) x
         (onOracle (Bits w) (InversionSymmetry.oracle (N + 1)).toLinearIsometry ψ) +
@@ -107,8 +107,8 @@ theorem inverse_ordinary_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1)
 theorem inverse_marked_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1))
     (ψ : EuclideanSpace ℂ ((Bool × Bits w) × Perm (N + 1))) :
     ‖CompressedQuery.inverseMarked encode x
-        (onOracle (Bool × Bits w) (PolarEmbedding.candidate (N + 1)) ψ) -
-      onOracle (Bool × Bits w) (PolarEmbedding.candidate (N + 1))
+        (onOracle (Bool × Bits w) (PolarEmbedding.isometry (N + 1)) ψ) -
+      onOracle (Bool × Bits w) (PolarEmbedding.isometry (N + 1))
         (Query.exactMarked encode true x ψ)‖ ≤
       ConditioningComparison.error (Bool × Bits w) x
         (onOracle (Bool × Bits w) (InversionSymmetry.oracle (N + 1)).toLinearIsometry ψ) +

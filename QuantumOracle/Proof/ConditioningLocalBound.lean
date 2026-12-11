@@ -16,14 +16,14 @@ namespace QuantumOracle.ConditioningLocalBound
 
 open BasisLookup PermutationExtensions WorkspaceKnowledge HiddenIsometry KnowledgeSpace
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N t w : ℕ}
 
 /-- A uniform numerical bound for the single-register conditioning discrepancy. -/
 def Bound (N s : ℕ) (ε : ℝ) : Prop :=
   ∀ x : Fin (N + 1), ∀ h ∈ K (N + 1) s,
-    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h)‖ ≤
+    ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.isometry (N + 1) h)‖ ≤
       ε * ‖h‖
 
 /-- Ordinary queries select oracle slices according to the answer. -/
@@ -67,8 +67,8 @@ theorem ordinary_forward_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1)
     {ψ : EuclideanSpace ℂ (Bits w × Perm (N + 1))}
     (hψ : Supported (K (N + 1) t) ψ) :
     ‖CompressedQuery.ordinary encode x
-        (onOracle (Bits w) (PolarEmbedding.candidate (N + 1)) ψ) -
-      onOracle (Bits w) (PolarEmbedding.candidate (N + 1))
+        (onOracle (Bits w) (PolarEmbedding.isometry (N + 1)) ψ) -
+      onOracle (Bits w) (PolarEmbedding.isometry (N + 1))
         (Query.exactOrdinary encode false x ψ)‖ ≤ (2 * ε) * ‖ψ‖ := by
   have hb := ConditioningError.error_le_of_supported_K x ε hε (hbound x)
     (supported_mono (KnowledgeSpace.le_succ ht) hψ)
@@ -83,8 +83,8 @@ theorem marked_forward_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1))
     {ψ : EuclideanSpace ℂ ((Bool × Bits w) × Perm (N + 1))}
     (hψ : Supported (K (N + 1) t) ψ) :
     ‖CompressedQuery.marked encode x
-        (onOracle (Bool × Bits w) (PolarEmbedding.candidate (N + 1)) ψ) -
-      onOracle (Bool × Bits w) (PolarEmbedding.candidate (N + 1))
+        (onOracle (Bool × Bits w) (PolarEmbedding.isometry (N + 1)) ψ) -
+      onOracle (Bool × Bits w) (PolarEmbedding.isometry (N + 1))
         (Query.exactMarked encode false x ψ)‖ ≤ (2 * ε) * ‖ψ‖ := by
   have hb := ConditioningError.error_le_of_supported_K x ε hε (hbound x)
     (supported_mono (KnowledgeSpace.le_succ ht) hψ)
@@ -101,14 +101,14 @@ theorem ordinary_error_le (encode : Encoding (N + 1) w) (inverse : Bool)
     (hψ : Supported (K (N + 1) t) ψ) :
     ‖(if inverse then CompressedQuery.inverseOrdinary encode x
         else CompressedQuery.ordinary encode x)
-        (onOracle (Bits w) (PolarEmbedding.candidate (N + 1)) ψ) -
-      onOracle (Bits w) (PolarEmbedding.candidate (N + 1))
+        (onOracle (Bits w) (PolarEmbedding.isometry (N + 1)) ψ) -
+      onOracle (Bits w) (PolarEmbedding.isometry (N + 1))
         (Query.exactOrdinary encode inverse x ψ)‖ ≤ (2 * ε) * ‖ψ‖ := by
   cases inverse
   · exact ordinary_forward_error_le encode x ε hε hbound ht hψ
   · change ‖CompressedQuery.inverseOrdinary encode x
-        (onOracle (Bits w) (PolarEmbedding.candidate (N + 1)) ψ) -
-      onOracle (Bits w) (PolarEmbedding.candidate (N + 1))
+        (onOracle (Bits w) (PolarEmbedding.isometry (N + 1)) ψ) -
+      onOracle (Bits w) (PolarEmbedding.isometry (N + 1))
         (Query.exactOrdinary encode true x ψ)‖ ≤ _
     rw [ConditioningInverseComparison.inverse_ordinary_error_eq]
     have he := ordinary_forward_error_le encode x ε hε hbound ht (inversion_supported hψ)
@@ -121,14 +121,14 @@ theorem marked_error_le (encode : Encoding (N + 1) w) (inverse : Bool)
     (hψ : Supported (K (N + 1) t) ψ) :
     ‖(if inverse then CompressedQuery.inverseMarked encode x
         else CompressedQuery.marked encode x)
-        (onOracle (Bool × Bits w) (PolarEmbedding.candidate (N + 1)) ψ) -
-      onOracle (Bool × Bits w) (PolarEmbedding.candidate (N + 1))
+        (onOracle (Bool × Bits w) (PolarEmbedding.isometry (N + 1)) ψ) -
+      onOracle (Bool × Bits w) (PolarEmbedding.isometry (N + 1))
         (Query.exactMarked encode inverse x ψ)‖ ≤ (2 * ε) * ‖ψ‖ := by
   cases inverse
   · exact marked_forward_error_le encode x ε hε hbound ht hψ
   · change ‖CompressedQuery.inverseMarked encode x
-        (onOracle (Bool × Bits w) (PolarEmbedding.candidate (N + 1)) ψ) -
-      onOracle (Bool × Bits w) (PolarEmbedding.candidate (N + 1))
+        (onOracle (Bool × Bits w) (PolarEmbedding.isometry (N + 1)) ψ) -
+      onOracle (Bool × Bits w) (PolarEmbedding.isometry (N + 1))
         (Query.exactMarked encode true x ψ)‖ ≤ _
     rw [ConditioningInverseComparison.inverse_marked_error_eq]
     have he := marked_forward_error_le encode x ε hε hbound ht (inversion_supported hψ)

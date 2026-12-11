@@ -93,54 +93,54 @@ theorem definedPart_inner_pC_undefinedPart (x : Fin N) {ψ : State N}
   inner_eq_zero_of_mem_exactLevel (Nat.ne_of_lt (Nat.lt_succ_self t))
     (definedPart_mem_exactLevel x hψ) (pC_undefinedPart_mem_succ x hψ)
 
-theorem definedPart_candidate_mem (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
+theorem definedPart_isometry_mem (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) :
-    definedPart x (PolarEmbedding.candidate N h) ∈ exactLevel N t :=
-  definedPart_mem_exactLevel x (PolarDegree.candidate_mem_exactLevel hh)
+    definedPart x (PolarEmbedding.isometry N h) ∈ exactLevel N t :=
+  definedPart_mem_exactLevel x (PolarDegree.isometry_mem_exactLevel hh)
 
-theorem pC_undefinedPart_candidate_mem (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
+theorem pC_undefinedPart_isometry_mem (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) :
-    pC x (undefinedPart x (PolarEmbedding.candidate N h)) ∈ exactLevel N (t + 1) :=
-  pC_undefinedPart_mem_succ x (PolarDegree.candidate_mem_exactLevel hh)
+    pC x (undefinedPart x (PolarEmbedding.isometry N h)) ∈ exactLevel N (t + 1) :=
+  pC_undefinedPart_mem_succ x (PolarDegree.isometry_mem_exactLevel hh)
 
-theorem project_pC_candidate (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
+theorem project_pC_isometry (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) :
-    project N t (pC x (PolarEmbedding.candidate N h)) =
-      definedPart x (PolarEmbedding.candidate N h) :=
-  project_pC_of_cancels x (PolarDegree.candidate_mem_exactLevel hh)
-    (PolarEmbedding.candidate_cancels x h)
+    project N t (pC x (PolarEmbedding.isometry N h)) =
+      definedPart x (PolarEmbedding.isometry N h) :=
+  project_pC_of_cancels x (PolarDegree.isometry_mem_exactLevel hh)
+    (PolarEmbedding.isometry_cancels x h)
 
-theorem project_succ_pC_candidate (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
+theorem project_succ_pC_isometry (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) :
-    project N (t + 1) (pC x (PolarEmbedding.candidate N h)) =
-      pC x (undefinedPart x (PolarEmbedding.candidate N h)) :=
-  project_succ_pC_of_cancels x (PolarDegree.candidate_mem_exactLevel hh)
-    (PolarEmbedding.candidate_cancels x h)
+    project N (t + 1) (pC x (PolarEmbedding.isometry N h)) =
+      pC x (undefinedPart x (PolarEmbedding.isometry N h)) :=
+  project_succ_pC_of_cancels x (PolarDegree.isometry_mem_exactLevel hh)
+    (PolarEmbedding.isometry_cancels x h)
 
 /-- The components of different sizes are orthogonal. -/
-theorem candidate_components_inner_eq_zero (x : Fin N)
+theorem isometry_components_inner_eq_zero (x : Fin N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ H N t) :
-    ⟪definedPart x (PolarEmbedding.candidate N h),
-      pC x (undefinedPart x (PolarEmbedding.candidate N h))⟫_ℂ = 0 :=
-  definedPart_inner_pC_undefinedPart x (PolarDegree.candidate_mem_exactLevel hh)
+    ⟪definedPart x (PolarEmbedding.isometry N h),
+      pC x (undefinedPart x (PolarEmbedding.isometry N h))⟫_ℂ = 0 :=
+  definedPart_inner_pC_undefinedPart x (PolarDegree.isometry_mem_exactLevel hh)
 
 /-- Compression is the sum of its projections onto the two database sizes. -/
-theorem pC_candidate_decomposition (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
+theorem pC_isometry_decomposition (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) :
-    pC x (PolarEmbedding.candidate N h) =
-      project N t (pC x (PolarEmbedding.candidate N h)) +
-        project N (t + 1) (pC x (PolarEmbedding.candidate N h)) := by
-  rw [project_pC_candidate x hh, project_succ_pC_candidate x hh]
-  exact pC_eq_defined_add x _ (PolarEmbedding.candidate_cancels x h)
+    pC x (PolarEmbedding.isometry N h) =
+      project N t (pC x (PolarEmbedding.isometry N h)) +
+        project N (t + 1) (pC x (PolarEmbedding.isometry N h)) := by
+  rw [project_pC_isometry x hh, project_succ_pC_isometry x hh]
+  exact pC_eq_defined_add x _ (PolarEmbedding.isometry_cancels x h)
 
-theorem candidate_components_norm_sq (x : Fin N)
+theorem isometry_components_norm_sq (x : Fin N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ H N t) :
-    ‖definedPart x (PolarEmbedding.candidate N h)‖ ^ 2 +
-      ‖pC x (undefinedPart x (PolarEmbedding.candidate N h))‖ ^ 2 = ‖h‖ ^ 2 := by
+    ‖definedPart x (PolarEmbedding.isometry N h)‖ ^ 2 +
+      ‖pC x (undefinedPart x (PolarEmbedding.isometry N h))‖ ^ 2 = ‖h‖ ^ 2 := by
   simp only [pow_two]
   rw [← norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _
-    (candidate_components_inner_eq_zero x hh),
-    ← pC_eq_defined_add x _ (PolarEmbedding.candidate_cancels x h),
-    (pC x).norm_map, (PolarEmbedding.candidate N).norm_map]
+    (isometry_components_inner_eq_zero x hh),
+    ← pC_eq_defined_add x _ (PolarEmbedding.isometry_cancels x h),
+    (pC x).norm_map, (PolarEmbedding.isometry N).norm_map]
 
 end QuantumOracle.CompressionDegree

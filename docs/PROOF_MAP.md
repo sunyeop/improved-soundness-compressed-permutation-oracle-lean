@@ -20,7 +20,7 @@ On layer $t$, the [encoding](../QuantumOracle/Model/RawEmbedding.lean) takes
 overlaps with the vectors for databases of size $t$. Distinct databases may
 have a common extension, so their vectors need not be orthogonal. The
 [polar decomposition](../QuantumOracle/Model/PolarEmbedding.lean) normalizes
-the encoding. The resulting isometry $W_N$ (`PolarEmbedding.candidate` in Lean)
+the encoding. The resulting isometry $W_N$
 sends the uniform permutation state to the empty database.
 
 ## Fixing the answer to a query

@@ -169,7 +169,7 @@ def run (U : ℕ → State Y N → State Y N) (ψ : State Y N) : ℕ → State Y
   | q + 1 => U q (run U ψ q)
 
 /-- If each transition increases the maximum database size by at most one, `q` transitions
-increase it by at most `q` . -/
+increase it by at most `q`. -/
 theorem supported_run {U : ℕ → State Y N → State Y N} {ψ : State Y N} {t : ℕ}
     (hU : ∀ q s φ, Supported s φ → Supported (s + 1) (U q φ))
     (hψ : Supported t ψ) (q : ℕ) : Supported (t + q) (run U ψ q) := by

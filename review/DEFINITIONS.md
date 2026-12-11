@@ -140,7 +140,7 @@ def controlsEquiv :
 [`QuantumOracle/Model/CompressedCoherentQuery.lean`, lines 75–81](../QuantumOracle/Model/CompressedCoherentQuery.lean#L75-L81) · `definition`
 
 ```lean
-/-- The controlled compressed query on `ExactCoherentQuery.Args` . -/
+/-- The controlled compressed query on `ExactCoherentQuery.Args`. -/
 def query (encode : Encoding N w) (marked : Bool) :
     State (Args N w) N ≃ₗᵢ[ℂ] State (Args N w) N :=
   let R := Query.linearLift (controlsEquiv (N := N) (w := w))
@@ -306,7 +306,7 @@ abbrev State (N : ℕ) := EuclideanSpace ℂ (Database N)
 [`QuantumOracle/Model/Compression.lean`, lines 34–37](../QuantumOracle/Model/Compression.lean#L34-L37) · `definition`
 
 ```lean
-/-- Carolan's permutation compression at `x` . -/
+/-- Carolan's permutation compression at `x`. -/
 def pC (x : Fin N) : State N ≃ₗᵢ[ℂ] State N :=
   BlockOperator.transport (databaseEquiv x)
     (fun J => CompressionBlock.compression (Fresh J.val))
@@ -323,7 +323,7 @@ def pC (x : Fin N) : State N ≃ₗᵢ[ℂ] State N :=
 /-- The local compression swap as a linear isometry. -/
 def compression (α : Type*) [Fintype α] :
     EuclideanSpace ℂ (Option α) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Option α) :=
-  orthonormalSwap (emptyKet α) (extensionUniform α)
+  swapReflection (emptyKet α) (extensionUniform α)
 ```
 
 ## `QuantumOracle/Model/CompressionIndex.lean`
@@ -404,7 +404,7 @@ def decode (x : Fin N) : Index x → Database N
 [`QuantumOracle/Model/CompressionIndex.lean`, lines 106–108](../QuantumOracle/Model/CompressionIndex.lean#L106-L108) · `definition`
 
 ```lean
-/-- The database basis is partitioned by the result of deleting the entry at `x` . -/
+/-- The database basis is partitioned by the result of deleting the entry at `x`. -/
 noncomputable def databaseEquiv (x : Fin N) : Database N ≃ Index x :=
   (Equiv.ofBijective (decode x) ⟨decode_injective x, decode_surjective x⟩).symm
 ```
@@ -494,7 +494,7 @@ def amplitude (I : Database N) : ℝ :=
 [`QuantumOracle/Model/ConsistentState.lean`, lines 47–50](../QuantumOracle/Model/ConsistentState.lean#L47-L50) · `definition`
 
 ```lean
-/-- The uniform superposition of permutations extending `I` . -/
+/-- The uniform superposition of permutations extending `I`. -/
 def vector (I : Database N) : EuclideanSpace ℂ (Perm N) := by
   classical
   exact WithLp.toLp 2 (fun π => if Extends I π then (amplitude I : ℂ) else 0)
@@ -620,7 +620,7 @@ def inverse (I : Database N) : Database N where
 [`QuantumOracle/Model/Database.lean`, lines 198–218](../QuantumOracle/Model/Database.lean#L198-L218) · `definition`
 
 ```lean
-/-- Set `I(x) = y` , deleting any old edge at `x` and any other preimage of `y` . -/
+/-- Set `I(x) = y`, deleting any old edge at `x` and any other preimage of `y`. -/
 def set (I : Database N) (x y : Fin N) : Database N where
   edges := insert (x, y) (I.edges.filter (fun e => e.1 ≠ x ∧ e.2 ≠ y))
   functional := by
@@ -661,7 +661,7 @@ def update (I : Database N) (x : Fin N) : Option (Fin N) → Database N
 [`QuantumOracle/Model/Database.lean`, lines 380–381](../QuantumOracle/Model/Database.lean#L380-L381) · `type`
 
 ```lean
-/-- The basis databases of size `t` . -/
+/-- The basis databases of size `t`. -/
 def level (N t : ℕ) := {I : Database N // I.size = t}
 ```
 
@@ -1176,22 +1176,9 @@ def isometry (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec) :
   (normalize A).toEuclideanLin.isometryOfInner (normalize_inner A hA)
 ```
 
-## `QuantumOracle/Model/OrthonormalSwap.lean`
-
-<a id="source-83"></a>
-### `QuantumOracle.orthonormalSwap`
-
-[`QuantumOracle/Model/OrthonormalSwap.lean`, lines 17–19](../QuantumOracle/Model/OrthonormalSwap.lean#L17-L19) · `definition`
-
-```lean
-/-- Reflection in the hyperplane perpendicular to `e - u` . -/
-def orthonormalSwap (e u : E) : E ≃ₗᵢ[ℂ] E :=
-  (ℂ ∙ (e - u))ᗮ.reflection
-```
-
 ## `QuantumOracle/Model/OutputDiscard.lean`
 
-<a id="source-84"></a>
+<a id="source-83"></a>
 ### `QuantumOracle.OutputDiscard.discardIsometry`
 
 [`QuantumOracle/Model/OutputDiscard.lean`, lines 18–21](../QuantumOracle/Model/OutputDiscard.lean#L18-L21) · `definition`
@@ -1203,7 +1190,7 @@ def discardIsometry (e : A ≃ B × D) :
   Query.linearLift ((Equiv.prodCongr e (Equiv.refl O)).trans (Equiv.prodAssoc B D O))
 ```
 
-<a id="source-85"></a>
+<a id="source-84"></a>
 ### `QuantumOracle.OutputDiscard.discardVector`
 
 [`QuantumOracle/Model/OutputDiscard.lean`, lines 23–24](../QuantumOracle/Model/OutputDiscard.lean#L23-L24) · `definition`
@@ -1215,7 +1202,7 @@ def discardVector (e : A ≃ B × D) (ψ : EuclideanSpace ℂ (A × O)) :
 
 ## `QuantumOracle/Model/OutputExperiment.lean`
 
-<a id="source-86"></a>
+<a id="source-85"></a>
 ### `QuantumOracle.OutputExperiment.Algorithm`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 23–31](../QuantumOracle/Model/OutputExperiment.lean#L23-L31) · `type`
@@ -1246,7 +1233,7 @@ structure Algorithm (N w : ℕ) where
 
 </details>
 
-<a id="source-87"></a>
+<a id="source-86"></a>
 ### `QuantumOracle.OutputExperiment.exactVector`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 44–46](../QuantumOracle/Model/OutputExperiment.lean#L44-L46) · `definition`
@@ -1257,7 +1244,7 @@ def exactVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
   discardVector a.split (ConcreteExperiment.exactVector encode a.base)
 ```
 
-<a id="source-88"></a>
+<a id="source-87"></a>
 ### `QuantumOracle.OutputExperiment.compressedVector`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 48–50](../QuantumOracle/Model/OutputExperiment.lean#L48-L50) · `definition`
@@ -1268,7 +1255,7 @@ def compressedVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
   discardVector a.split (ConcreteExperiment.compressedVector encode a.base)
 ```
 
-<a id="source-89"></a>
+<a id="source-88"></a>
 ### `QuantumOracle.OutputExperiment.exactFinal`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 60–61](../QuantumOracle/Model/OutputExperiment.lean#L60-L61) · `definition`
@@ -1278,7 +1265,7 @@ def exactFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     ReducedState (Fintype.card a.Output) := reducedFin (exactVector encode a)
 ```
 
-<a id="source-90"></a>
+<a id="source-89"></a>
 ### `QuantumOracle.OutputExperiment.compressedFinal`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 63–64](../QuantumOracle/Model/OutputExperiment.lean#L63-L64) · `definition`
@@ -1288,7 +1275,7 @@ def compressedFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     ReducedState (Fintype.card a.Output) := reducedFin (compressedVector encode a)
 ```
 
-<a id="source-91"></a>
+<a id="source-90"></a>
 ### `QuantumOracle.OutputExperiment.family`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 112–117](../QuantumOracle/Model/OutputExperiment.lean#L112-L117) · `definition`
@@ -1302,7 +1289,7 @@ def family (encode : BasisLookup.Encoding N w) : ExperimentFamily (Algorithm N w
   hasPurifications a := ⟨purification encode a⟩
 ```
 
-<a id="source-92"></a>
+<a id="source-91"></a>
 ### `QuantumOracle.OutputExperiment.Dist`
 
 [`QuantumOracle/Model/OutputExperiment.lean`, lines 119–120](../QuantumOracle/Model/OutputExperiment.lean#L119-L120) · `definition`
@@ -1314,7 +1301,7 @@ def Dist (encode : BasisLookup.Encoding N w) (q : ℕ) : ℝ := (family encode).
 
 ## `QuantumOracle/Model/PermutationExtensions.lean`
 
-<a id="source-93"></a>
+<a id="source-92"></a>
 ### `QuantumOracle.PermutationExtensions.Perm`
 
 [`QuantumOracle/Model/PermutationExtensions.lean`, lines 12–12](../QuantumOracle/Model/PermutationExtensions.lean#L12-L12) · `type`
@@ -1323,7 +1310,7 @@ def Dist (encode : BasisLookup.Encoding N w) (q : ℕ) : ℝ := (family encode).
 abbrev Perm (N : ℕ) := Equiv.Perm (Fin N)
 ```
 
-<a id="source-94"></a>
+<a id="source-93"></a>
 ### `QuantumOracle.PermutationExtensions.Extends`
 
 [`QuantumOracle/Model/PermutationExtensions.lean`, lines 16–18](../QuantumOracle/Model/PermutationExtensions.lean#L16-L18) · `type`
@@ -1336,7 +1323,7 @@ def Extends (I : Database N) (π : Perm N) : Prop :=
 
 ## `QuantumOracle/Model/PolarEmbedding.lean`
 
-<a id="source-95"></a>
+<a id="source-94"></a>
 ### `QuantumOracle.PolarEmbedding.matrix`
 
 [`QuantumOracle/Model/PolarEmbedding.lean`, lines 21–23](../QuantumOracle/Model/PolarEmbedding.lean#L21-L23) · `definition`
@@ -1347,21 +1334,21 @@ def matrix (N : ℕ) : Matrix (Database N) (Perm N) ℂ :=
   Matrix.toEuclideanLin.symm (RawEmbedding.total N)
 ```
 
-<a id="source-96"></a>
-### `QuantumOracle.PolarEmbedding.candidate`
+<a id="source-95"></a>
+### `QuantumOracle.PolarEmbedding.isometry`
 
 [`QuantumOracle/Model/PolarEmbedding.lean`, lines 46–49](../QuantumOracle/Model/PolarEmbedding.lean#L46-L49) · `definition`
 
 ```lean
 /-- The permutation-state isometry obtained by polar normalization. -/
-def candidate (N : ℕ) :
+def isometry (N : ℕ) :
     EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] Compression.State N :=
   MatrixPolar.isometry (matrix N) (matrix_mulVec_injective N)
 ```
 
 ## `QuantumOracle/Model/ProjectorPurification.lean`
 
-<a id="source-97"></a>
+<a id="source-96"></a>
 ### `QuantumOracle.ProjectorPurification.project`
 
 [`QuantumOracle/Model/ProjectorPurification.lean`, lines 24–27](../QuantumOracle/Model/ProjectorPurification.lean#L24-L27) · `definition`
@@ -1375,7 +1362,7 @@ def project (P : Submodule ℂ (EuclideanSpace ℂ (Fin d))) :
 
 ## `QuantumOracle/Model/PurificationDistance.lean`
 
-<a id="source-98"></a>
+<a id="source-97"></a>
 ### `QuantumOracle.PureState`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 18–18](../QuantumOracle/Model/PurificationDistance.lean#L18-L18) · `type`
@@ -1384,7 +1371,7 @@ def project (P : Submodule ℂ (EuclideanSpace ℂ (Fin d))) :
 abbrev PureState (d n : ℕ) := EuclideanSpace ℂ (Fin d × Fin n)
 ```
 
-<a id="source-99"></a>
+<a id="source-98"></a>
 ### `QuantumOracle.ReducedState`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 19–19](../QuantumOracle/Model/PurificationDistance.lean#L19-L19) · `type`
@@ -1393,7 +1380,7 @@ abbrev PureState (d n : ℕ) := EuclideanSpace ℂ (Fin d × Fin n)
 abbrev ReducedState (d : ℕ) := Matrix (Fin d) (Fin d) ℂ
 ```
 
-<a id="source-100"></a>
+<a id="source-99"></a>
 ### `QuantumOracle.reducedState`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 21–23](../QuantumOracle/Model/PurificationDistance.lean#L21-L23) · `definition`
@@ -1404,7 +1391,7 @@ def reducedState {d n : ℕ} (ψ : PureState d n) : ReducedState d :=
   fun i j => ∑ a : Fin n, ψ (i, a) * star (ψ (j, a))
 ```
 
-<a id="source-101"></a>
+<a id="source-100"></a>
 ### `QuantumOracle.CommonPurification`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 25–34](../QuantumOracle/Model/PurificationDistance.lean#L25-L34) · `type`
@@ -1433,7 +1420,7 @@ structure CommonPurification {d : ℕ} (ρ σ : ReducedState d) where
 
 </details>
 
-<a id="source-102"></a>
+<a id="source-101"></a>
 ### `QuantumOracle.CommonPurification.distance`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 36–38](../QuantumOracle/Model/PurificationDistance.lean#L36-L38) · `definition`
@@ -1444,7 +1431,7 @@ def CommonPurification.distance {d : ℕ} {ρ σ : ReducedState d}
   ‖p.exactVector - p.compressedVector‖
 ```
 
-<a id="source-103"></a>
+<a id="source-102"></a>
 ### `QuantumOracle.purificationDistance`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 49–51](../QuantumOracle/Model/PurificationDistance.lean#L49-L51) · `definition`
@@ -1455,7 +1442,7 @@ def purificationDistance {d : ℕ} (ρ σ : ReducedState d) : ℝ :=
   sInf (Set.range (CommonPurification.distance (ρ := ρ) (σ := σ)))
 ```
 
-<a id="source-104"></a>
+<a id="source-103"></a>
 ### `QuantumOracle.ExperimentFamily`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 70–76](../QuantumOracle/Model/PurificationDistance.lean#L70-L76) · `type`
@@ -1482,7 +1469,7 @@ structure ExperimentFamily (Algorithm : Type*) where
 
 </details>
 
-<a id="source-105"></a>
+<a id="source-104"></a>
 ### `QuantumOracle.ExperimentFamily.Dist`
 
 [`QuantumOracle/Model/PurificationDistance.lean`, lines 78–82](../QuantumOracle/Model/PurificationDistance.lean#L78-L82) · `definition`
@@ -1497,7 +1484,7 @@ def ExperimentFamily.Dist {Algorithm : Type*} (F : ExperimentFamily Algorithm) (
 
 ## `QuantumOracle/Model/Query.lean`
 
-<a id="source-106"></a>
+<a id="source-105"></a>
 ### `QuantumOracle.Query.linearLift`
 
 [`QuantumOracle/Model/Query.lean`, lines 18–22](../QuantumOracle/Model/Query.lean#L18-L22) · `definition`
@@ -1510,7 +1497,7 @@ def linearLift {α β : Type*} [Fintype α] [Fintype β] (e : α ≃ β) :
   LinearIsometryEquiv.piLpCongrLeft 2 ℂ ℂ e
 ```
 
-<a id="source-107"></a>
+<a id="source-106"></a>
 ### `QuantumOracle.Query.ordinaryLookup`
 
 [`QuantumOracle/Model/Query.lean`, lines 43–47](../QuantumOracle/Model/Query.lean#L43-L47) · `definition`
@@ -1523,7 +1510,7 @@ def ordinaryLookup (encode : Encoding N w) (x : Fin N) :
   linearLift (BasisLookup.ordinary encode x)
 ```
 
-<a id="source-108"></a>
+<a id="source-107"></a>
 ### `QuantumOracle.Query.markedLookup`
 
 [`QuantumOracle/Model/Query.lean`, lines 49–53](../QuantumOracle/Model/Query.lean#L49-L53) · `definition`
@@ -1536,7 +1523,7 @@ def markedLookup (encode : Encoding N w) (x : Fin N) :
   linearLift (BasisLookup.marked encode x)
 ```
 
-<a id="source-109"></a>
+<a id="source-108"></a>
 ### `QuantumOracle.Query.registerBasis`
 
 [`QuantumOracle/Model/Query.lean`, lines 97–103](../QuantumOracle/Model/Query.lean#L97-L103) · `definition`
@@ -1551,7 +1538,7 @@ def registerBasis {R Y : Type*} (action : R → Equiv.Perm Y) :
   right_inv := by rintro ⟨y, r⟩; simp
 ```
 
-<a id="source-110"></a>
+<a id="source-109"></a>
 ### `QuantumOracle.Query.permutationAnswer`
 
 [`QuantumOracle/Model/Query.lean`, lines 109–111](../QuantumOracle/Model/Query.lean#L109-L111) · `definition`
@@ -1562,7 +1549,7 @@ def permutationAnswer (inverse : Bool) (π : Equiv.Perm (Fin N)) (x : Fin N) : F
   if inverse then π.symm x else π x
 ```
 
-<a id="source-111"></a>
+<a id="source-110"></a>
 ### `QuantumOracle.Query.indexedBasis`
 
 [`QuantumOracle/Model/Query.lean`, lines 180–186](../QuantumOracle/Model/Query.lean#L180-L186) · `definition`
@@ -1579,7 +1566,7 @@ def indexedBasis {C Y : Type*} (action : C → Equiv.Perm Y) :
 
 ## `QuantumOracle/Model/RawEmbedding.lean`
 
-<a id="source-112"></a>
+<a id="source-111"></a>
 ### `QuantumOracle.RawEmbedding.total`
 
 [`QuantumOracle/Model/RawEmbedding.lean`, lines 24–26](../QuantumOracle/Model/RawEmbedding.lean#L24-L26) · `definition`
@@ -1592,7 +1579,7 @@ def total (N : ℕ) : EuclideanSpace ℂ (Perm N) →ₗ[ℂ] Compression.State 
 
 ## `QuantumOracle/Model/RawHarmonic.lean`
 
-<a id="source-113"></a>
+<a id="source-112"></a>
 ### `QuantumOracle.RawHarmonic.raw`
 
 [`QuantumOracle/Model/RawHarmonic.lean`, lines 23–26](../QuantumOracle/Model/RawHarmonic.lean#L23-L26) · `definition`
@@ -1606,7 +1593,7 @@ def raw (N t : ℕ) :
 
 ## `QuantumOracle/Model/SoundnessPurification.lean`
 
-<a id="source-114"></a>
+<a id="source-113"></a>
 ### `QuantumOracle.FiniteSoundnessWitness.outputPurification`
 
 [`QuantumOracle/Model/SoundnessPurification.lean`, lines 49–67](../QuantumOracle/Model/SoundnessPurification.lean#L49-L67) · `definition`
@@ -1619,7 +1606,7 @@ def outputPurification (encode : BasisLookup.Encoding N w)
       (OutputExperiment.compressedFinal encode a) where
   ancillaDim := Fintype.card (a.Discard × Database N)
   exactVector := coordinateState (discardVector a.split
-    (onOracle a.base.Workspace (PolarEmbedding.candidate N)
+    (onOracle a.base.Workspace (PolarEmbedding.isometry N)
       (ConcreteExperiment.exactVector encode a.base)))
   compressedVector := coordinateState (OutputExperiment.compressedVector encode a)
   exact_normalized := by
@@ -1631,6 +1618,19 @@ def outputPurification (encode : BasisLookup.Encoding N w)
     rw [reducedState_coordinateState, reducedFin_discardVector, reducedFin_onOracle]
     exact (OutputExperiment.exactFinal_eq_discardMatrix encode a).symm
   compressed_reduction := reducedState_coordinateState _
+```
+
+## `QuantumOracle/Model/SwapReflection.lean`
+
+<a id="source-114"></a>
+### `QuantumOracle.swapReflection`
+
+[`QuantumOracle/Model/SwapReflection.lean`, lines 17–19](../QuantumOracle/Model/SwapReflection.lean#L17-L19) · `definition`
+
+```lean
+/-- Reflection in the hyperplane perpendicular to `e - u`. -/
+def swapReflection (e u : E) : E ≃ₗᵢ[ℂ] E :=
+  (ℂ ∙ (e - u))ᗮ.reflection
 ```
 
 ## `QuantumOracle/Model/UniformState.lean`
@@ -1922,7 +1922,7 @@ RingHomInvPair (RingHom.id ℂ) (RingHom.id ℂ)
 ∀ {N w : ℕ} (encode : QuantumOracle.BasisLookup.Encoding N w) (a : QuantumOracle.OutputExperiment.Algorithm N w),
   ‖QuantumOracle.FinitePurification.coordinateState
         (QuantumOracle.OutputDiscard.discardVector a.split
-          ((QuantumOracle.HiddenIsometry.onOracle a.base.Workspace (QuantumOracle.PolarEmbedding.candidate N))
+          ((QuantumOracle.HiddenIsometry.onOracle a.base.Workspace (QuantumOracle.PolarEmbedding.isometry N))
             (QuantumOracle.ConcreteExperiment.exactVector encode a.base)))‖ =
     1
 ```
@@ -1941,7 +1941,7 @@ RingHomInvPair (RingHom.id ℂ) (RingHom.id ℂ)
   QuantumOracle.reducedState
       (QuantumOracle.FinitePurification.coordinateState
         (QuantumOracle.OutputDiscard.discardVector a.split
-          ((QuantumOracle.HiddenIsometry.onOracle a.base.Workspace (QuantumOracle.PolarEmbedding.candidate N))
+          ((QuantumOracle.HiddenIsometry.onOracle a.base.Workspace (QuantumOracle.PolarEmbedding.isometry N))
             (QuantumOracle.ConcreteExperiment.exactVector encode a.base)))) =
     QuantumOracle.OutputExperiment.exactFinal encode a
 ```
@@ -2289,7 +2289,7 @@ RingHomInvPair (starRingEnd ℂ) (starRingEnd ℂ)
     { edges := a, functional := a_1, injective := a_2 } = { edges := b, functional := b_1, injective := b_2 } → False
 ```
 
-### `QuantumOracle.orthonormalSwap._proof_1`
+### `QuantumOracle.swapReflection._proof_1`
 
 ```text
 ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] (e u : E),

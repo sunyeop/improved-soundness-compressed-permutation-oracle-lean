@@ -28,8 +28,8 @@ theorem J_apply_eq_zero_of_mem_K {N t : ℕ} (x : Fin (N + 1))
   · obtain ⟨⟨y, R⟩, rfl⟩ := hmem
     change Conditioning.J x h (ResidualDatabase.insert x y R) = 0
     rw [Conditioning.J_apply_insert]
-    change PolarEmbedding.candidate N (ResidualAdjoint.restrict x y h) R = 0
-    apply PolarDegree.candidate_apply_eq_zero_of_mem_K
+    change PolarEmbedding.isometry N (ResidualAdjoint.restrict x y h) R = 0
+    apply PolarDegree.isometry_apply_eq_zero_of_mem_K
       (ResidualKnowledge.restrict_mem_K x y hh)
     have hs : (ResidualDatabase.jointInsert x (y, R)).size = R.size + 1 :=
       ResidualDatabase.insert_size x y R
@@ -49,8 +49,8 @@ theorem J_apply_eq_zero_of_low_size {N t : ℕ} (x : Fin (N + 1))
         ResidualDatabase.insert_size x y R
       change Conditioning.J x h (ResidualDatabase.insert x y R) = 0
       rw [Conditioning.J_apply_insert]
-      change PolarEmbedding.candidate N (ResidualAdjoint.restrict x y h) R = 0
-      apply PolarOrthogonal.candidate_apply_eq_zero_of_orthogonal_size
+      change PolarEmbedding.isometry N (ResidualAdjoint.restrict x y h) R = 0
+      apply PolarOrthogonal.isometry_apply_eq_zero_of_orthogonal_size
       apply ResidualAdjoint.restrict_mem_orthogonal
       cases t with
       | zero => omega
@@ -90,9 +90,9 @@ theorem D_supported_two_levels {N t : ℕ} (x : Fin (N + 1))
     (I : Database (N + 1)) (hI : I.size ≠ t) (hI' : I.size ≠ t + 1) :
     Conditioning.D x ψ I = 0 := by
   rcases ψ with ⟨_, ⟨h, rfl⟩⟩
-  have hh : h ∈ H (N + 1) t := (PolarOrthogonal.candidate_mem_exactLevel_iff h).mp hψ
-  change Conditioning.D x ((PolarEmbedding.candidate (N + 1)).equivRange h) I = 0
-  rw [Conditioning.D_candidate]
+  have hh : h ∈ H (N + 1) t := (PolarOrthogonal.isometry_mem_exactLevel_iff h).mp hψ
+  change Conditioning.D x ((PolarEmbedding.isometry (N + 1)).equivRange h) I = 0
+  rw [Conditioning.D_isometry]
   exact J_supported_two_levels x hh I hI hI'
 
 end QuantumOracle.ConditioningDegree

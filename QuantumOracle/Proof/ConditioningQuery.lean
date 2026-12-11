@@ -81,7 +81,7 @@ theorem marked_intertwines (encode : Encoding (N + 1) w) (x : Fin (N + 1))
       simp only [markedAnswer,
         (Database.lookup_eq_some _ x y).mpr (ResidualDatabase.insert_contains x y I)]
     rw [Conditioning.J_apply_insert, Conditioning.J_apply_insert, ha]
-    exact congrArg (fun v => PolarEmbedding.candidate N v I)
+    exact congrArg (fun v => PolarEmbedding.isometry N v I)
       (reindex_slice_exactMarked encode x y ψ z)
   · rw [Conditioning.J_apply_of_notMem x _ K hK,
       Conditioning.J_apply_of_notMem x _ K hK]

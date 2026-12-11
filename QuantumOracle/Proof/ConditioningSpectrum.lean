@@ -19,20 +19,20 @@ namespace QuantumOracle.ConditioningSpectrum
 open PermutationExtensions HarmonicLayers
 open scoped InnerProductSpace
 
-attribute [local irreducible] PolarEmbedding.candidate
+attribute [local irreducible] PolarEmbedding.isometry
 
 variable {N t u : ℕ}
 
 /-- At an inserted pair the full polar coefficient is a residual consistent-state inner
 product normalized by the full Gram eigenvalue. -/
-theorem candidate_apply_insert_of_gram_eigen (x y : Fin (N + 1))
+theorem isometry_apply_insert_of_gram_eigen (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) t)
     (g : ℝ) (heigen : GramFiltration.gram (N + 1) t h = (g : ℂ) • h)
     (I : Database N) (hI : I.size + 1 = t) :
-    PolarEmbedding.candidate (N + 1) h (ResidualDatabase.insert x y I) =
+    PolarEmbedding.isometry (N + 1) h (ResidualDatabase.insert x y I) =
       (((Real.sqrt g)⁻¹ : ℝ) : ℂ) *
         ⟪ConsistentState.vector I, ResidualAdjoint.restrict x y h⟫_ℂ := by
-  rw [PolarSpectrum.candidate_of_gram_eigen hh g heigen, PiLp.smul_apply,
+  rw [PolarSpectrum.isometry_of_gram_eigen hh g heigen, PiLp.smul_apply,
     smul_eq_mul, RawHarmonic.raw_apply_of_size (N + 1) t h _
       ((ResidualDatabase.insert_size x y I).trans hI),
     ResidualAdjoint.inner_vector_insert]
@@ -48,12 +48,12 @@ theorem J_apply_insert_of_gram_eigen (x y : Fin (N + 1))
       (((Real.sqrt g)⁻¹ : ℝ) : ℂ) *
         ⟪ConsistentState.vector I, ResidualAdjoint.restrict x y h⟫_ℂ := by
   rw [Conditioning.J_apply_insert, ← ResidualAdjoint.restrict_eq_slice,
-    PolarSpectrum.candidate_of_gram_eigen hh g heigen, PiLp.smul_apply,
+    PolarSpectrum.isometry_of_gram_eigen hh g heigen, PiLp.smul_apply,
     smul_eq_mul, RawHarmonic.raw_apply_of_size N u _ I hI]
 
-/-- For adjacent full and residual degrees, the two coefficients differ by the
-square-root ratio of their Gram eigenvalues. -/
-theorem candidate_apply_insert_eq_ratio_J (x y : Fin (N + 1))
+/-- At residual degree `u`, the coefficients on an inserted database of size `u + 1`
+differ by the square-root ratio of the two Gram eigenvalues. -/
+theorem isometry_apply_insert_eq_ratio_J_of_size_eq (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ResidualAdjoint.restrict x y h ∈ H N u)
     (gh gr : ℝ) (hgh : 0 < gh) (hgr : 0 < gr)
@@ -61,10 +61,10 @@ theorem candidate_apply_insert_eq_ratio_J (x y : Fin (N + 1))
     (hresidual : GramFiltration.gram N u (ResidualAdjoint.restrict x y h) =
       (gr : ℂ) • ResidualAdjoint.restrict x y h)
     (I : Database N) (hI : I.size = u) :
-    PolarEmbedding.candidate (N + 1) h (ResidualDatabase.insert x y I) =
+    PolarEmbedding.isometry (N + 1) h (ResidualDatabase.insert x y I) =
       ((Real.sqrt gr / Real.sqrt gh : ℝ) : ℂ) *
         Conditioning.J x h (ResidualDatabase.insert x y I) := by
-  rw [candidate_apply_insert_of_gram_eigen x y hh gh hfull I (by omega),
+  rw [isometry_apply_insert_of_gram_eigen x y hh gh hfull I (by omega),
     J_apply_insert_of_gram_eigen x y hres gr hresidual I hI]
   have hh0 : (Real.sqrt gh : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr hgh).ne'
@@ -73,9 +73,9 @@ theorem candidate_apply_insert_eq_ratio_J (x y : Fin (N + 1))
   push_cast
   field_simp
 
-/-- The same coefficient identity holds off the selected residual degree, because both
-polar coefficients then vanish. -/
-theorem candidate_apply_insert_eq_ratio_J_all (x y : Fin (N + 1))
+/-- The coefficient identity holds at every database size. Outside the residual degree,
+both coefficients vanish. -/
+theorem isometry_apply_insert_eq_ratio_J (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ResidualAdjoint.restrict x y h ∈ H N u)
     (gh gr : ℝ) (hgh : 0 < gh) (hgr : 0 < gr)
@@ -83,27 +83,27 @@ theorem candidate_apply_insert_eq_ratio_J_all (x y : Fin (N + 1))
     (hresidual : GramFiltration.gram N u (ResidualAdjoint.restrict x y h) =
       (gr : ℂ) • ResidualAdjoint.restrict x y h)
     (I : Database N) :
-    PolarEmbedding.candidate (N + 1) h (ResidualDatabase.insert x y I) =
+    PolarEmbedding.isometry (N + 1) h (ResidualDatabase.insert x y I) =
       ((Real.sqrt gr / Real.sqrt gh : ℝ) : ℂ) *
         Conditioning.J x h (ResidualDatabase.insert x y I) := by
   by_cases hI : I.size = u
-  · exact candidate_apply_insert_eq_ratio_J x y hh hres gh gr hgh hgr
+  · exact isometry_apply_insert_eq_ratio_J_of_size_eq x y hh hres gh gr hgh hgr
       hfull hresidual I hI
-  · rw [PolarDegree.candidate_apply_eq_zero_of_size_ne hh _
+  · rw [PolarDegree.isometry_apply_eq_zero_of_size_ne hh _
         (by rw [ResidualDatabase.insert_size]; omega),
       Conditioning.J_apply_insert, ← ResidualAdjoint.restrict_eq_slice,
-      PolarDegree.candidate_apply_eq_zero_of_size_ne hres I hI, mul_zero]
+      PolarDegree.isometry_apply_eq_zero_of_size_ne hres I hI, mul_zero]
 
 /-- If all answer restrictions have the same residual degree and eigenvalue, the
 component already defined at the input is a scalar multiple of `J`. -/
-theorem definedPart_candidate_eq_ratio_J (x : Fin (N + 1))
+theorem definedPart_isometry_eq_ratio_J (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
     (gh gr : ℝ) (hgh : 0 < gh) (hgr : 0 < gr)
     (hfull : GramFiltration.gram (N + 1) (u + 1) h = (gh : ℂ) • h)
     (hresidual : ∀ y, GramFiltration.gram N u (ResidualAdjoint.restrict x y h) =
       (gr : ℂ) • ResidualAdjoint.restrict x y h) :
-    CompressionCancellation.definedPart x (PolarEmbedding.candidate (N + 1) h) =
+    CompressionCancellation.definedPart x (PolarEmbedding.isometry (N + 1) h) =
       ((Real.sqrt gr / Real.sqrt gh : ℝ) : ℂ) • Conditioning.J x h := by
   classical
   ext I
@@ -112,7 +112,7 @@ theorem definedPart_candidate_eq_ratio_J (x : Fin (N + 1))
   · rw [if_pos hx]
     obtain ⟨y, hxy⟩ := (Database.mem_domain I x).mp hx
     rw [← ResidualRemoval.insert_remove x y I hxy]
-    exact candidate_apply_insert_eq_ratio_J_all x y hh (hres y) gh gr hgh hgr
+    exact isometry_apply_insert_eq_ratio_J x y hh (hres y) gh gr hgh hgr
       hfull (hresidual y) _
   · rw [if_neg hx, Conditioning.J_apply_of_undefined x h I hx, mul_zero]
 
@@ -128,14 +128,14 @@ theorem J_mem_exactLevel (x : Fin (N + 1))
   · obtain ⟨⟨y, R⟩, rfl⟩ := hmem
     change Conditioning.J x h (ResidualDatabase.insert x y R) = 0
     rw [Conditioning.J_apply_insert, ← ResidualAdjoint.restrict_eq_slice]
-    apply PolarDegree.candidate_apply_eq_zero_of_size_ne (hres y)
+    apply PolarDegree.isometry_apply_eq_zero_of_size_ne (hres y)
     intro hR
     exact hI ((ResidualDatabase.insert_size x y R).trans (by rw [hR]))
   · exact Conditioning.J_apply_of_notMem x h I hmem
 
 /-- The coefficient identity gives the inner product with the defined component of the
 polar encoding. -/
-theorem inner_J_definedPart_candidate (x : Fin (N + 1))
+theorem inner_J_definedPart_isometry (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
     (gh gr : ℝ) (hgh : 0 < gh) (hgr : 0 < gr)
@@ -143,49 +143,49 @@ theorem inner_J_definedPart_candidate (x : Fin (N + 1))
     (hresidual : ∀ y, GramFiltration.gram N u (ResidualAdjoint.restrict x y h) =
       (gr : ℂ) • ResidualAdjoint.restrict x y h) :
     ⟪Conditioning.J x h,
-        CompressionCancellation.definedPart x (PolarEmbedding.candidate (N + 1) h)⟫_ℂ =
+        CompressionCancellation.definedPart x (PolarEmbedding.isometry (N + 1) h)⟫_ℂ =
       ((Real.sqrt gr / Real.sqrt gh : ℝ) : ℂ) * (‖h‖ ^ 2 : ℝ) := by
-  rw [definedPart_candidate_eq_ratio_J x hh hres gh gr hgh hgr hfull hresidual,
+  rw [definedPart_isometry_eq_ratio_J x hh hres gh gr hgh hgr hfull hresidual,
     inner_smul_right, Conditioning.J_inner, inner_self_eq_norm_sq_to_K]
   simp only [Complex.ofReal_pow]
   rfl
 
 /-- The compression overlap has the same value because the higher-size component is
 orthogonal to the image under `J`. -/
-theorem inner_J_pC_candidate (x : Fin (N + 1))
+theorem inner_J_pC_isometry (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
     (gh gr : ℝ) (hgh : 0 < gh) (hgr : 0 < gr)
     (hfull : GramFiltration.gram (N + 1) (u + 1) h = (gh : ℂ) • h)
     (hresidual : ∀ y, GramFiltration.gram N u (ResidualAdjoint.restrict x y h) =
       (gr : ℂ) • ResidualAdjoint.restrict x y h) :
-    ⟪Conditioning.J x h, Compression.pC x (PolarEmbedding.candidate (N + 1) h)⟫_ℂ =
+    ⟪Conditioning.J x h, Compression.pC x (PolarEmbedding.isometry (N + 1) h)⟫_ℂ =
       ((Real.sqrt gr / Real.sqrt gh : ℝ) : ℂ) * (‖h‖ ^ 2 : ℝ) := by
   calc
     _ = ⟪DatabaseDegree.project (N + 1) (u + 1) (Conditioning.J x h),
-        Compression.pC x (PolarEmbedding.candidate (N + 1) h)⟫_ℂ := by
+        Compression.pC x (PolarEmbedding.isometry (N + 1) h)⟫_ℂ := by
       rw [(DatabaseDegree.project_eq_self_iff (N + 1) (u + 1) _).mpr
         (J_mem_exactLevel x hres)]
     _ = ⟪Conditioning.J x h, DatabaseDegree.project (N + 1) (u + 1)
-        (Compression.pC x (PolarEmbedding.candidate (N + 1) h))⟫_ℂ :=
+        (Compression.pC x (PolarEmbedding.isometry (N + 1) h))⟫_ℂ :=
       DatabaseDegree.project_isSymmetric (N + 1) (u + 1) _ _
     _ = _ := by
-      rw [CompressionDegree.project_pC_candidate x hh]
-      exact inner_J_definedPart_candidate x hh hres gh gr hgh hgr hfull hresidual
+      rw [CompressionDegree.project_pC_isometry x hh]
+      exact inner_J_definedPart_isometry x hh hres gh gr hgh hgr hfull hresidual
 
 /-- The overlap determines the squared conditioning error on the given eigenspaces. -/
-theorem norm_pC_candidate_sub_J_sq (x : Fin (N + 1))
+theorem norm_pC_isometry_sub_J_sq (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
     (gh gr : ℝ) (hgh : 0 < gh) (hgr : 0 < gr)
     (hfull : GramFiltration.gram (N + 1) (u + 1) h = (gh : ℂ) • h)
     (hresidual : ∀ y, GramFiltration.gram N u (ResidualAdjoint.restrict x y h) =
       (gr : ℂ) • ResidualAdjoint.restrict x y h) :
-    ‖Compression.pC x (PolarEmbedding.candidate (N + 1) h) - Conditioning.J x h‖ ^ 2 =
+    ‖Compression.pC x (PolarEmbedding.isometry (N + 1) h) - Conditioning.J x h‖ ^ 2 =
       2 * (1 - Real.sqrt gr / Real.sqrt gh) * ‖h‖ ^ 2 := by
   rw [norm_sub_rev, norm_sub_sq (𝕜 := ℂ), Conditioning.J_norm,
-    (Compression.pC x).norm_map, (PolarEmbedding.candidate (N + 1)).norm_map,
-    inner_J_pC_candidate x hh hres gh gr hgh hgr hfull hresidual]
+    (Compression.pC x).norm_map, (PolarEmbedding.isometry (N + 1)).norm_map,
+    inner_J_pC_isometry x hh hres gh gr hgh hgr hfull hresidual]
   change ‖h‖ ^ 2 - 2 *
     ((((Real.sqrt gr / Real.sqrt gh : ℝ) : ℂ) * ((‖h‖ ^ 2 : ℝ) : ℂ)).re) + ‖h‖ ^ 2 = _
   simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
@@ -203,8 +203,8 @@ theorem sqrt_ratio_pos_le_one (x : Fin (N + 1))
     0 < Real.sqrt gr / Real.sqrt gh ∧ Real.sqrt gr / Real.sqrt gh ≤ 1 := by
   refine ⟨div_pos (Real.sqrt_pos.mpr hgr) (Real.sqrt_pos.mpr hgh), ?_⟩
   have hn := sq_nonneg
-    ‖Compression.pC x (PolarEmbedding.candidate (N + 1) h) - Conditioning.J x h‖
-  rw [norm_pC_candidate_sub_J_sq x hh hres gh gr hgh hgr hfull hresidual] at hn
+    ‖Compression.pC x (PolarEmbedding.isometry (N + 1) h) - Conditioning.J x h‖
+  rw [norm_pC_isometry_sub_J_sq x hh hres gh gr hgh hgr hfull hresidual] at hn
   have hnorm : 0 < ‖h‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hne)
   have hr := nonneg_of_mul_nonneg_left hn hnorm
   linarith
