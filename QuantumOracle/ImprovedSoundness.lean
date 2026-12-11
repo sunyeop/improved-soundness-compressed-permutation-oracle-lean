@@ -1,5 +1,4 @@
 import QuantumOracle.Soundness
 
-/-! Compatibility import for the original public module.
-The canonical proposition is in `QuantumOracle.Statement.Soundness`;
-the original theorem remains `QuantumOracle.ImprovedSoundness.soundness`. -/
+/-! Compatibility import for `QuantumOracle.Soundness`. The theorem is also
+available under its original name, `QuantumOracle.ImprovedSoundness.soundness`. -/

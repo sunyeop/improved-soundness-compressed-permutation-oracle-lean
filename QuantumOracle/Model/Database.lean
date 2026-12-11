@@ -6,12 +6,9 @@ import Aesop
 /-!
 # Finite partial injective databases
 
-This file formalizes the databases of manuscript Section 2.2
-(`sec:carolan-oracle`). `Fin N` is the zero-based encoding of `[N]`.
-An edge graph gives an actual partial injection, rather than an abstract
-database interface whose mathematical properties have to be assumed.
-
-This file does not define the Hilbert space compression operator `pC`.
+A database is the graph of a partial injection on `Fin N` , which numbers the manuscript's
+permutation points from zero. The graph supports lookup, insertion, deletion, and inversion.
+Deleting the entry at the queried input partitions the databases into compression blocks.
 -/
 
 namespace QuantumOracle
@@ -51,7 +48,7 @@ def domain (I : Database N) : Finset (Fin N) := I.edges.image Prod.fst
 /-- The values attained by a database. -/
 def image (I : Database N) : Finset (Fin N) := I.edges.image Prod.snd
 
-/-- Database size is its domain cardinality, as in the manuscript. -/
+/-- The size of a database is the cardinality of its domain. -/
 def size (I : Database N) : ℕ := I.domain.card
 
 @[simp] theorem empty_edges : (empty : Database N).edges = ∅ := rfl
@@ -159,7 +156,7 @@ def inverse (I : Database N) : Database N where
   apply ext
   simp [inverse]
 
-/-- Delete the edge at input `x`: manuscript `I[x → ⊥]`. -/
+/-- Delete the edge at input `x` , written `I[x → ⊥]` in the manuscript. -/
 def erase (I : Database N) (x : Fin N) : Database N where
   edges := I.edges.filter (fun e => e.1 ≠ x)
   functional := by
@@ -198,8 +195,7 @@ theorem erase_size_le (I : Database N) (x : Fin N) : (I.erase x).size ≤ I.size
   simp only [size, erase_domain]
   exact Finset.card_le_card (Finset.erase_subset _ _)
 
-/-- Set the edge at `x` to `y`, deleting the former edge at `x` and
-any conflicting preimage of `y`, exactly as in Section 2.2. -/
+/-- Set `I(x) = y` , deleting any old edge at `x` and any other preimage of `y` . -/
 def set (I : Database N) (x y : Fin N) : Database N where
   edges := insert (x, y) (I.edges.filter (fun e => e.1 ≠ x ∧ e.2 ≠ y))
   functional := by
@@ -306,7 +302,7 @@ theorem erased_value_fresh (I : Database N) (x y : Fin N)
   obtain ⟨ha, hax⟩ := (mem_erase I x a y).mp ha
   exact hax (I.injective ha hxy rfl)
 
-/-- The actual block `J|^x`, described as the fiber of deletion at `x`. -/
+/-- The compression block `J|^x` is the fiber of deletion at `x` . -/
 noncomputable def block (x : Fin N) (J : Database N) : Finset (Database N) :=
   Finset.univ.filter (fun I => I.erase x = J)
 
@@ -323,7 +319,7 @@ theorem block_base_unique (x : Fin N) (I : Database N) :
   · intro J hJ
     exact ((mem_block x I J).mp hJ.2).symm
 
-/-- The fiber description is the manuscript's base plus all fresh updates. -/
+/-- The deletion fiber consists of the base database and all its fresh extensions. -/
 theorem mem_block_iff (x : Fin N) (I J : Database N) (hx : x ∉ J.domain) :
     I ∈ block x J ↔ I = J ∨ ∃ y, y ∉ J.image ∧ I = J.set x y := by
   rw [mem_block]
@@ -344,7 +340,7 @@ theorem mem_block_iff (x : Fin N) (I J : Database N) (hx : x ∉ J.domain) :
     · exact erase_eq_self_of_undefined _ x hx
     · exact erase_set_of_fresh J x y hx hy
 
-/-- Embed a genuine permutation as a full database. -/
+/-- Represent a permutation by its full database. -/
 def ofPermutation (φ : Equiv.Perm (Fin N)) : Database N where
   edges := Finset.univ.image (fun x => (x, φ x))
   functional := by
@@ -381,19 +377,19 @@ def ofPermutation (φ : Equiv.Perm (Fin N)) : Database N where
   exact ⟨fun h => (φ.symm_apply_eq.mpr h.symm),
     fun h => (φ.eq_symm_apply.mp h.symm)⟩
 
-/-- The databases at a fixed level of the manuscript's direct sum. -/
+/-- The basis databases of size `t` . -/
 def level (N t : ℕ) := {I : Database N // I.size = t}
 
-/-- The databases supported on levels up to `t`. -/
+/-- The basis databases of size at most `t` . -/
 def atMost (N t : ℕ) := {I : Database N // I.size ≤ t}
 
 end Database
 
 /-!
-## Basis permutations for the extended lookup
+## Basis permutations for lookup
 
-These act on arbitrary output-register values, as in Section 2.3.
-Their linear lifts and conjugation by `pC` are not implemented here.
+Lookup acts on an arbitrary initial value of the answer register. `QuantumOracle.Query`
+extends these basis permutations linearly.
 -/
 
 namespace BasisLookup
@@ -415,7 +411,7 @@ def xor (z a : Bits w) : Bits w := fun i => Bool.xor (z i) (a i)
   change Bool.xor (z i) false = z i
   cases z i <;> rfl
 
-/-- XOR with a fixed bit string is an actual permutation. -/
+/-- XOR with a fixed bit string permutes the answer register. -/
 def xorPerm (a : Bits w) : Equiv.Perm (Bits w) where
   toFun := fun z => xor z a
   invFun := fun z => xor z a
@@ -519,14 +515,14 @@ theorem marked_involutive (encode : Encoding N w) (x : Fin N) :
   rw [xor_twice]
   cases b <;> cases (markedAnswer encode I x).1 <;> rfl
 
-/-- Database inversion, with an arbitrary unchanged output register. -/
+/-- Invert the database and preserve the output register. -/
 def flip {Y : Type*} : Equiv.Perm (Y × Database N) where
   toFun := fun zI => (zI.1, zI.2.inverse)
   invFun := fun zI => (zI.1, zI.2.inverse)
   left_inv := by intro zI; simp
   right_inv := by intro zI; simp
 
-/-- Inverse-direction block obtained by database-inversion conjugation. -/
+/-- Conjugate a forward lookup by database inversion for the inverse direction. -/
 noncomputable def inverseOrdinary (encode : Encoding N w) (x : Fin N) :
     Equiv.Perm (Bits w × Database N) :=
   (flip.trans (ordinary encode x)).trans flip
@@ -549,7 +545,7 @@ theorem inverseMarked_defined (encode : Encoding N w) (x y : Fin N)
   rw [marked_defined encode x y I.inverse ((Database.mem_inverse I x y).mpr h)]
   simp [flip]
 
-/-- A coherent-control basis permutation. Its linear lift remains to be proved. -/
+/-- Select a basis permutation by a coherent control. -/
 def controlled {Y : Type*} (e : Equiv.Perm Y) : Equiv.Perm (Bool × Y) where
   toFun := fun cy => (cy.1, if cy.1 then e cy.2 else cy.2)
   invFun := fun cy => (cy.1, if cy.1 then e.symm cy.2 else cy.2)

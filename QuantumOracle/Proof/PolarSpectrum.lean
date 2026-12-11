@@ -2,12 +2,10 @@ import QuantumOracle.Proof.PolarDegree
 import QuantumOracle.Proof.PolarEigenvector
 
 /-!
-# Scalar normalization on actual Gram eigenvectors
+# Polar normalization on a harmonic Gram eigenvector
 
-On a genuine eigenvector in harmonic degree t, the constructed polar map is
-exactly the scalar inverse-square-root normalization of the actual T_t adjoint.
-The eigenvector equation is explicit: no Specht eigenvalue formula or branching
-theorem is supplied by this result.
+For an eigenvector of harmonic degree `t`, the polar embedding applies the size-`t`
+extension adjoint and divides by the square root of the Gram eigenvalue.
 -/
 
 noncomputable section
@@ -19,7 +17,7 @@ open scoped InnerProductSpace
 
 attribute [local instance] Classical.propDecidable
 
-/-- A real eigenvalue on a nonzero actual degree vector is strictly positive. -/
+/-- A real eigenvalue on a nonzero degree vector is strictly positive. -/
 theorem eigenvalue_pos {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) (hne : h ≠ 0) (g : ℝ)
     (heigen : GramFiltration.gram N t h = (g : ℂ) • h) : 0 < g := by
@@ -31,8 +29,8 @@ theorem eigenvalue_pos {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
   by_contra! hg
   exact (not_lt_of_ge (mul_nonpos_of_nonpos_of_nonneg hg (sq_nonneg ‖h‖))) hpos
 
-/-- Positive polar normalization has the manuscript's scalar form wherever
-the actual own-degree Gram eigenvector equation has been established. -/
+/-- On a harmonic Gram eigenvector, the polar map is the extension adjoint divided by
+the square root of the eigenvalue. -/
 theorem candidate_of_gram_eigen_pos {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) (g : ℝ) (hg : 0 < g)
     (heigen : GramFiltration.gram N t h = (g : ℂ) • h) :
@@ -50,8 +48,7 @@ theorem candidate_of_gram_eigen_pos {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)
         (PolarEmbedding.matrix_mulVec_injective N) h g hg hm
     _ = _ := by rw [PolarEmbedding.matrix_operator, RawDegree.total_of_mem_H hh]
 
-/-- Positivity is derived internally for nonzero eigenvectors; the zero vector
-also satisfies the scalar normalization identity. -/
+/-- The normalization identity extends to the zero vector. -/
 theorem candidate_of_gram_eigen {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) (g : ℝ)
     (heigen : GramFiltration.gram N t h = (g : ℂ) • h) :

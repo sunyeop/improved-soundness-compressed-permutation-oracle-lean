@@ -3,11 +3,11 @@ import QuantumOracle.Proof.HookRowFactorization
 import QuantumOracle.Proof.TailBranching
 
 /-!
-# The actual multiplicity at the first harmonic degree
+# Multiplicity at the first harmonic degree
 
-The first-row complement is the size of the actual tail diagram. At this
-degree the actual tuple multiplicity is computed by corner branching, with
-the degree-zero case supplied by character orthogonality.
+The size of the diagram below the first row equals the first harmonic degree. Corner
+branching computes the tuple multiplicity at this degree, starting from character
+orthogonality at degree zero.
 -/
 
 noncomputable section
@@ -32,7 +32,7 @@ theorem tail_eq_bot_of_card_zero (μ : YoungDiagram) (h : (tail μ).card = 0) :
   apply YoungDiagram.ext
   exact Finset.card_eq_zero.mp h
 
-/-- The empty-tail case of the actual minimal-degree multiplicity. -/
+/-- The empty-tail case of the minimal-degree multiplicity. -/
 theorem tupleMultiplicity_minimal_of_tail_empty (N : ℕ) (la : Nat.Partition N)
     (ht : (tail (diagram la)).card = 0) :
     tupleMultiplicity N (tail (diagram la)).card la =
@@ -43,8 +43,8 @@ theorem tupleMultiplicity_minimal_of_tail_empty (N : ℕ) (la : Nat.Partition N)
   rw [ht, SpechtTrivialMultiplicity.tupleMultiplicity_zero_eq_indicator, if_pos hr,
     tail_eq_bot_of_card_zero (diagram la) ht, standardTableauCount_bot]
 
-/-- At its first possible degree, the actual tuple-intertwiner dimension is
-the number of standard tableaux of the actual tail diagram. -/
+/-- At its first possible degree, the tuple-intertwiner dimension is the number of
+standard tableaux of the tail diagram. -/
 theorem tupleMultiplicity_minimal (N : ℕ) (la : Nat.Partition N) :
     tupleMultiplicity N (tail (diagram la)).card la =
       standardTableauCount (tail (diagram la)) := by
@@ -77,8 +77,8 @@ theorem tupleMultiplicity_minimal (N : ℕ) (la : Nat.Partition N) :
         _ = standardTableauCount (tail (diagram la)) :=
           (standardTableauCount_eq_sum_erased _ (Finset.card_pos.mp (Nat.pos_of_ne_zero hz))).symm
 
-/-- The actual Gram scalar at the first harmonic degree is the actual
-normalized first-row hook product. -/
+/-- The Gram scalar at the first harmonic degree is the normalized first-row hook
+product. -/
 theorem eigenvalue_minimal (N : ℕ) (la : Nat.Partition N) :
     SpechtCharacter.eigenvalue N (tail (diagram la)).card la =
       (HookRatioProducts.normalizedRowProduct ((diagram la).rowLen 0)
@@ -99,7 +99,8 @@ theorem eigenvalue_minimal_ne_zero (N : ℕ) (la : Nat.Partition N) :
     SpechtCharacter.eigenvalue N (tail (diagram la)).card la ≠ 0 :=
   (SpechtLayers.eigenvalue_re_pos_iff N _ la).mp (eigenvalue_minimal_re_pos N la)
 
-/-- The first-row threshold is now exact for the actual intertwiner dimension. -/
+/-- The multiplicity is positive precisely at or above the first-row threshold within
+the valid range. -/
 theorem tupleMultiplicity_ne_zero_iff_tail_card_le (N t : ℕ) (ht : t ≤ N)
     (la : Nat.Partition N) :
     tupleMultiplicity N t la ≠ 0 ↔ (tail (diagram la)).card ≤ t := by
@@ -122,14 +123,12 @@ theorem eigenvalue_ne_zero_iff_rowLen (N t : ℕ) (ht : t ≤ N)
     ← ne_eq, tupleMultiplicity_ne_zero_iff_tail_card_le N t ht la]
   omega
 
-/-- The constructed actual Specht space appears at precisely the manuscript's
-first-row threshold in the actual knowledge filtration. -/
+/-- The Specht ideal enters the knowledge filtration at the first-row threshold. -/
 theorem space_le_K_iff_rowLen (N t : ℕ) (ht : t ≤ N) (la : Nat.Partition N) :
     SpechtGram.space N la ≤ KnowledgeSpace.K N t ↔ N - t ≤ (diagram la).rowLen 0 := by
   rw [SpechtLayers.space_le_K_iff, eigenvalue_ne_zero_iff_rowLen N t ht la]
 
-/-- The entire constructed actual Specht space lies in the harmonic layer
-indexed by the size of its actual tail. -/
+/-- The Specht ideal lies in the harmonic layer indexed by its tail size. -/
 theorem space_le_H_minimal (N : ℕ) (la : Nat.Partition N) :
     SpechtGram.space N la ≤ HarmonicLayers.H N (tail (diagram la)).card := by
   have he := eigenvalue_minimal_ne_zero N la

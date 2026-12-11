@@ -1,61 +1,47 @@
-# Declaration-level statement review extractor
+# Extracting the definitions used in the soundness statement
 
-Run from the Lean source root:
+From the repository root, run the following commands after
+[setting up the Lean toolchain](../../docs/REPRODUCIBILITY.md).
 
-```powershell
-.\lake-local.ps1 lean review/tools/ExtractDependencies.lean
+```sh
+lake --no-cache lean review/tools/ExtractDependencies.lean
 python review/tools/build-review.py
 ```
 
-With elan on another platform, use
-`lake --no-cache lean review/tools/ExtractDependencies.lean`, followed by
-`python review/tools/build-review.py`.
-The extractor reads the loaded Lean environment and writes
-`review/semantic-dependencies.json`. It does not change proof
-sources or the public source release.
+On Windows with the project toolchain, use `.\lake-local.ps1` in place of
+`lake --no-cache`. The first command writes
+[`semantic-dependencies.json`](../semantic-dependencies.json). The second
+uses this graph to render the [core definitions](../CORE_DEFINITIONS.md) and
+the [complete list](../DEFINITIONS.md), and to produce the
+[source manifest](../SOURCE_MANIFEST.json).
 
-The source of the proposition is `QuantumOracle/Statement/Soundness.lean`.
-It imports only the model. The extractor imports the completed original theorem
-to inspect its full type; `QuantumOracle/Soundness.lean` checks that this type is
-definitionally equal to the canonical proposition. The review manifest hashes
-both the canonical statement and the separate verification entrypoint.
+## Declarations in the graph
 
-The root is **only the type** of
-`QuantumOracle.ImprovedSoundness.soundness`. For every reached non-boundary
-declaration, the traversal follows its type, its non-Prop value if present,
-inductive constructor relationships, and recursor rules. It records ordinary
-constant references and the structure names stored in kernel projection
-expressions. `Lean.Meta.isProp` identifies proof-valued declarations: their
-propositions are followed, but their proof values are never visited. In
-particular, the final soundness proof is never visited.
+The extractor starts from the type of `QuantumOracle.ImprovedSoundness.soundness`.
+[`QuantumOracle.soundness`](../../QuantumOracle/Soundness.lean) checks that this
+theorem has the type in the [statement file](../../QuantumOracle/Statement/Soundness.lean).
+For each project declaration, the extractor follows references in its type.
+It also follows references in data definitions, inductive constructors,
+recursor rules, and the structures used by kernel projections.
 
-The explicit trusted-library boundary consists of declarations originating in
-`Mathlib`, `Lean`, `Std`, or `Init` modules. Boundary names and originating modules
-are listed individually in the JSON. Classification is by originating module,
-not by a declaration's namespace. Non-boundary dependencies are followed even
-if they do not use the `QuantumOracle` namespace.
+For a named proof, `Lean.Meta.isProp` identifies the declaration as a proof
+and the traversal stops after its proposition. Inline proof terms in data
+definitions may still refer to other named proofs. At declarations from
+`Mathlib`, `Lean`, `Std`, or `Init`, the extractor records the name and source
+module and stops. The source module determines whether to stop, regardless of
+the declaration's namespace.
 
-Each local node contains its name, kernel declaration kind, proof/type/instance
-classification, pretty-printed type, source module, direct dependency edges,
-and source range when present. Generated declarations without their own range
-fall back to a named parent's range; `sourceOwner` and
-`rangeInheritedFromParent` expose that mapping. Lines are 1-based and columns
-are 0-based Unicode codepoint offsets; ends are exclusive. Ranges can include
-documentation comments. Pretty-printed types can elide implicit arguments;
-dependency edges are computed from the elaborated expressions themselves.
+## Reading a source range
 
-This is a **conservative syntactic semantic slice**, not a mathematically
-minimal set of definitions. Inline proof expressions inside non-Prop values
-are conservatively traversed, so they can introduce additional named proof
-obligations; the bodies of those named obligations remain excluded. Source
-commands may define several generated declarations together, so a source-based
-review should deduplicate by source ranges and distinguish proof signatures
-from computational definitions. A collection of such excerpts is a reading
-artifact, not a replacement standalone Lean proof. `build-review.py` renders
-the source excerpts, proof-obligation signatures, and source SHA-256 manifest.
-The human reading order is selected in `reading-order.json`; every selection
-must occur in the extracted non-proof dependency set.
+Each project declaration has a name, classification, type, source module, and
+list of direct dependencies. When a generated declaration lacks a source
+range, `sourceOwner` and `rangeInheritedFromParent` identify the parent whose
+range it inherits. Line numbers start at 1. Columns count Unicode code points
+from 0, and the end position is exclusive.
 
-The extractor assumes the project's imported environment is the one being
-reviewed. It is an inspection tool, not independent kernel replay, an axiom
-audit, a manuscript-to-code equivalence proof, or a new soundness proof.
+The renderer groups fields and other generated declarations that come from the
+same source command. An excerpt can include its documentation comment and uses
+the namespace and variables of the original Lean file. The graph records
+references in elaborated expressions, including implicit arguments that the
+printed types may omit. [`reading-order.json`](reading-order.json) selects and
+orders the definitions in the shorter guide.

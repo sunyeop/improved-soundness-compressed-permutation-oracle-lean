@@ -3,12 +3,12 @@ import QuantumOracle.Model.KnowledgeSpace
 import QuantumOracle.Model.WorkspaceKnowledge
 
 /-!
-# Actual answer restriction and its adjoint
+# Restricting to an answer and its adjoint
 
-Restriction selects one answer sector after the concrete residual reindexing.
-Its mathematical adjoint adjoins that answer. On actual consistent states it
-agrees exactly with insertion of the prescribed database edge, which gives the
-knowledge-space and orthogonality transfer without spectral assumptions.
+In residual coordinates, restriction selects the subspace for a given answer and its
+adjoint inserts that answer. On consistent states the adjoint inserts the prescribed
+database pair. The resulting identity relates the knowledge spaces and their orthogonal
+complements.
 -/
 
 noncomputable section
@@ -20,7 +20,7 @@ open scoped BigOperators InnerProductSpace
 
 variable {N s : ℕ}
 
-/-- Actual restriction to the answer y at x in residual permutation coordinates. -/
+/-- Restriction to the answer y at x in residual permutation coordinates. -/
 def restrict (x y : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗ[ℂ] EuclideanSpace ℂ (Perm N) :=
   (sliceLinear y).comp (ResidualPermutation.reindex x).toLinearEquiv.toLinearMap
@@ -32,7 +32,7 @@ def restrict (x y : Fin (N + 1)) :
 theorem restrict_eq_slice (x y : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
     restrict x y h = slice (ResidualPermutation.reindex x h) y := rfl
 
-/-- Adjoining an answer is the actual Euclidean adjoint of restriction. -/
+/-- Adjoining an answer is the Euclidean adjoint of restriction. -/
 def adjoin (x y : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm N) →ₗ[ℂ] EuclideanSpace ℂ (Perm (N + 1)) :=
   (restrict x y).adjoint
@@ -56,7 +56,7 @@ theorem inner_vector_insert (x y : Fin (N + 1)) (I : Database N)
         simp only [if_neg hzy, inner_zero_left, Finset.sum_const_zero]
       · simp
 
-/-- The adjoint truly inserts the prescribed edge into every consistent state. -/
+/-- The adjoint inserts the prescribed pair in a consistent state. -/
 @[simp] theorem adjoin_vector (x y : Fin (N + 1)) (I : Database N) :
     adjoin x y (ConsistentState.vector I) =
       ConsistentState.vector (ResidualDatabase.insert x y I) := by
@@ -64,7 +64,7 @@ theorem inner_vector_insert (x y : Fin (N + 1)) (I : Database N)
   intro h
   rw [adjoin, LinearMap.adjoint_inner_left, inner_vector_insert]
 
-/-- Actual adjoint answer insertion increases the consistency level by one. -/
+/-- Adjoint answer insertion increases the consistency level by one. -/
 theorem adjoin_mem_K (x y : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm N))
     (hh : h ∈ KnowledgeSpace.K N s) :
     adjoin x y h ∈ KnowledgeSpace.K (N + 1) (s + 1) := by
@@ -80,7 +80,7 @@ theorem adjoin_mem_K (x y : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm N))
   · intro c h _ hh
     simpa using (KnowledgeSpace.K (N + 1) (s + 1)).smul_mem c hh
 
-/-- Orthogonality lowers to the residual consistency space under actual restriction. -/
+/-- Orthogonality lowers to the residual consistency space under restriction. -/
 theorem restrict_mem_orthogonal (x y : Fin (N + 1))
     (h : EuclideanSpace ℂ (Perm (N + 1)))
     (hh : h ∈ (KnowledgeSpace.K (N + 1) (s + 1))ᗮ) :
@@ -90,7 +90,8 @@ theorem restrict_mem_orthogonal (x y : Fin (N + 1))
   rw [← LinearMap.adjoint_inner_left]
   exact Submodule.inner_right_of_mem_orthogonal (adjoin_mem_K x y k hk) hh
 
-/-- Selecting the same actual answer before restriction leaves all residual coefficients unchanged. -/
+/-- Selecting the same answer before restriction leaves all residual coefficients
+unchanged. -/
 theorem restrict_answerProjection (x y : Fin (N + 1))
     (h : EuclideanSpace ℂ (Perm (N + 1))) :
     restrict x y (ConsistentState.answerProjection x y h) = restrict x y h := by

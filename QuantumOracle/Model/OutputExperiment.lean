@@ -4,12 +4,11 @@ import QuantumOracle.Model.DiscardDistance
 import QuantumOracle.Model.FiniteDensity
 
 /-!
-# Actual experiments with a chosen observable output
+# Experiments with a specified output register
 
-An algorithm may discard any factor of its final workspace. The discarded
-factor joins the hidden oracle register in an actual normalized purification.
-The resulting operational distance still takes the infimum over all finite
-common purifications and the supremum over all admissible algorithms.
+At the end of a run, the algorithm may discard a factor of its workspace. The worst-case
+purification distance remains the same because partial trace contracts the distance and the
+algorithm may keep its full workspace.
 -/
 
 noncomputable section
@@ -21,9 +20,8 @@ open scoped ComplexOrder
 
 variable {N w : ℕ}
 
-/-- An implemented finite unitary algorithm together with its chosen final
-output factor. Both finite basis types are data, allowing the entire original
-workspace as a special case without changing its coordinate convention. -/
+/-- A finite unitary algorithm with a factorization of its final workspace into retained and
+discarded registers. -/
 structure Algorithm (N w : ℕ) where
   base : ConcreteExperiment.Algorithm N w
   Output : Type
@@ -34,7 +32,7 @@ structure Algorithm (N w : ℕ) where
 
 attribute [instance] Algorithm.outputFintype Algorithm.discardFintype
 
-/-- Every original algorithm is included by discarding a trivial register. -/
+/-- Discarding a trivial register retains the entire workspace. -/
 def keepAll (a : ConcreteExperiment.Algorithm N w) : Algorithm N w where
   base := a
   Output := a.Workspace
@@ -105,7 +103,7 @@ theorem compressedFinal_eq_discardMatrix (encode : BasisLookup.Encoding N w)
     compressedFinal encode (keepAll a) = ConcreteExperiment.compressedFinal encode a :=
   reducedFin_keepAll _
 
-/-- Honest common purifications of the actual chosen outputs. -/
+/-- Common purifications of the two reduced output states. -/
 def purification (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     CommonPurification (exactFinal encode a) (compressedFinal encode a) :=
   anyHidden (exactVector encode a) (compressedVector encode a)
@@ -118,7 +116,7 @@ def family (encode : BasisLookup.Encoding N w) : ExperimentFamily (Algorithm N w
   compressedFinal := compressedFinal encode
   hasPurifications a := ⟨purification encode a⟩
 
-/-- The supremum now also ranges over all finite final output decompositions. -/
+/-- Worst-case purification distance over algorithms and choices of final output register. -/
 def Dist (encode : BasisLookup.Encoding N w) (q : ℕ) : ℝ := (family encode).Dist q
 
 theorem dist_def (encode : BasisLookup.Encoding N w) (q : ℕ) :
@@ -144,7 +142,7 @@ theorem algorithm_distance_le_dist (encode : BasisLookup.Encoding N w) (q : ℕ)
     purificationDistance (exactFinal encode a) (compressedFinal encode a) ≤ Dist encode q :=
   le_csSup (distances_bddAbove encode q) ⟨a, ha, rfl⟩
 
-/-- Discarding private output registers cannot improve distinguishing distance. -/
+/-- Discarding a workspace factor cannot increase purification distance. -/
 theorem algorithm_distance_le_retained (encode : BasisLookup.Encoding N w)
     (a : Algorithm N w) :
     purificationDistance (exactFinal encode a) (compressedFinal encode a) ≤
@@ -154,8 +152,8 @@ theorem algorithm_distance_le_retained (encode : BasisLookup.Encoding N w)
   exact DiscardDistance.purificationDistance_discard_le a.split
     ⟨ConcreteExperiment.purification encode a.base⟩
 
-/-- The worst-case distance is unchanged by permitting arbitrary finite output
-factors: partial trace decreases each distance, and keeping everything is allowed. -/
+/-- The worst-case purification distance is the same whether the algorithm may discard a final
+workspace factor or must keep its full workspace. -/
 theorem dist_eq_retained (encode : BasisLookup.Encoding N w) (hN : 0 < N) (q : ℕ) :
     Dist encode q = ConcreteExperiment.Dist encode q := by
   apply le_antisymm

@@ -1,13 +1,11 @@
 import QuantumOracle.Proof.SpechtOrthogonal
 
 /-!
-# The actual knowledge filtration in the full Specht decomposition
+# Knowledge spaces and full Specht components
 
-All copies of a Specht type have the same proved Gram scalar. The full Hilbert
-projections commute with Gram, preserve the actual knowledge and harmonic
-spaces, and characterize arbitrary vectors by which projected blocks vanish.
-The conditions use the computed Gram eigenvalues, without assuming a first-row
-formula or a spectral decomposition.
+The orthogonal projections onto Specht components commute with the Gram operator and
+preserve each knowledge space and harmonic layer. The Gram eigenvalues determine which
+projections vanish on those spaces.
 -/
 
 noncomputable section
@@ -99,7 +97,7 @@ theorem eigenvalue_re_pos_of_mem_K {N t : ℕ} {la : Nat.Partition N}
     (hk : h ∈ K N t) : 0 < (eigenvalue N t la).re :=
   (SpechtLayers.eigenvalue_re_pos_iff N t la).mpr ((mem_K_iff hh hne).mp hk)
 
-/-- The actual orthogonal block projection commutes with every actual Gram map. -/
+/-- The orthogonal block projection commutes with every Gram map. -/
 theorem projection_gram (N t : ℕ) (la : Nat.Partition N)
     (h : EuclideanSpace ℂ (Perm N)) :
     (space N la).starProjection (GramFiltration.gram N t h) =
@@ -138,8 +136,8 @@ theorem projection_mem_H {N t : ℕ} (la : Nat.Partition N)
   | zero => exact projection_mem_K la hh
   | succ t => exact ⟨projection_mem_K la hh.1, projection_mem_orthogonal la hh.2⟩
 
-/-- A vector lies in the actual knowledge space exactly when its zero-eigenvalue
-blocks vanish. This applies to arbitrary vectors, including the zero vector. -/
+/-- A vector lies in the knowledge space if and only if all its components with zero
+Gram eigenvalue vanish. -/
 theorem mem_K_iff_projection_eq_zero (N t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     h ∈ K N t ↔ ∀ la : Nat.Partition N,
       eigenvalue N t la = 0 → (space N la).starProjection h = 0 := by
@@ -158,7 +156,7 @@ theorem mem_K_iff_projection_eq_zero (N t : ℕ) (h : EuclideanSpace ℂ (Perm N
       exact (K N t).zero_mem
     · exact (space_le_K_iff N t la).mpr he ((space N la).starProjection_apply_mem h)
 
-/-- The actual orthogonal complement consists of the zero-eigenvalue blocks. -/
+/-- The orthogonal complement consists of the zero-eigenvalue blocks. -/
 theorem mem_orthogonal_iff_projection_eq_zero (N t : ℕ)
     (h : EuclideanSpace ℂ (Perm N)) :
     h ∈ (K N t)ᗮ ↔ ∀ la : Nat.Partition N,
@@ -185,8 +183,8 @@ theorem mem_H_zero_iff_projection_eq_zero (N : ℕ)
       eigenvalue N 0 la = 0 → (space N la).starProjection h = 0 :=
   mem_K_iff_projection_eq_zero N 0 h
 
-/-- An arbitrary vector is in a harmonic increment exactly when every nonzero
-full isotypic projection first becomes supported at that increment. -/
+/-- A vector lies in a harmonic layer if and only if each of its nonzero Specht
+components first appears in the knowledge filtration at that degree. -/
 theorem mem_H_succ_iff_projection_support (N t : ℕ)
     (h : EuclideanSpace ℂ (Perm N)) :
     h ∈ H N (t + 1) ↔ ∀ la : Nat.Partition N,
@@ -205,7 +203,7 @@ theorem mem_H_succ_iff_projection_support (N t : ℕ)
       exact (H N (t + 1)).zero_mem
     · exact (mem_H_succ_iff ((space N la).starProjection_apply_mem h) hz).mpr (hh la hz)
 
-/-- The actual knowledge space is exactly the sum of full nonzero-eigenvalue blocks. -/
+/-- The knowledge space is exactly the sum of full nonzero-eigenvalue blocks. -/
 theorem K_eq_iSup (N t : ℕ) :
     K N t = ⨆ la : {la : Nat.Partition N // eigenvalue N t la ≠ 0}, space N la.val := by
   apply le_antisymm
@@ -220,7 +218,7 @@ theorem K_eq_iSup (N t : ℕ) :
         space N la.val) ⟨la, he⟩) ((space N la).starProjection_apply_mem h)
   · exact iSup_le fun la => (space_le_K_iff N t la.val).mpr la.property
 
-/-- The actual harmonic increment is exactly the sum of blocks first supported there. -/
+/-- The harmonic increment is exactly the sum of blocks first supported there. -/
 theorem H_succ_eq_iSup (N t : ℕ) :
     H N (t + 1) = ⨆ la : {la : Nat.Partition N //
       eigenvalue N (t + 1) la ≠ 0 ∧ eigenvalue N t la = 0}, space N la.val := by
@@ -238,7 +236,7 @@ theorem H_succ_eq_iSup (N t : ℕ) :
         ⟨la, he⟩) ((space N la).starProjection_apply_mem h)
   · exact iSup_le fun la => (space_le_H_succ_iff N t la.val).mpr la.property
 
-/-- Parseval's identity for all actual full Specht isotypic projections. -/
+/-- Parseval's identity for all full Specht isotypic projections. -/
 theorem norm_sq_eq_sum_projections (N : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     ‖h‖ ^ 2 = ∑ la : Nat.Partition N, ‖(space N la).starProjection h‖ ^ 2 := by
   calc

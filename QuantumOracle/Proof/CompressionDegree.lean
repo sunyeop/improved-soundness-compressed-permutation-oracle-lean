@@ -1,13 +1,12 @@
 import QuantumOracle.Proof.PolarDegree
 
 /-!
-# Exact degree components of actual compression
+# Database size after compression
 
-For a cancelling state at physical database degree `t`, the degree-`t` output
-of compression is its already-defined part. Its other component is the actual
-compression of the undefined part, at degree `t + 1`. In particular these
-identities apply to the constructed positive polar map on `H N t`; they need
-no spectral scalar or overlap assumption.
+For a state of database size `t` satisfying cancellation at `x`, the size-`t` part of
+its compression is its component defined at `x`. Compression maps the component
+undefined at `x` to databases of size `t + 1`. These identities apply to the polar
+embedding of `H N t`.
 -/
 
 noncomputable section
@@ -30,7 +29,8 @@ theorem undefinedPart_mem_exactLevel (x : Fin N) {ψ : State N}
   intro I hI
   simp [undefinedPart_apply, hψ I hI]
 
-/-- An undefined pure-size state is extended by exactly one actual database edge. -/
+/-- Compression adds a pair to states of fixed size whose databases are undefined at the
+queried input. -/
 theorem pC_undefinedPart_mem_succ (x : Fin N) {ψ : State N}
     (hψ : ψ ∈ exactLevel N t) :
     pC x (undefinedPart x ψ) ∈ exactLevel N (t + 1) := by
@@ -68,7 +68,7 @@ theorem inner_eq_zero_of_mem_exactLevel (hst : s ≠ t) {ψ φ : State N}
   · rw [hφ I (fun ht => hst (hI.symm.trans ht)), inner_zero_right]
   · rw [hψ I hI, inner_zero_left]
 
-/-- The original-degree component is precisely the already-defined part. -/
+/-- The component of the original size is the part already defined at the queried input. -/
 theorem project_pC_of_cancels (x : Fin N) {ψ : State N}
     (hψ : ψ ∈ exactLevel N t) (hc : Cancels x ψ) :
     project N t (pC x ψ) = definedPart x ψ := by
@@ -77,7 +77,8 @@ theorem project_pC_of_cancels (x : Fin N) {ψ : State N}
     project_eq_zero_of_mem_exactLevel (Nat.ne_of_lt (Nat.lt_succ_self t))
       (pC_undefinedPart_mem_succ x hψ), add_zero]
 
-/-- The next-degree component is precisely compression of the undefined part. -/
+/-- The component of the next size is the compression of the part undefined at the
+queried input. -/
 theorem project_succ_pC_of_cancels (x : Fin N) {ψ : State N}
     (hψ : ψ ∈ exactLevel N t) (hc : Cancels x ψ) :
     project N (t + 1) (pC x ψ) = pC x (undefinedPart x ψ) := by
@@ -116,14 +117,14 @@ theorem project_succ_pC_candidate (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
   project_succ_pC_of_cancels x (PolarDegree.candidate_mem_exactLevel hh)
     (PolarEmbedding.candidate_cancels x h)
 
-/-- Orthogonality of the two explicit physical output components. -/
+/-- The components of different sizes are orthogonal. -/
 theorem candidate_components_inner_eq_zero (x : Fin N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ H N t) :
     ⟪definedPart x (PolarEmbedding.candidate N h),
       pC x (undefinedPart x (PolarEmbedding.candidate N h))⟫_ℂ = 0 :=
   definedPart_inner_pC_undefinedPart x (PolarDegree.candidate_mem_exactLevel hh)
 
-/-- Actual compression equals the sum of its two physical degree projections. -/
+/-- Compression is the sum of its projections onto the two database sizes. -/
 theorem pC_candidate_decomposition (x : Fin N) {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) :
     pC x (PolarEmbedding.candidate N h) =

@@ -1,12 +1,11 @@
 import QuantumOracle.Proof.ResidualSpectralSymmetry
 
 /-!
-# Actual joint full and residual spectral components
+# Joint full and residual Specht components
 
-First project onto a full Specht block and then perform the answerwise residual
-projection. Residual splitting preserves the full type. The resulting actual
-vectors form a complete orthogonal decomposition, with no assumption about
-which pairs of partition labels are allowed by branching.
+Projecting first onto a full Specht component and then onto a residual component in each
+answer subspace gives an orthogonal decomposition. The second projection preserves the
+full Specht type.
 -/
 
 noncomputable section
@@ -24,7 +23,7 @@ def space (x : Fin (N + 1)) (label : Labels N) :
     Submodule ℂ (EuclideanSpace ℂ (Perm (N + 1))) :=
   SpechtIsotypic.space (N + 1) label.1 ⊓ ResidualSpectralDecomposition.space x label.2
 
-/-- The two actual spectral projections, with the full projection applied first. -/
+/-- The two spectral projections, with the full projection applied first. -/
 def project (x : Fin (N + 1)) (label : Labels N) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗ[ℂ] EuclideanSpace ℂ (Perm (N + 1)) :=
   (ResidualSpectralDecomposition.project x label.2).comp
@@ -44,7 +43,7 @@ theorem inner_eq_zero {x : Fin (N + 1)} {a b : Labels N} (hne : a ≠ b)
     exact ResidualSpectralDecomposition.inner_eq_zero hr hh.2 hk.2
   · exact SpechtOrthogonal.inner_eq_zero hf hh.1 hk.1
 
-/-- Both actual finite spectral splittings reconstruct every input. -/
+/-- Summing all joint components reconstructs the input. -/
 theorem sum_project (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
     (∑ label : Labels N, project x label h) = h := by
   rw [Fintype.sum_prod_type]
@@ -77,7 +76,7 @@ theorem orthogonalFamily (x : Fin (N + 1)) :
   intro a b hne h k
   exact inner_eq_zero hne h.property k.property
 
-/-- Exact Parseval identity for the actual joint components. -/
+/-- Exact Parseval identity for the joint components. -/
 theorem norm_sq_eq_sum_project (x : Fin (N + 1))
     (h : EuclideanSpace ℂ (Perm (N + 1))) :
     ‖h‖ ^ 2 = ∑ label : Labels N, ‖project x label h‖ ^ 2 := by

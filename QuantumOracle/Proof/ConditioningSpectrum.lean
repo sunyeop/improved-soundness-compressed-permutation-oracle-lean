@@ -5,13 +5,11 @@ import QuantumOracle.Proof.Conditioning
 import QuantumOracle.Proof.CompressionDegree
 
 /-!
-# Actual conditioning coefficients under Gram eigenvector equations
+# Conditioning coefficients on Gram eigenspaces
 
-The polar coefficient on an inserted database and the actual conditioning
-coefficient have the same unnormalized residual inner product. Their ratio is
-therefore the square-root ratio of the two actual Gram eigenvalues. The
-eigenvector hypotheses are explicit; no branching rule or numerical estimate
-for these eigenvalues is asserted here.
+On an inserted database, the polar and conditioning coefficients have the same
+unnormalized residual inner product. Their normalization factors give the square-root
+ratio of the two Gram eigenvalues.
 -/
 
 noncomputable section
@@ -25,8 +23,8 @@ attribute [local irreducible] PolarEmbedding.candidate
 
 variable {N t u : ℕ}
 
-/-- Full polar coefficients at an inserted edge are normalized residual
-consistent-state inner products, under the actual full Gram equation. -/
+/-- At an inserted pair the full polar coefficient is a residual consistent-state inner
+product normalized by the full Gram eigenvalue. -/
 theorem candidate_apply_insert_of_gram_eigen (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) t)
     (g : ℝ) (heigen : GramFiltration.gram (N + 1) t h = (g : ℂ) • h)
@@ -39,7 +37,7 @@ theorem candidate_apply_insert_of_gram_eigen (x y : Fin (N + 1))
       ((ResidualDatabase.insert_size x y I).trans hI),
     ResidualAdjoint.inner_vector_insert]
 
-/-- The actual conditioning coefficient uses the residual Gram normalization. -/
+/-- The conditioning coefficient uses the residual Gram normalization. -/
 theorem J_apply_insert_of_gram_eigen (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))}
     (hh : ResidualAdjoint.restrict x y h ∈ H N u) (g : ℝ)
@@ -53,8 +51,8 @@ theorem J_apply_insert_of_gram_eigen (x y : Fin (N + 1))
     PolarSpectrum.candidate_of_gram_eigen hh g heigen, PiLp.smul_apply,
     smul_eq_mul, RawHarmonic.raw_apply_of_size N u _ I hI]
 
-/-- On adjacent full and residual degrees, the actual two coefficients differ
-by the square-root ratio of their genuine Gram eigenvalues. -/
+/-- For adjacent full and residual degrees, the two coefficients differ by the
+square-root ratio of their Gram eigenvalues. -/
 theorem candidate_apply_insert_eq_ratio_J (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ResidualAdjoint.restrict x y h ∈ H N u)
@@ -75,8 +73,8 @@ theorem candidate_apply_insert_eq_ratio_J (x y : Fin (N + 1))
   push_cast
   field_simp
 
-/-- The same coefficient identity holds off the selected residual degree,
-because both actual polar coefficients then vanish. -/
+/-- The same coefficient identity holds off the selected residual degree, because both
+polar coefficients then vanish. -/
 theorem candidate_apply_insert_eq_ratio_J_all (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ResidualAdjoint.restrict x y h ∈ H N u)
@@ -96,8 +94,8 @@ theorem candidate_apply_insert_eq_ratio_J_all (x y : Fin (N + 1))
       Conditioning.J_apply_insert, ← ResidualAdjoint.restrict_eq_slice,
       PolarDegree.candidate_apply_eq_zero_of_size_ne hres I hI, mul_zero]
 
-/-- If every actual answer restriction has one residual degree and eigenvalue,
-the full already-defined component is exactly a scalar multiple of actual J. -/
+/-- If all answer restrictions have the same residual degree and eigenvalue, the
+component already defined at the input is a scalar multiple of `J`. -/
 theorem definedPart_candidate_eq_ratio_J (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
@@ -118,8 +116,8 @@ theorem definedPart_candidate_eq_ratio_J (x : Fin (N + 1))
       hfull (hresidual y) _
   · rw [if_neg hx, Conditioning.J_apply_of_undefined x h I hx, mul_zero]
 
-/-- A single residual degree in every actual answer sector puts J at the
-corresponding inserted database degree. -/
+/-- A single residual degree in every answer sector puts J at the corresponding inserted
+database degree. -/
 theorem J_mem_exactLevel (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u) :
@@ -135,8 +133,8 @@ theorem J_mem_exactLevel (x : Fin (N + 1))
     exact hI ((ResidualDatabase.insert_size x y R).trans (by rw [hR]))
   · exact Conditioning.J_apply_of_notMem x h I hmem
 
-/-- The conditional scalar identity gives an exact actual inner product,
-without any abstract comparison form or supplied overlap assumption. -/
+/-- The coefficient identity gives the inner product with the defined component of the
+polar encoding. -/
 theorem inner_J_definedPart_candidate (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
@@ -152,8 +150,8 @@ theorem inner_J_definedPart_candidate (x : Fin (N + 1))
   simp only [Complex.ofReal_pow]
   rfl
 
-/-- The actual compression overlap has the same exact scalar value. Its
-higher database-degree component is orthogonal to this actual J image. -/
+/-- The compression overlap has the same value because the higher-size component is
+orthogonal to the image under `J`. -/
 theorem inner_J_pC_candidate (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
@@ -175,8 +173,7 @@ theorem inner_J_pC_candidate (x : Fin (N + 1))
       rw [CompressionDegree.project_pC_candidate x hh]
       exact inner_J_definedPart_candidate x hh hres gh gr hgh hgr hfull hresidual
 
-/-- Consequently the actual conditioning discrepancy has an exact squared
-norm, still conditional only on the displayed actual degree and eigen equations. -/
+/-- The overlap determines the squared conditioning error on the given eigenspaces. -/
 theorem norm_pC_candidate_sub_J_sq (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
@@ -194,8 +191,8 @@ theorem norm_pC_candidate_sub_J_sq (x : Fin (N + 1))
   simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
   ring
 
-/-- For a nonzero actual vector in this common residual eigenbranch, the
-square-root ratio lies in the unit interval as a consequence of norm positivity. -/
+/-- For a nonzero vector satisfying these eigenvalue equations, the square-root ratio
+lies in the unit interval. -/
 theorem sqrt_ratio_pos_le_one (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hne : h ≠ 0) (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
@@ -212,8 +209,8 @@ theorem sqrt_ratio_pos_le_one (x : Fin (N + 1))
   have hr := nonneg_of_mul_nonneg_left hn hnorm
   linarith
 
-/-- The residual eigenvalue cannot exceed the full eigenvalue on this actual
-nonzero common residual eigenbranch. -/
+/-- The residual eigenvalue cannot exceed the full eigenvalue on this nonzero common
+residual eigenbranch. -/
 theorem residual_eigenvalue_le (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) (u + 1))
     (hne : h ≠ 0) (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)

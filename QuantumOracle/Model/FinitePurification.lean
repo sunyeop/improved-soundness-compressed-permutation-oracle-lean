@@ -2,12 +2,10 @@ import QuantumOracle.Model.HiddenIsometry
 import QuantumOracle.Model.Query
 
 /-!
-# Honest finite purifications of actual execution vectors
+# Common purifications of finite execution states
 
-Finite basis types are reindexed to the `Fin` dimensions of the public
-purification-distance semantics. Different hidden registers embed by zero
-padding into their disjoint sum. This establishes existence of common
-purifications without assuming a harmonic embedding or any soundness bound.
+Reindex the finite bases by natural numbers. Zero-padding the two hidden registers into their
+disjoint sum places the two joint vectors in a common purification space.
 -/
 
 noncomputable section
@@ -18,12 +16,12 @@ open scoped BigOperators
 
 variable {A O P : Type*} [Fintype A] [Fintype O] [Fintype P]
 
-/-- Actual workspace reduction, expressed in a numbered finite basis. -/
+/-- The reduced workspace matrix in a numbered finite basis. -/
 def reducedFin (ψ : EuclideanSpace ℂ (A × O)) : ReducedState (Fintype.card A) :=
   fun a b => HiddenIsometry.reduced ψ ((Fintype.equivFin A).symm a)
     ((Fintype.equivFin A).symm b)
 
-/-- A change of basis labels only, on both actual registers. -/
+/-- Reindex the workspace and hidden-register bases. -/
 def coordinateIsometry (A O : Type*) [Fintype A] [Fintype O] :
     EuclideanSpace ℂ (A × O) ≃ₗᵢ[ℂ]
       PureState (Fintype.card A) (Fintype.card O) :=
@@ -56,7 +54,8 @@ theorem reducedFin_onOracle
   unfold reducedFin
   rw [HiddenIsometry.reduced_onOracle]
 
-/-- Actual vectors already in one hidden space give an honest witness directly. -/
+/-- Two normalized joint vectors with the same hidden space give common purifications of their
+reductions. -/
 def sameSpace (ψ χ : EuclideanSpace ℂ (A × O))
     (hψ : ‖ψ‖ = 1) (hχ : ‖χ‖ = 1) :
     CommonPurification (reducedFin ψ) (reducedFin χ) where
@@ -106,7 +105,7 @@ def inRight (O P : Type*) [Fintype O] [Fintype P] :
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     simp [EuclideanSpace.norm_sq_eq, Fintype.sum_sum_type]
 
-/-- Every two normalized actual finite executions have common purifications. -/
+/-- Two normalized finite execution states admit common purifications. -/
 def anyHidden (ψ : EuclideanSpace ℂ (A × O)) (χ : EuclideanSpace ℂ (A × P))
     (hψ : ‖ψ‖ = 1) (hχ : ‖χ‖ = 1) :
     CommonPurification (reducedFin ψ) (reducedFin χ) where
@@ -118,7 +117,7 @@ def anyHidden (ψ : EuclideanSpace ℂ (A × O)) (χ : EuclideanSpace ℂ (A × 
   exact_reduction := by rw [reducedState_coordinateState, reducedFin_onOracle]
   compressed_reduction := by rw [reducedState_coordinateState, reducedFin_onOracle]
 
-/-- A genuine hidden isometry yields the usual purification comparison bound. -/
+/-- An isometry of the hidden register gives an upper bound on the purification distance. -/
 theorem purificationDistance_le_hiddenIsometry
     (W : EuclideanSpace ℂ O →ₗᵢ[ℂ] EuclideanSpace ℂ P)
     (ψ : EuclideanSpace ℂ (A × O)) (χ : EuclideanSpace ℂ (A × P))

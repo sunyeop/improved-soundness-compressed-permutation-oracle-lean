@@ -3,11 +3,11 @@ import QuantumOracle.Model.CommonDatabases
 import QuantumOracle.Model.FiniteIncidence
 
 /-!
-# The actual extension operator and its central kernel
+# The completion map and the kernel of its Gram operator
 
-`T` sends each size-t database ket to its normalized consistent-permutation
-vector. The kernel calculation is the combinatorial first step of Appendix A;
-it does not assert the irreducible eigenvalues or construct the harmonic W map.
+The map `T` sends a size-t database basis vector to the normalized superposition of its
+permutation extensions. The entries of `T T†` are determined by the number of databases
+consistent with two permutations.
 -/
 
 noncomputable section
@@ -28,11 +28,11 @@ noncomputable instance levelFintype (N t : ℕ) : Fintype (Level N t) := by
 def amplitude (N t : ℕ) : ℂ :=
   (((Real.sqrt ((N - t).factorial : ℝ))⁻¹ : ℝ) : ℂ)
 
-/-- Columns are the actual normalized consistent-permutation vectors. -/
+/-- Each matrix column is the completion state of a database. -/
 def matrix (N t : ℕ) : Matrix (Perm N) (Level N t) ℂ :=
   fun π I => ConsistentState.vector I.val π
 
-/-- The manuscript's `T_{N,t}` as a concrete complex linear map. -/
+/-- The completion map from size-t database states to permutation states. -/
 def T (N t : ℕ) :
     EuclideanSpace ℂ (Level N t) →ₗ[ℂ] EuclideanSpace ℂ (Perm N) :=
   (matrix N t).toEuclideanLin
@@ -45,7 +45,7 @@ theorem matrix_eq_incidence (N t : ℕ) :
   simp [matrix, FiniteIncidence.matrix, ConsistentState.vector_apply,
     ConsistentState.amplitude, amplitude, I.property]
 
-/-- This fixes the operator's action on each actual database basis vector. -/
+/-- The image of a database basis vector is its completion state. -/
 @[simp] theorem T_single (N t : ℕ) (I : Level N t) :
     T N t (EuclideanSpace.single I 1) = ConsistentState.vector I.val := by
   classical
@@ -64,7 +64,8 @@ theorem amplitude_mul_star (N t : ℕ) :
 def gramMatrix (N t : ℕ) : Matrix (Perm N) (Perm N) ℂ :=
   matrix N t * (matrix N t).conjTranspose
 
-/-- The actual matrix of `T T†` has the manuscript's binomial kernel. -/
+/-- An entry of the Gram matrix depends on the number of inputs on which the two permutations
+agree. -/
 theorem gramMatrix_entry {N : ℕ} (t : ℕ) (π σ : Perm N) :
     gramMatrix N t π σ =
       ((Nat.choose (CommonDatabases.agreeingInputs π σ).card t : ℕ) : ℂ) /
@@ -75,19 +76,19 @@ theorem gramMatrix_entry {N : ℕ} (t : ℕ) (π σ : Perm N) :
   rw [CommonDatabases.card_level_common]
   ring
 
-/-- Appendix A, `eq:central-kernel`, with the relative-permutation orientation explicit. -/
+/-- Express the Gram matrix entries through fixed points of the relative permutation. -/
 theorem gramMatrix_entry_fixedPoints {N : ℕ} (t : ℕ) (π σ : Perm N) :
     gramMatrix N t π σ =
       ((Nat.choose (Fintype.card {x : Fin N // (σ.trans π.symm) x = x}) t : ℕ) : ℂ) /
         ((N - t).factorial : ℂ) := by
   rw [gramMatrix_entry, CommonDatabases.card_agreeingInputs_eq_fixedPoints]
 
-/-- The counted matrix really is the product of T with its mathematical adjoint. -/
+/-- The Gram matrix represents the completion map composed with its adjoint. -/
 theorem gramMatrix_operator (N t : ℕ) :
     (gramMatrix N t).toEuclideanLin = (T N t).comp (T N t).adjoint :=
   FiniteIncidence.gram_operator _
 
-/-- Appendix A's entry formula expressed directly through the operator and its adjoint. -/
+/-- An entry of the Gram operator on the permutation basis. -/
 theorem T_adjoint_basis_entry {N : ℕ} (t : ℕ) (π σ : Perm N) :
     ((T N t).comp (T N t).adjoint) (EuclideanSpace.single σ 1) π =
       ((Nat.choose (Fintype.card {x : Fin N // (σ.trans π.symm) x = x}) t : ℕ) : ℂ) /
@@ -98,7 +99,7 @@ theorem T_adjoint_basis_entry {N : ℕ} (t : ℕ) (π σ : Perm N) :
   rw [Matrix.mulVec_single_one]
   exact gramMatrix_entry_fixedPoints t π σ
 
-/-- The actual kernel is invariant under simultaneous input and output relabeling. -/
+/-- Simultaneous relabeling of the inputs and outputs preserves the Gram matrix entries. -/
 theorem gramMatrix_relabel {N : ℕ} (t : ℕ) (π σ α β : Perm N) :
     gramMatrix N t ((α.trans π).trans β) ((α.trans σ).trans β) =
       gramMatrix N t π σ := by

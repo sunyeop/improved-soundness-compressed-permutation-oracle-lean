@@ -1,10 +1,10 @@
 import QuantumOracle.Model.RawHarmonic
 
 /-!
-# Physical database-size subspaces and their projections
+# Subspaces of fixed database size
 
-These are diagonal coordinate projections on the actual database register.
-They introduce no assumptions about the harmonic or polar embedding.
+Projection onto a fixed database size keeps the coordinates indexed by databases of that
+size.
 -/
 
 noncomputable section
@@ -14,7 +14,7 @@ namespace QuantumOracle.DatabaseDegree
 open Compression
 open scoped InnerProductSpace
 
-/-- Amplitudes vanish outside databases of exactly the specified size. -/
+/-- The amplitudes vanish on all databases of other sizes. -/
 def exactLevel (N t : ℕ) : Submodule ℂ (State N) where
   carrier := {ψ | ∀ I : Database N, I.size ≠ t → ψ I = 0}
   zero_mem' := by simp
@@ -25,7 +25,7 @@ def exactLevel (N t : ℕ) : Submodule ℂ (State N) where
     intro a ψ hψ I hI
     simp [PiLp.smul_apply, hψ I hI]
 
-/-- Actual diagonal projection onto one database size. -/
+/-- Diagonal projection onto one database size. -/
 def project (N t : ℕ) : State N →ₗ[ℂ] State N where
   toFun ψ := WithLp.toLp 2 (fun I => if I.size = t then ψ I else 0)
   map_add' ψ φ := by
@@ -67,7 +67,7 @@ theorem project_isSymmetric (N t : ℕ) : (project N t).IsSymmetric := by
     project N t (project N t ψ) = project N t ψ :=
   (project_eq_self_iff N t _).mpr (project_mem N t ψ)
 
-/-- Raw adjoint images already lie in their exact physical size. -/
+/-- The size-`t` extension adjoint is supported on databases of size `t`. -/
 theorem raw_mem (N t : ℕ) (h : EuclideanSpace ℂ (PermutationExtensions.Perm N)) :
     RawHarmonic.raw N t h ∈ exactLevel N t :=
   fun I hI => RawHarmonic.raw_apply_of_ne N t h I hI

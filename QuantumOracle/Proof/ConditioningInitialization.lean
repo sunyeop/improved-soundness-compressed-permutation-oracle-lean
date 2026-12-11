@@ -2,11 +2,10 @@ import QuantumOracle.Proof.Conditioning
 import QuantumOracle.Model.CompressionAction
 
 /-!
-# Exact uniform initialization of actual conditioning
+# Conditioning the uniform permutation state
 
-The concrete residual conditioning map sends the uniform permutation state to
-the actual compressed empty-database state. This is an exact degree-zero fact;
-it supplies no positive-degree comparison bound.
+Conditioning the uniform state at `x` gives the same superposition of one-entry
+databases as decompressing the empty database at `x`.
 -/
 
 noncomputable section
@@ -29,8 +28,8 @@ theorem uniform_amplitude_split (x : Fin (N + 1)) :
   rw [Fintype.card_congr (ResidualPermutation.answerProductEquiv x),
     Fintype.card_prod, Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg _), mul_inv]
 
-/-- Each actual answer sector of the full uniform state is the correctly scaled
-uniform state on residual permutations. -/
+/-- In each answer subspace the uniform permutation state is a scalar multiple of the
+uniform residual state. -/
 theorem uniform_slice (x y : Fin (N + 1)) :
     WorkspaceKnowledge.slice
       (ResidualPermutation.reindex x (ConsistentState.vector Database.empty)) y =
@@ -69,7 +68,8 @@ theorem insert_empty (x y : Fin (N + 1)) :
     simp [ResidualDatabase.lift]
   rw [ResidualDatabase.insert, h]
 
-/-- Actual conditioning of the uniform state is the normalized one-edge sum. -/
+/-- Conditioning the uniform state gives the uniform superposition of databases
+containing one pair at the queried input. -/
 theorem J_uniform_eq_sum (x : Fin (N + 1)) :
     Conditioning.J x (ConsistentState.vector Database.empty) =
       ∑ y : Fin (N + 1), EuclideanSpace.single
@@ -118,7 +118,7 @@ theorem J_uniform_eq_plusState (x : Fin (N + 1)) :
   exact (e.sum_comp (fun y => EuclideanSpace.single (Database.empty.set x y)
     (UniformState.amplitude (Fin (N + 1)) : ℂ))).symm
 
-/-- At degree zero the actual conditioning comparison is exact. -/
+/-- Conditioning the uniform state agrees with decompressing the empty database. -/
 theorem J_uniform_eq_pC_empty (x : Fin (N + 1)) :
     Conditioning.J x (ConsistentState.vector Database.empty) =
       Compression.pC x (Compression.ket Database.empty) := by

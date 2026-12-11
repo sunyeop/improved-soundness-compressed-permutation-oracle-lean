@@ -1,12 +1,12 @@
 import QuantumOracle.Proof.FiniteSoundness
 import QuantumOracle.Model.SoundnessPurification
 
-/-! # Explicit finite purifications witnessing soundness
+/-!
+# Purifications witnessing the soundness bound
 
-The exact final vector is transported by the actual polar embedding into the
-same database register as the compressed final vector. These concrete vectors
-give common purifications whose distance satisfies the numerical upper bound,
-including after an arbitrary finite output factor is retained.
+Embedding the final permutation state puts it in the same database register as the final
+compressed state. The resulting vectors witness the bound on purification distance for
+any choice of finite output factor.
 -/
 
 noncomputable section
@@ -19,7 +19,7 @@ attribute [local irreducible] PolarEmbedding.candidate
 
 variable {N w : ℕ}
 
-/-- The actual next-query discrepancy at every admissible exact prefix. -/
+/-- The next-query discrepancy at every admissible exact prefix. -/
 theorem local_error_le_four_div_sqrt (encode : BasisLookup.Encoding N w)
     (hN : 0 < N) (q : ℕ) (hq : 4 * q ≤ N)
     (a : ConcreteExperiment.Algorithm N w) (ha : a.queries ≤ q)
@@ -37,8 +37,8 @@ theorem local_error_le_four_div_sqrt (encode : BasisLookup.Encoding N w)
     convert he using 1
     ring
 
-/-- The actual polar-transported and compressed final vectors satisfy the
-manuscript bound before taking an infimum over purifications. -/
+/-- The embedded and compressed final vectors witness the distance bound before
+minimizing over purifications. -/
 theorem vector_error_le_four_mul_div_sqrt (encode : BasisLookup.Encoding N w)
     (hN : 0 < N) (q : ℕ) (hq : 4 * q ≤ N)
     (a : ConcreteExperiment.Algorithm N w) (ha : a.queries ≤ q) :

@@ -2,12 +2,10 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Tactic.Module
 
 /-!
-# Swapping orthogonal equal-norm vectors
+# Swapping orthogonal vectors of equal norm
 
-The reflection in the orthogonal complement of `e - u` is an actual complex
-linear isometry equivalence. For an orthogonal equal-norm pair it exchanges the
-pair and fixes every vector orthogonal to both. This provides the elementary
-block operator used by permutation compression `pC`.
+Reflection in the hyperplane perpendicular to `e - u` exchanges the vectors and fixes their
+common orthogonal complement. This is the swap used in each compression block.
 -/
 
 noncomputable section
@@ -16,8 +14,7 @@ namespace QuantumOracle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- Reflection in the hyperplane perpendicular to `e - u`.
-No unproved isometry hypothesis is part of this definition. -/
+/-- Reflection in the hyperplane perpendicular to `e - u` . -/
 def orthonormalSwap (e u : E) : E ≃ₗᵢ[ℂ] E :=
   (ℂ ∙ (e - u))ᗮ.reflection
 
@@ -50,7 +47,7 @@ theorem orthonormalSwap_add (e u : E) (hnorm : ‖e‖ = ‖u‖)
   simp [inner_sub_right, inner_add_left, horth, hue, inner_self_eq_norm_sq_to_K,
     hnorm]
 
-/-- The first member of the orthogonal equal-norm pair maps to the second. -/
+/-- The reflection sends the first vector to the second. -/
 theorem orthonormalSwap_left (e u : E) (hnorm : ‖e‖ = ‖u‖)
     (horth : inner ℂ e u = 0) : orthonormalSwap e u e = u := by
   have hsum := orthonormalSwap_add e u hnorm horth
@@ -67,7 +64,7 @@ theorem orthonormalSwap_left (e u : E) (hnorm : ‖e‖ = ‖u‖)
   exact (smul_right_injective E (by norm_num : (2 : ℂ) ≠ 0)) (by
     simpa only [two_smul] using heq)
 
-/-- The second member maps back to the first. -/
+/-- The reflection sends the second vector to the first. -/
 theorem orthonormalSwap_right (e u : E) (hnorm : ‖e‖ = ‖u‖)
     (horth : inner ℂ e u = 0) : orthonormalSwap e u u = e := by
   calc
@@ -76,7 +73,7 @@ theorem orthonormalSwap_right (e u : E) (hnorm : ‖e‖ = ‖u‖)
       congrArg (orthonormalSwap e u) (orthonormalSwap_left e u hnorm horth).symm
     _ = e := orthonormalSwap_involutive e u e
 
-/-- The explicit conditioning formula for an orthonormal pair. -/
+/-- The coordinate formula for reflection when the two vectors are orthonormal. -/
 theorem orthonormalSwap_apply (e u v : E) (he : ‖e‖ = 1) (hu : ‖u‖ = 1)
     (horth : inner ℂ e u = 0) :
     orthonormalSwap e u v = v + (inner ℂ e v - inner ℂ u v) • (u - e) := by

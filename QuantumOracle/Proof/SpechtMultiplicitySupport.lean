@@ -3,11 +3,11 @@ import QuantumOracle.Proof.SpechtTrivialMultiplicity
 import QuantumOracle.Proof.SpechtLayers
 
 /-!
-# First-row support of the actual tuple multiplicities
+# First-row support of tuple multiplicities
 
-One-corner branching can only shorten rows. Together with the actual
-degree-zero invariant calculation, this forces the actual multiplicity to
-vanish when the first row is shorter than the unrevealed permutation degree.
+Removing a corner can only shorten a row. The branching recurrence and the degree-zero
+multiplicity force the multiplicity to vanish when the first row has fewer than `N - t`
+boxes.
 -/
 
 noncomputable section
@@ -17,8 +17,8 @@ namespace QuantumOracle.SpechtMultiplicitySupport
 open PermutationExtensions SpechtFoundation SpechtMultiplicity SpechtBranchingPaths
 open scoped BigOperators Classical
 
-/-- On a valid database level the actual Gram scalar vanishes exactly when
-the actual tuple-intertwiner space has dimension zero. -/
+/-- On a valid database level the Gram scalar vanishes exactly when the
+tuple-intertwiner space has dimension zero. -/
 theorem eigenvalue_eq_zero_iff_tupleMultiplicity_eq_zero (N t : ℕ) (ht : t ≤ N)
     (la : Nat.Partition N) :
     SpechtCharacter.eigenvalue N t la = 0 ↔ tupleMultiplicity N t la = 0 := by
@@ -28,7 +28,7 @@ theorem eigenvalue_eq_zero_iff_tupleMultiplicity_eq_zero (N t : ℕ) (ht : t ≤
   rw [eigenvalue_eq_choose_mul_multiplicity N t ht la]
   simp only [div_eq_zero_iff, hd, or_false, mul_eq_zero, hc, false_or, Nat.cast_eq_zero]
 
-/-- Nonvanishing of the actual multiplicity propagates up the valid filtration. -/
+/-- Nonvanishing of the multiplicity propagates up the valid filtration. -/
 theorem tupleMultiplicity_ne_zero_mono {N s t : ℕ} (la : Nat.Partition N)
     (hst : s ≤ t) (ht : t ≤ N) (hs : tupleMultiplicity N s la ≠ 0) :
     tupleMultiplicity N t la ≠ 0 := by
@@ -45,7 +45,7 @@ theorem rowLen_le_of_mem_removeCorners {N : ℕ} (la : Nat.Partition N)
   (RepresentationTheory.Auxiliary.PartitionPermutationRelations.YoungDiagram.le_iff_row_len_le.mp
     ((mem_removeCorners la mu).mp hla)) i
 
-/-- The actual tuple multiplicity vanishes below the first-row threshold. -/
+/-- The tuple multiplicity vanishes below the first-row threshold. -/
 theorem tupleMultiplicity_eq_zero_of_rowLen_lt (N t : ℕ) (ht : t ≤ N)
     (la : Nat.Partition N) (hrow : (diagram la).rowLen 0 < N - t) :
     tupleMultiplicity N t la = 0 := by
@@ -64,7 +64,7 @@ theorem tupleMultiplicity_eq_zero_of_rowLen_lt (N t : ℕ) (ht : t ≤ N)
       have hr := rowLen_le_of_mem_removeCorners mu la hmu 0
       omega
 
-/-- Consequently the actual finite-character Gram eigenvalue is zero. -/
+/-- Below the first-row threshold the Gram eigenvalue vanishes. -/
 theorem eigenvalue_eq_zero_of_rowLen_lt (N t : ℕ) (ht : t ≤ N)
     (la : Nat.Partition N) (hrow : (diagram la).rowLen 0 < N - t) :
     SpechtCharacter.eigenvalue N t la = 0 := by
@@ -72,7 +72,7 @@ theorem eigenvalue_eq_zero_of_rowLen_lt (N t : ℕ) (ht : t ≤ N)
     tupleMultiplicity_eq_zero_of_rowLen_lt N t ht la hrow]
   simp
 
-/-- The original Gram operator annihilates every vector of this actual Specht ideal. -/
+/-- The original Gram operator annihilates every vector of this Specht ideal. -/
 theorem gram_eq_zero_of_rowLen_lt (N t : ℕ) (ht : t ≤ N)
     (la : Nat.Partition N) (hrow : (diagram la).rowLen 0 < N - t)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ SpechtGram.space N la) :

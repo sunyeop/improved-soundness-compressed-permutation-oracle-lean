@@ -1,7 +1,10 @@
 import QuantumOracle.Model.CompressedQuery
 
-/-! Involutions of the actual compressed queries, proved through their operator
-equations while keeping the finite coordinate transports opaque. -/
+/-!
+# Involutions of the compressed query operators
+
+The ordinary and marked compressed queries are involutions in either direction.
+-/
 
 noncomputable section
 

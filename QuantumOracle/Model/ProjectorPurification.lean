@@ -2,12 +2,10 @@ import QuantumOracle.Model.FiniteDensity
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
-# Actual output projections and finite purification distance
+# Output projections and purification distance
 
-An output Hilbert orthogonal projection acts independently at each ancilla
-coordinate. Its norm is contractive, and its projected norm is determined by
-the actual output reduction. Thus differences of projected norms are bounded
-by the infimum over all actual common finite purifications.
+The norm after an output projection depends only on the reduced output state. The difference
+of two such norms is bounded by the purification distance.
 -/
 
 noncomputable section
@@ -19,11 +17,11 @@ open scoped BigOperators InnerProductSpace
 
 variable {d n m : ℕ}
 
-/-- The actual output vector at one fixed ancilla coordinate. -/
+/-- The output vector at a fixed ancilla coordinate. -/
 def column (ψ : PureState d n) (a : Fin n) : EuclideanSpace ℂ (Fin d) :=
   WithLp.toLp 2 (fun i => ψ (i, a))
 
-/-- Lift the output's Hilbert orthogonal projection to the actual joint vector. -/
+/-- Apply the orthogonal projection to the output factor of the joint vector. -/
 def project (P : Submodule ℂ (EuclideanSpace ℂ (Fin d))) :
     PureState d n →ₗ[ℂ] PureState d n :=
   onWorkspace (Fin n) P.starProjection.toLinearMap
@@ -62,8 +60,8 @@ theorem abs_project_norm_sub_le_norm (P : Submodule ℂ (EuclideanSpace ℂ (Fin
     (ψ φ : PureState d n) : |‖project P ψ‖ - ‖project P φ‖| ≤ ‖ψ - φ‖ :=
   (abs_norm_sub_norm_le (project P ψ) (project P φ)).trans (norm_project_sub_le P ψ φ)
 
-/-- Any fixed output linear operation has the same resulting norm on two
-vectors with the same actual reduced state, even with different ancillas. -/
+/-- After a fixed linear map acts on the output, joint vectors with the same reduced state have
+the same norm. -/
 theorem norm_onWorkspace_eq_of_reduced_eq
     (U : EuclideanSpace ℂ (Fin d) →ₗ[ℂ] EuclideanSpace ℂ (Fin d))
     {ψ : PureState d n} {φ : PureState d m} (h : reducedState ψ = reducedState φ) :
@@ -78,13 +76,14 @@ theorem norm_onWorkspace_eq_of_reduced_eq
   simp only [slice_onWorkspace, sum_inner, inner_sum, inner_smul_left, inner_smul_right]
   simp_rw [← HiddenIsometry.reduced_eq_inner, hg]
 
-/-- The actual projected norm depends only on the actual output reduction. -/
+/-- The norm after projection depends only on the reduced output state. -/
 theorem norm_project_eq_of_reduced_eq (P : Submodule ℂ (EuclideanSpace ℂ (Fin d)))
     {ψ : PureState d n} {φ : PureState d m} (h : reducedState ψ = reducedState φ) :
     ‖project P ψ‖ = ‖project P φ‖ :=
   norm_onWorkspace_eq_of_reduced_eq P.starProjection.toLinearMap h
 
-/-- The projected-norm discrepancy is bounded by every actual witness distance. -/
+/-- For each common purification, the distance between the two vectors bounds the difference of
+the projected norms. -/
 theorem abs_project_norm_sub_le_witness (P : Submodule ℂ (EuclideanSpace ℂ (Fin d)))
     {ρ σ : ReducedState d} (p q : CommonPurification ρ σ) :
     |‖project P p.exactVector‖ - ‖project P p.compressedVector‖| ≤ q.distance := by
@@ -92,8 +91,8 @@ theorem abs_project_norm_sub_le_witness (P : Submodule ℂ (EuclideanSpace ℂ (
     norm_project_eq_of_reduced_eq P (p.compressed_reduction.trans q.compressed_reduction.symm)]
   exact abs_project_norm_sub_le_norm P q.exactVector q.compressedVector
 
-/-- Taking the infimum over all finite common purifications preserves the
-projector estimate; no minimizing witness or attainment assumption is needed. -/
+/-- Taking the infimum over common purifications bounds the difference of the projected norms by
+the purification distance. -/
 theorem abs_project_norm_sub_le_purificationDistance
     (P : Submodule ℂ (EuclideanSpace ℂ (Fin d)))
     {ρ σ : ReducedState d} (p : CommonPurification ρ σ) :
@@ -102,8 +101,8 @@ theorem abs_project_norm_sub_le_purificationDistance
   rintro _ ⟨q, rfl⟩
   exact abs_project_norm_sub_le_witness P p q
 
-/-- Reference vectors with the prescribed reductions obey the same bound,
-regardless of whether they share an ancilla or realize the infimum. -/
+/-- The bound holds for reference vectors with the prescribed reductions, including vectors with
+different ancillas. -/
 theorem abs_project_norm_sub_le_purificationDistance_of_reduced_eq
     (P : Submodule ℂ (EuclideanSpace ℂ (Fin d)))
     {ρ σ : ReducedState d} (p : CommonPurification ρ σ)

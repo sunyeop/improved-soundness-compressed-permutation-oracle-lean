@@ -3,11 +3,10 @@ import QuantumOracle.Proof.SpechtHookBridge
 import RepresentationTheory.SymmetricGroup.PartitionSubspaceAuxiliary
 
 /-!
-# The actual zero-tuple multiplicity
+# The zero-tuple multiplicity
 
-The actual one-row Specht ideal has dimension one and trivial permutation
-action. Character orthogonality therefore evaluates the actual intertwiner
-dimension at degree zero. The empty partition and trivial group are included.
+The one-row Specht ideal is one-dimensional and has trivial permutation action.
+Character orthogonality thus gives the intertwiner dimension at degree zero.
 -/
 
 noncomputable section
@@ -25,7 +24,7 @@ theorem indiscrete_eq_positivePartition (N : ℕ) (hN : 0 < N) :
   apply Nat.Partition.ext
   exact Nat.Partition.indiscrete_parts hN.ne'
 
-/-- The actual permutation action on the one-row Specht ideal is the identity. -/
+/-- The permutation action on the one-row Specht ideal is the identity. -/
 theorem action_indiscrete_eq_id (N : ℕ) (hN : 0 < N) (π : Perm N) :
     action N (Nat.Partition.indiscrete N) π = LinearMap.id := by
   rw [indiscrete_eq_positivePartition N hN]
@@ -45,7 +44,7 @@ theorem dimension_zero (la : Nat.Partition 0) : Module.finrank ℂ (specht 0 la)
   have h := dimension_mul_hookProduct 0 la
   simpa only [hookProduct_eq_prod, hc, Finset.prod_empty, mul_one, Nat.factorial_zero] using h
 
-/-- The trace character of the actual one-row action is identically one. -/
+/-- The trace character of the one-row action is identically one. -/
 theorem character_indiscrete (N : ℕ) (π : Perm N) :
     character N (Nat.Partition.indiscrete N) π = 1 := by
   by_cases hN : 0 < N
@@ -59,7 +58,7 @@ theorem character_indiscrete (N : ℕ) (π : Perm N) :
       (representation 0 (Nat.Partition.indiscrete 0) 1) = 1
     rw [map_one, LinearMap.trace_one, dimension_zero, Nat.cast_one]
 
-/-- Degree-zero multiplicity is computed from the actual character pairing. -/
+/-- Degree-zero multiplicity is computed from the character pairing. -/
 theorem tupleMultiplicity_zero_eq_indiscrete (N : ℕ) (la : Nat.Partition N) :
     tupleMultiplicity N 0 la = if la = Nat.Partition.indiscrete N then 1 else 0 := by
   have hm := tupleMultiplicity_eq_character_average N 0 la
@@ -91,7 +90,7 @@ theorem indiscrete_rowLen_zero (N : ℕ) :
       exact Finset.card_eq_zero.mp (SpechtHookBridge.diagram_card _)]
     simp [YoungDiagram.rowLen]
 
-/-- The geometric one-row condition agrees with the actual indiscrete partition. -/
+/-- A one-row diagram is the diagram of the indiscrete partition. -/
 theorem rowLen_zero_eq_iff_indiscrete (N : ℕ) (la : Nat.Partition N) :
     (diagram la).rowLen 0 = N ↔ la = Nat.Partition.indiscrete N := by
   constructor
@@ -130,7 +129,7 @@ theorem rowLen_zero_eq_iff_indiscrete (N : ℕ) (la : Nat.Partition N) :
   · rintro rfl
     exact indiscrete_rowLen_zero N
 
-/-- The actual zero-tuple intertwiner dimension is one exactly for a single row. -/
+/-- The zero-tuple intertwiner dimension is one exactly for a single row. -/
 theorem tupleMultiplicity_zero_eq_indicator (N : ℕ) (la : Nat.Partition N) :
     tupleMultiplicity N 0 la = if (diagram la).rowLen 0 = N then 1 else 0 := by
   rw [tupleMultiplicity_zero_eq_indiscrete]

@@ -1,11 +1,10 @@
 import QuantumOracle.Model.MatrixPolar
 
 /-!
-# Actual polar normalization on a positive Gram eigenspace
+# Polar normalization on a positive Gram eigenspace
 
-These generic identities assume an explicitly stated eigenvector relation for
-the actual Gram matrix. They do not identify its eigenvalues with any
-representation-theoretic formula or prove a query-error estimate.
+On a Gram eigenvector with positive eigenvalue, the inverse square root of the Gram
+matrix acts by the inverse square root of that eigenvalue.
 -/
 
 noncomputable section
@@ -17,8 +16,8 @@ open scoped MatrixOrder ComplexOrder
 
 variable {R C : Type*} [Fintype R] [Fintype C] [DecidableEq C]
 
-/-- The actual positive square root acts by the positive scalar square root on
-an explicitly given positive Gram eigenvector. -/
+/-- On a Gram eigenvector of positive eigenvalue, the positive square root acts by the
+square root of that eigenvalue. -/
 theorem gramSqrt_mulVec_of_eigenvector (A : Matrix R C ℂ) (v : C → ℂ)
     (μ : ℝ) (hμ : 0 < μ) (hv : (Aᴴ * A) *ᵥ v = (μ : ℂ) • v) :
     MatrixPolar.gramSqrt A *ᵥ v = (Real.sqrt μ : ℂ) • v := by
@@ -52,8 +51,8 @@ theorem inverse_gramSqrt_mulVec_of_eigenvector (A : Matrix R C ℂ)
   have h' := congrArg (fun z : C → ℂ => (Real.sqrt μ : ℂ)⁻¹ • z) h
   simpa only [smul_smul, inv_mul_cancel₀ hsqrt, one_smul, Complex.ofReal_inv] using h'.symm
 
-/-- On a known positive Gram eigenspace, actual polar normalization is the
-original matrix multiplied by the reciprocal square root of its eigenvalue. -/
+/-- On a positive Gram eigenspace, dividing the matrix by the square root of the
+eigenvalue gives its polar normalization. -/
 theorem normalize_mulVec_of_eigenvector (A : Matrix R C ℂ)
     (hA : Function.Injective A.mulVec) (v : C → ℂ)
     (μ : ℝ) (hμ : 0 < μ) (hv : (Aᴴ * A) *ᵥ v = (μ : ℂ) • v) :
@@ -63,8 +62,7 @@ theorem normalize_mulVec_of_eigenvector (A : Matrix R C ℂ)
 
 variable [DecidableEq R]
 
-/-- The same identity for the bundled Euclidean isometry. The hypothesis is
-the eigenvector equation for the actual Euclidean Gram operator. -/
+/-- The same identity for the Euclidean isometry associated with the normalized matrix. -/
 theorem isometry_apply_of_gram_eigenvector (A : Matrix R C ℂ)
     (hA : Function.Injective A.mulVec) (v : EuclideanSpace ℂ C)
     (μ : ℝ) (hμ : 0 < μ)

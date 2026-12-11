@@ -1,12 +1,11 @@
 import QuantumOracle.Model.ExactExecution
 
 /-!
-# The finite pure/unitary algorithm model
+# Finite unitary query algorithms
 
-An algorithm supplies a finite private-register dimension, normalized initial
-workspace vector, ordinary/marked schedule, workspace unitaries, and a query
-count. It supplies no oracle states, purifications, local errors, or bounds.
-The exact and compressed experiments will execute this same record.
+The same algorithm runs against the exact and compressed oracles. Its data specify the
+private workspace, normalized initial state, workspace unitaries, query count, and schedule
+of ordinary and marked queries.
 -/
 
 noncomputable section
@@ -15,7 +14,7 @@ namespace QuantumOracle.ConcreteExperiment
 
 open ExactCoherentQuery ExactExecution
 
-/-- Finite algorithms in the implemented pure/unitary query model. -/
+/-- An algorithm in the finite unitary query model. -/
 structure Algorithm (N w : ℕ) where
   auxDim : ℕ
   queries : ℕ
@@ -28,7 +27,7 @@ structure Algorithm (N w : ℕ) where
 abbrev Algorithm.Workspace {N w : ℕ} (a : Algorithm N w) :=
   ExactExecution.Workspace (Fin a.auxDim) N w
 
-/-- A concrete oracle-independent initial basis state for a zero-query algorithm. -/
+/-- An oracle-independent initial basis state for a zero-query algorithm. -/
 def zeroWorkspaceKet {N w : ℕ} (x : Fin N) :
     EuclideanSpace ℂ (ExactExecution.Workspace (Fin 1) N w) := by
   classical
@@ -52,7 +51,7 @@ def zeroAlgorithm {N w : ℕ} (x : Fin N) : Algorithm N w where
 @[simp] theorem zeroAlgorithm_queries {N w : ℕ} (x : Fin N) :
     (zeroAlgorithm (w := w) x).queries = 0 := rfl
 
-/-- The admissible query-bounded class is nonempty for every positive domain size. -/
+/-- For a positive domain size there is an algorithm using no queries. -/
 theorem exists_algorithm_le {N w : ℕ} (hN : 0 < N) (q : ℕ) :
     ∃ a : Algorithm N w, a.queries ≤ q :=
   ⟨zeroAlgorithm ⟨0, hN⟩, Nat.zero_le q⟩

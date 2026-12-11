@@ -3,11 +3,10 @@ import QuantumOracle.Model.Query
 import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!
-# Actual residual permutations after fixing one answer
+# Permutations with a prescribed answer
 
-Removing input x and output y uses their increasing `Fin.succAbove` labelings.
-The resulting bijections identify the genuine answer fiber with permutations
-of the remaining N labels, including the boundary N = 0.
+The increasing `Fin.succAbove` labelings omit input `x` and output `y`. They identify
+permutations sending `x` to `y` with permutations of the remaining `N` labels.
 -/
 
 noncomputable section
@@ -18,7 +17,7 @@ open PermutationExtensions
 
 variable {N : ℕ}
 
-/-- A residual permutation extended by the actual edge x ↦ y. -/
+/-- A residual permutation extended by the edge x ↦ y. -/
 def insert (x y : Fin (N + 1)) (σ : Perm N) : Perm (N + 1) :=
   (finSuccEquiv' x).trans (σ.optionCongr.trans (finSuccEquiv' y).symm)
 
@@ -30,17 +29,17 @@ def insert (x y : Fin (N + 1)) (σ : Perm N) : Perm (N + 1) :=
     insert x y σ (x.succAbove a) = y.succAbove (σ a) := by
   simp [insert]
 
-/-- The genuine permutations answering y at x. -/
+/-- Permutations sending `x` to `y`. -/
 abbrev Fiber (x y : Fin (N + 1)) := {π : Perm (N + 1) // π x = y}
 
-/-- Restriction of an actual fiber permutation to the complementary label sets. -/
+/-- Restriction of a fiber permutation to the complementary label sets. -/
 def complement (x y : Fin (N + 1)) (π : Fiber x y) :
     {a : Fin (N + 1) // a ≠ x} ≃ {b : Fin (N + 1) // b ≠ y} :=
   π.val.subtypeEquiv (fun a => by
     have h : a ≠ x ↔ π.val a ≠ π.val x := π.val.injective.ne_iff.symm
     simpa only [π.property] using h)
 
-/-- Remove the fixed input and output, using the actual increasing residual labels. -/
+/-- Remove the fixed input and output, using the increasing residual labels. -/
 def remove (x y : Fin (N + 1)) (π : Fiber x y) : Perm N :=
   (finSuccAboveEquiv x).trans ((complement x y π).trans (finSuccAboveEquiv y).symm)
 
@@ -67,7 +66,7 @@ theorem remove_succAbove (x y : Fin (N + 1)) (π : Fiber x y) (a : Fin N) :
   apply Fin.succAbove_right_injective (p := y)
   rw [remove_succAbove, insert_succAbove]
 
-/-- Residual permutations are exactly the concrete answer fiber. -/
+/-- A bijection from residual permutations to the permutations sending `x` to `y`. -/
 def fiberEquiv (x y : Fin (N + 1)) : Perm N ≃ Fiber x y where
   toFun σ := ⟨insert x y σ, insert_at x y σ⟩
   invFun := remove x y
@@ -85,7 +84,7 @@ theorem insert_injective (x y : Fin (N + 1)) : Function.Injective (insert x y) :
   apply (fiberEquiv x y).injective
   exact Subtype.ext h
 
-/-- Split every actual permutation into its answer and its residual permutation. -/
+/-- Split every permutation into its answer and its residual permutation. -/
 def answerEquiv (x : Fin (N + 1)) : Perm (N + 1) ≃ Σ _ : Fin (N + 1), Perm N :=
   (Equiv.sigmaFiberEquiv (fun π : Perm (N + 1) => π x)).symm.trans
     (Equiv.sigmaCongrRight (fun y => (fiberEquiv x y).symm))
@@ -102,7 +101,7 @@ def answerEquiv (x : Fin (N + 1)) : Perm (N + 1) ≃ Σ _ : Fin (N + 1), Perm N 
   simp only [insert, Equiv.optionCongr_symm]
   rfl
 
-/-- Genuine isometric splitting of the exact hidden register into answer sectors. -/
+/-- An isometry splitting the permutation register into answer subspaces. -/
 def splitIsometry (x : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm (N + 1)) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Σ _ : Fin (N + 1), Perm N) :=
@@ -117,7 +116,7 @@ def splitIsometry (x : Fin (N + 1)) :
       EuclideanSpace.single (answerEquiv x π) z :=
   Query.linearLift_single (answerEquiv x) π z
 
-/-- Product-form coordinates for the actual answer and residual permutation. -/
+/-- Product-form coordinates for the answer and residual permutation. -/
 def answerProductEquiv (x : Fin (N + 1)) :
     Perm (N + 1) ≃ Fin (N + 1) × Perm N :=
   (answerEquiv x).trans (Equiv.sigmaEquivProd _ _)
@@ -128,7 +127,7 @@ def answerProductEquiv (x : Fin (N + 1)) :
 @[simp] theorem answerProductEquiv_symm_apply (x y : Fin (N + 1)) (σ : Perm N) :
     (answerProductEquiv x).symm (y, σ) = insert x y σ := rfl
 
-/-- Actual exact-register reindexing into answer × residual-permutation coordinates. -/
+/-- Reindex the permutation basis by the answer and the residual permutation. -/
 def reindex (x : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm (N + 1)) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Fin (N + 1) × Perm N) :=

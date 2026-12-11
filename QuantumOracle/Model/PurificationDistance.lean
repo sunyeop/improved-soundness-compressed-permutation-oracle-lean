@@ -4,12 +4,11 @@ import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Tactic.NormNum
 
 /-!
-Finite-dimensional semantics for Section 2.4, eq:dist-definition.
+# Purification distance of finite output states
 
-The arguments are final reduced matrices supplied by an experiment family.
-The infimum ranges over every finite common ancilla dimension and all normalized
-vectors with the prescribed reductions. No equivalence with the range of
-arbitrary Hilbert-space purifications is asserted.
+The purification distance is the infimum of the distances between normalized purifications on
+a common finite ancilla. The operational distance takes the supremum over algorithms using at
+most q queries.
 -/
 
 noncomputable section
@@ -23,8 +22,8 @@ abbrev ReducedState (d : ℕ) := Matrix (Fin d) (Fin d) ℂ
 def reducedState {d n : ℕ} (ψ : PureState d n) : ReducedState d :=
   fun i j => ∑ a : Fin n, ψ (i, a) * star (ψ (j, a))
 
-/-- An actual pair of normalized purifications of the given reduced states.
-The common ambient space is part of the witness. -/
+/-- A pair of normalized purifications of the specified reduced states on a common finite
+ancilla. -/
 structure CommonPurification {d : ℕ} (ρ σ : ReducedState d) where
   ancillaDim : ℕ
   exactVector : PureState d ancillaDim
@@ -47,7 +46,7 @@ theorem CommonPurification.distance_le_two {d : ℕ} {ρ σ : ReducedState d}
     p.distance ≤ ‖p.exactVector‖ + ‖p.compressedVector‖ := norm_sub_le _ _
     _ = 2 := by rw [p.exact_normalized, p.compressed_normalized]; norm_num
 
-/-- The infimum is over purifications, and is independent of any proposed bound. -/
+/-- The infimum of the distances between common purifications. -/
 def purificationDistance {d : ℕ} (ρ σ : ReducedState d) : ℝ :=
   sInf (Set.range (CommonPurification.distance (ρ := ρ) (σ := σ)))
 
@@ -68,8 +67,7 @@ theorem purificationDistance_nonneg {d : ℕ} {ρ σ : ReducedState d}
   rintro _ ⟨p', rfl⟩
   exact p'.distance_nonneg
 
-/-- An interface for a family of final reduced states and query counts.
-`ConcreteExperiment.family` instantiates it with algorithms and oracle runs. -/
+/-- A family of algorithms with a query count and two final reduced states for each algorithm. -/
 structure ExperimentFamily (Algorithm : Type*) where
   queries : Algorithm → ℕ
   workspaceDim : Algorithm → ℕ
@@ -77,14 +75,14 @@ structure ExperimentFamily (Algorithm : Type*) where
   compressedFinal : (a : Algorithm) → ReducedState (workspaceDim a)
   hasPurifications : ∀ a, Nonempty (CommonPurification (exactFinal a) (compressedFinal a))
 
-/-- Section 2.4's supremum/infimum construction for a supplied experiment family.
-No soundness upper bound appears in this definition. -/
+/-- The supremum of the purification distance over admissible algorithms with the specified query
+limit. -/
 def ExperimentFamily.Dist {Algorithm : Type*} (F : ExperimentFamily Algorithm) (q : ℕ) : ℝ :=
   sSup {r : ℝ | ∃ a, F.queries a ≤ q ∧
     r = purificationDistance (F.exactFinal a) (F.compressedFinal a)}
 
-/-- The final supremum/infimum step, conditional on honest witnesses for every
-admissible algorithm. Nonemptiness is explicit to avoid empty real suprema. -/
+/-- If each admissible algorithm has a common purification of distance at most R, then the
+supremum is at most R whenever the family is nonempty. -/
 theorem ExperimentFamily.dist_le_of_witnesses {Algorithm : Type*}
     (F : ExperimentFamily Algorithm) (q : ℕ) (R : ℝ)
     (hne : ∃ a, F.queries a ≤ q)

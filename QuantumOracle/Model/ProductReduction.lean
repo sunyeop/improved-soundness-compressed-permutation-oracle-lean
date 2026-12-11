@@ -1,6 +1,8 @@
 import QuantumOracle.Model.HiddenIsometry
 
-/-! Actual product initializations and their observable reductions. -/
+/-!
+# Reduced states of product initializations
+-/
 
 noncomputable section
 

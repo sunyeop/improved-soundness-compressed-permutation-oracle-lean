@@ -4,12 +4,11 @@ import QuantumOracle.Model.HiddenIsometry
 import QuantumOracle.Model.BlockSupport
 
 /-!
-# Actual exact executions inside the physical database register
+# Embedding a permutation-oracle execution
 
-The constructed positive polar isometry is applied to every oracle slice of the
-actual exact execution, retaining arbitrary private memory and coherent query
-arguments. Its physical database support follows from the proved exact knowledge
-growth and the proved degree preservation of the actual normalized map.
+The polar isometry acts on the permutation register and leaves the private memory and
+query registers in place. Since it preserves harmonic degree as database size, the
+knowledge bound for each exact prefix also bounds the sizes of its databases.
 -/
 
 noncomputable section
@@ -18,7 +17,7 @@ namespace QuantumOracle.EmbeddedExecution
 
 open PermutationExtensions HiddenIsometry
 
-/-- Knowledge support of an actual joint state becomes physical database-size support. -/
+/-- A knowledge bound on a joint state gives a database-size bound after embedding. -/
 theorem supported_onOracle {N t : ℕ} {A : Type*} [Fintype A]
     {ψ : EuclideanSpace ℂ (A × Perm N)}
     (hψ : WorkspaceKnowledge.Supported (KnowledgeSpace.K N t) ψ) :
@@ -37,7 +36,7 @@ variable (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
   EuclideanSpace ℂ (Workspace Aux N w))
 variable (φ : EuclideanSpace ℂ (Workspace Aux N w))
 
-/-- A genuine exact prefix, embedded using the concrete positive polar isometry. -/
+/-- An exact prefix embedded by the polar isometry. -/
 def run (q : ℕ) : BlockSupport.State (Workspace Aux N w) N :=
   onOracle (Workspace Aux N w) (PolarEmbedding.candidate N)
     (ExactExecution.run encode marked gates φ q)
@@ -49,7 +48,8 @@ theorem run_normalized (hφ : ‖φ‖ = 1) (q : ℕ) :
     ‖run encode marked gates φ q‖ = 1 := by
   rw [run_norm, hφ]
 
-/-- Arbitrary coherent exact prefixes occupy only database sizes at most min(q,N). -/
+/-- After `q` queries, the embedded state is supported on database sizes at most `min q
+N`. -/
 theorem run_supported_min (q : ℕ) :
     BlockSupport.Supported (min q N) (run encode marked gates φ q) :=
   supported_onOracle (ExactExecution.run_supported encode marked gates φ q)
@@ -58,13 +58,13 @@ theorem run_supported (q : ℕ) :
     BlockSupport.Supported q (run encode marked gates φ q) :=
   BlockSupport.supported_mono (Nat.min_le_left _ _) (run_supported_min encode marked gates φ q)
 
-/-- Embedding leaves the actual workspace density matrix unchanged. -/
+/-- Embedding leaves the workspace density matrix unchanged. -/
 theorem reduced_run (q : ℕ) :
     reduced (run encode marked gates φ q) =
       reduced (ExactExecution.run encode marked gates φ q) :=
   reduced_onOracle (PolarEmbedding.candidate N) _
 
-/-- The next actual coherent exact query, before the following workspace gate. -/
+/-- The next coherent exact query, before the following workspace gate. -/
 def afterQuery (q : ℕ) : BlockSupport.State (Workspace Aux N w) N :=
   onOracle (Workspace Aux N w) (PolarEmbedding.candidate N)
     (ExactQueryGrowth.liftedQuery Aux encode (marked q)
@@ -80,7 +80,7 @@ theorem afterQuery_normalized (hφ : ‖φ‖ = 1) (q : ℕ) :
     ‖afterQuery encode marked gates φ q‖ = 1 := by
   rw [afterQuery_norm, hφ]
 
-/-- The next actual query grows the embedded exact-prefix degree by at most one. -/
+/-- The next query grows the embedded exact-prefix degree by at most one. -/
 theorem afterQuery_supported_min (q : ℕ) :
     BlockSupport.Supported (min (q + 1) N) (afterQuery encode marked gates φ q) := by
   apply supported_onOracle

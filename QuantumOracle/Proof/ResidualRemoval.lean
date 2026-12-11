@@ -1,19 +1,18 @@
 import QuantumOracle.Proof.ResidualDatabase
 
 /-!
-# Actual residual removal of a prescribed edge
+# Removing a prescribed pair from a database
 
-The residual database pulls the actual graph back along the two `succAbove`
-coordinate inclusions. If the removed edge is present, insertion and removal
-are inverse and the database size decreases by exactly one.
+Pulling back the database along the two `succAbove` inclusions removes the prescribed
+pair. When the pair is present, removal inverts insertion and decreases the size by one.
 -/
 
 namespace QuantumOracle.ResidualRemoval
 
 variable {N : ℕ}
 
-/-- Remove the selected input and output from an actual database graph. Edges
-incident to either omitted coordinate are excluded by the pullback. -/
+/-- Remove the selected input and output from a database graph. Edges incident to either
+omitted coordinate are excluded by the pullback. -/
 def remove (x y : Fin (N + 1)) (I : Database (N + 1)) : Database N where
   edges := Finset.univ.filter (fun e => (x.succAbove e.1, y.succAbove e.2) ∈ I.edges)
   functional := by
@@ -37,8 +36,8 @@ def remove (x y : Fin (N + 1)) (I : Database (N + 1)) : Database N where
   ext ⟨a, b⟩
   rw [mem_remove, ResidualDatabase.mem_insert_succAbove]
 
-/-- A database containing the prescribed edge is exactly the insertion of its
-actual residual pullback. -/
+/-- A database containing the prescribed edge is exactly the insertion of its residual
+pullback. -/
 theorem insert_remove (x y : Fin (N + 1)) (I : Database (N + 1))
     (hxy : (x, y) ∈ I.edges) : ResidualDatabase.insert x y (remove x y I) = I := by
   apply Database.ext
@@ -78,7 +77,8 @@ theorem size_remove_le (x y : Fin (N + 1)) (I : Database (N + 1)) :
     Database.size_eq_card_edges, Database.size_eq_card_edges]
   exact Finset.card_le_card (lift_remove_edges_subset x y I)
 
-/-- The joint insertion image is exactly the databases that define the selected input. -/
+/-- The image of joint insertion consists of the databases defined at the selected
+input. -/
 theorem mem_range_jointInsert_iff (x : Fin (N + 1)) (I : Database (N + 1)) :
     I ∈ Set.range (ResidualDatabase.jointInsert x) ↔ x ∈ I.domain := by
   constructor

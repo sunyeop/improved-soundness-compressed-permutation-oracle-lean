@@ -2,7 +2,12 @@ import QuantumOracle.Proof.JointSpectralDecomposition
 import QuantumOracle.Proof.SpechtRestrictionHomReverse
 import QuantumOracle.Proof.SpechtBranchingPaths
 
-/-! # Actual one-corner support of the residual spectral splitting -/
+/-!
+# Corner support of the residual Specht decomposition
+
+The residual projection of a full Specht component vanishes unless the residual diagram
+is obtained by removing a corner.
+-/
 
 noncomputable section
 
@@ -61,7 +66,7 @@ theorem component_map_eq_zero_of_not_mem {N : ℕ} (la : Nat.Partition (N + 1))
   ext j
   simp only [Finset.sum_apply, Pi.zero_apply, hz, Finset.sum_const_zero]
 
-/-- Project the actual restricted answer into the entire residual Specht block. -/
+/-- Project the restricted answer into the entire residual Specht block. -/
 def projectRestrict {N : ℕ} (x y : Fin (N + 1)) (mu : Nat.Partition N) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗ[ℂ] EuclideanSpace ℂ (Perm N) :=
   (SpechtIsotypic.space N mu).starProjection.toLinearMap.comp (ResidualAdjoint.restrict x y)
@@ -131,7 +136,7 @@ theorem projectRestrict_last_eq_zero_of_not_mem {N : ℕ} (x : Fin (N + 1))
   rw [LinearEquiv.symm_apply_apply] at he
   simpa only [map_zero] using he
 
-/-- Transport any actual answer to the last answer without changing residual labels. -/
+/-- Transport any answer to the last answer without changing residual labels. -/
 theorem restrict_move_answer {N : ℕ} (x y : Fin (N + 1))
     (h : EuclideanSpace ℂ (Perm (N + 1))) :
     ResidualAdjoint.restrict x (Fin.last N)
@@ -145,8 +150,8 @@ theorem restrict_move_answer {N : ℕ} (x y : Fin (N + 1))
   rw [ResidualAdjoint.restrict_apply, ResidualAdjoint.restrict_apply, ← hp]
   exact Query.linearLift_apply _ _ _
 
-/-- Off the corner relation, every actual answer restriction has zero projection
-onto the residual type. This includes all copies of the full Specht module. -/
+/-- The projection onto the residual Specht component vanishes unless its diagram is
+obtained from the full diagram by removing a corner. -/
 theorem projectRestrict_eq_zero_of_not_mem {N : ℕ} (x y : Fin (N + 1))
     (la : Nat.Partition (N + 1)) (mu : Nat.Partition N) (hm : mu ∉ removeCorners la)
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ SpechtIsotypic.space (N + 1) la) :
@@ -159,7 +164,8 @@ theorem projectRestrict_eq_zero_of_not_mem {N : ℕ} (x y : Fin (N + 1))
   rw [restrict_move_answer] at hz
   exact hz
 
-/-- An actual joint full/residual vector outside the corner relation is zero. -/
+/-- The joint projection is zero unless the residual diagram is a corner deletion of the
+full diagram. -/
 theorem joint_eq_zero_of_not_mem {N : ℕ} (x : Fin (N + 1))
     (label : JointSpectralDecomposition.Labels N) (hm : label.2 ∉ removeCorners label.1)
     {h : EuclideanSpace ℂ (Perm (N + 1))}
@@ -172,7 +178,7 @@ theorem joint_eq_zero_of_not_mem {N : ℕ} (x : Fin (N + 1))
   change (SpechtIsotypic.space N label.2).starProjection (ResidualAdjoint.restrict x y h) = 0 at hz
   rwa [(SpechtIsotypic.space N label.2).starProjection_eq_self_iff.mpr hr] at hz
 
-/-- Every nonzero actual joint component satisfies the genuine corner condition. -/
+/-- A nonzero joint component requires the residual diagram to be a corner deletion. -/
 theorem mem_removeCorners_of_joint_ne_zero {N : ℕ} (x : Fin (N + 1))
     (label : JointSpectralDecomposition.Labels N)
     {h : EuclideanSpace ℂ (Perm (N + 1))}

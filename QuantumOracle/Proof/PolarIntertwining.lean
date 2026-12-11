@@ -1,11 +1,11 @@
 import QuantumOracle.Model.MatrixPolar
 
 /-!
-# Intertwining preserved by positive polar normalization
+# Intertwining under positive polar normalization
 
-Self-adjoint intertwiners commute with the actual Gram matrix and its positive
-inverse square root. Consequently the concrete polar isometry preserves the
-intertwining relation, including the ranges and fixed spaces of projections.
+Self-adjoint intertwiners commute with the Gram matrix and its positive inverse square
+root. The polar isometry therefore preserves the intertwining relation, including on the
+ranges and fixed spaces of projections.
 -/
 
 noncomputable section
@@ -17,7 +17,7 @@ open scoped ComplexOrder
 
 variable {R C : Type*} [Fintype R] [Fintype C]
 
-/-- A self-adjoint intertwining relation makes the domain Gram matrix commute. -/
+/-- A self-adjoint input intertwiner commutes with the domain Gram matrix. -/
 theorem gram_commute_of_intertwines (A : Matrix R C ℂ)
     (P : Matrix C C ℂ) (Q : Matrix R R ℂ)
     (hP : P.IsHermitian) (hQ : Q.IsHermitian) (hAP : A * P = Q * A) :
@@ -35,7 +35,8 @@ theorem gram_commute_of_intertwines (A : Matrix R C ℂ)
 
 variable [DecidableEq C]
 
-/-- Every actual Gram commutation relation survives inverse square root. -/
+/-- An operator commuting with the Gram matrix also commutes with its inverse square
+root. -/
 theorem inverse_gramSqrt_commute (A : Matrix R C ℂ)
     (hA : Function.Injective A.mulVec) (P : Matrix C C ℂ)
     (hGram : Commute (Aᴴ * A) P) : Commute (MatrixPolar.gramSqrt A)⁻¹ P := by
@@ -108,8 +109,8 @@ theorem isometry_fixed (A : Matrix R C ℂ)
     (isometry_intertwines A hA P Q hP hQ hAP)
   simpa only [LinearMap.comp_apply, hv, LinearIsometry.coe_toLinearMap] using h.symm
 
-/-- The range of a self-adjoint input map is taken into the matching output
-range; this applies directly to orthogonal projectors. -/
+/-- The polar isometry maps the range of a self-adjoint input operator into the range of
+its output intertwiner. -/
 theorem isometry_maps_range (A : Matrix R C ℂ)
     (hA : Function.Injective A.mulVec) (P : Matrix C C ℂ) (Q : Matrix R R ℂ)
     (hP : P.IsHermitian) (hQ : Q.IsHermitian) (hAP : A * P = Q * A) :

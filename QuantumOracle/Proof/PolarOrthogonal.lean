@@ -1,11 +1,11 @@
 import QuantumOracle.Proof.PolarDegree
 
 /-!
-# Lower support bounds from actual knowledge orthogonality
+# Database sizes excluded by knowledge orthogonality
 
-An output coefficient of the constructed polar map depends only on the input
-projection of the same degree. Orthogonality to a valid knowledge level thus
-forces all coefficients at or below that level to vanish.
+A coefficient of the polar embedding depends only on the input projection of the
+corresponding degree. Orthogonality to a knowledge level thus forces the coefficients at
+or below that level to vanish.
 -/
 
 noncomputable section
@@ -26,7 +26,7 @@ theorem candidate_apply_projection (N : ℕ) (h : EuclideanSpace ℂ (Perm N))
     DatabaseDegree.project N I.size (PolarEmbedding.candidate N h) I at hc
   simpa only [DatabaseDegree.project_apply, if_pos rfl, ite_true] using hc
 
-/-- A coefficient at size s vanishes on the actual orthogonal complement of K_s. -/
+/-- A coefficient at size s vanishes on the orthogonal complement of K_s. -/
 theorem candidate_apply_eq_zero_of_orthogonal_size {N : ℕ}
     (h : EuclideanSpace ℂ (Perm N)) (I : Database N)
     (hh : h ∈ (KnowledgeSpace.K N I.size)ᗮ) : PolarEmbedding.candidate N h I = 0 := by
@@ -36,14 +36,15 @@ theorem candidate_apply_eq_zero_of_orthogonal_size {N : ℕ}
   rw [← candidate_apply_projection N h I, hp, map_zero]
   rfl
 
-/-- Cumulative orthogonality supplies the corresponding lower database-size bound. -/
+/-- Orthogonality to a knowledge level gives a lower bound on database size. -/
 theorem candidate_apply_eq_zero_of_orthogonal_K {N s : ℕ} (hs : s ≤ N)
     (h : EuclideanSpace ℂ (Perm N)) (hh : h ∈ (KnowledgeSpace.K N s)ᗮ)
     (I : Database N) (hI : I.size ≤ s) : PolarEmbedding.candidate N h I = 0 := by
   apply candidate_apply_eq_zero_of_orthogonal_size
   exact Submodule.orthogonal_le (KnowledgeSpace.mono hI hs) hh
 
-/-- Exact physical support detects the same input degree on the actual polar image. -/
+/-- If a vector in the polar image is supported on one database size, its preimage has
+the corresponding harmonic degree. -/
 theorem candidate_mem_exactLevel_iff {N t : ℕ} (h : EuclideanSpace ℂ (Perm N)) :
     PolarEmbedding.candidate N h ∈ DatabaseDegree.exactLevel N t ↔ h ∈ H N t := by
   constructor

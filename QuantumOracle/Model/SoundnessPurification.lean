@@ -1,15 +1,12 @@
 import QuantumOracle.Model.OutputExperiment
 import QuantumOracle.Model.PolarEmbedding
 
-/-! # The concrete common purifications in the soundness statement
+/-!
+# Common purifications for the soundness bound
 
-The exact final vector is transported by the actual positive polar embedding
-into the database register of the compressed final vector. Any discarded output
-coordinates become part of that shared ancilla. The normalization and reduction
-proofs below certify that these explicit vectors are purifications of the actual
-outputs; no quantitative soundness estimate is imported or assumed.
-
-The namespace is retained for compatibility with the original public theorem.
+Embed the final permutation state into the database register of the compressed execution. The
+resulting joint vectors purify the two output states, with discarded workspace factors
+included in the common ancilla.
 -/
 
 noncomputable section
@@ -49,7 +46,7 @@ theorem retainedPurification_distance (encode : BasisLookup.Encoding N w)
     coordinateIsometry a.Workspace (Database N) _‖ = _
   rw [← map_sub, LinearIsometryEquiv.norm_map]
 
-/-- The discarded coordinates join the actual common database ancilla. -/
+/-- Reassign the discarded coordinates to the common database ancilla. -/
 def outputPurification (encode : BasisLookup.Encoding N w)
     (a : OutputExperiment.Algorithm N w) :
     CommonPurification (OutputExperiment.exactFinal encode a)
@@ -69,8 +66,8 @@ def outputPurification (encode : BasisLookup.Encoding N w)
     exact (OutputExperiment.exactFinal_eq_discardMatrix encode a).symm
   compressed_reduction := reducedState_coordinateState _
 
-/-- Discarding any output factor preserves the distance of this concrete
-purification pair because both vectors undergo the same coordinate isometry. -/
+/-- Moving an output factor to the shared ancilla preserves the distance between the two
+purifications. -/
 theorem outputPurification_distance (encode : BasisLookup.Encoding N w)
     (a : OutputExperiment.Algorithm N w) :
     (outputPurification encode a).distance = (retainedPurification encode a.base).distance := by

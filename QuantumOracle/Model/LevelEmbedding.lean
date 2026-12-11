@@ -1,11 +1,10 @@
 import QuantumOracle.Model.ExtensionOperator
 
 /-!
-# Isometric inclusion of each actual database level
+# Embedding a database level in the database register
 
-A vector indexed by size-t partial injections is extended by zero to the whole
-database register. Distinct sizes give orthogonal images. This construction
-contains no spectral normalization or soundness estimate.
+Extend a vector on size-t databases by zero at every other size. Vectors from different
+levels then have orthogonal images.
 -/
 
 noncomputable section
@@ -17,7 +16,7 @@ open scoped BigOperators InnerProductSpace
 
 variable {N s t : ℕ}
 
-/-- Actual zero padding from one database size to the full database register. -/
+/-- Extend a vector on size-t databases by zero. -/
 def embed (N t : ℕ) :
     EuclideanSpace ℂ (Level N t) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database N) := by
   classical
@@ -65,13 +64,13 @@ def embed (N t : ℕ) :
 @[simp] theorem embed_norm (N t : ℕ) (v : EuclideanSpace ℂ (Level N t)) :
     ‖embed N t v‖ = ‖v‖ := (embed N t).norm_map v
 
-/-- Every nonzero embedded coefficient belongs to exactly the chosen size. -/
+/-- A nonzero embedded coefficient occurs only at the chosen size. -/
 theorem embed_support (N t : ℕ) (v : EuclideanSpace ℂ (Level N t))
     (I : Database N) (hI : embed N t v I ≠ 0) : I.size = t := by
   by_contra h
   exact hI (embed_apply_of_ne N t v I h)
 
-/-- Images of distinct database sizes are orthogonal in the actual register. -/
+/-- The images of different database levels are orthogonal. -/
 theorem inner_embed_of_ne (hst : s ≠ t)
     (v : EuclideanSpace ℂ (Level N s)) (w : EuclideanSpace ℂ (Level N t)) :
     ⟪embed N s v, embed N t w⟫_ℂ = 0 := by

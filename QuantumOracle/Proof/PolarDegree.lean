@@ -4,11 +4,10 @@ import QuantumOracle.Model.PolarEmbedding
 import QuantumOracle.Proof.PolarIntertwining
 
 /-!
-# Exact database degree of the constructed polar comparison map
+# Database size under the polar embedding
 
-The actual raw map intertwines the orthogonal input-degree projection and
-physical database-size projection. Positive polar normalization preserves that
-intertwining, so the normalized map preserves each degree exactly.
+The raw embedding intertwines projection onto harmonic degree `t` with projection onto
+databases of size `t`. Positive polar normalization preserves this identity.
 -/
 
 noncomputable section
@@ -36,7 +35,7 @@ theorem project_total {N t : ℕ} (ht : t ≤ N) (h : EuclideanSpace ℂ (Perm N
       · simp
     _ = raw N t ((H N t).starProjection h) := DatabaseDegree.project_raw_self N t _
 
-/-- This equality is between the actual two physical projections and raw map. -/
+/-- The raw embedding intertwines the harmonic-degree and database-size projections. -/
 theorem total_intertwines_projection {N t : ℕ} (ht : t ≤ N) :
     (total N).comp (H N t).starProjection.toLinearMap =
       (DatabaseDegree.project N t).comp (total N) := by
@@ -79,7 +78,7 @@ theorem matrix_intertwines_projection {N t : ℕ} (ht : t ≤ N) :
     domainProjection_operator, databaseProjection_operator]
   exact total_intertwines_projection ht
 
-/-- The actual positive polar map intertwines the input and output degree projections. -/
+/-- The positive polar map intertwines the input and output degree projections. -/
 theorem candidate_intertwines_projection {N t : ℕ} (ht : t ≤ N) :
     (PolarEmbedding.candidate N).toLinearMap.comp (H N t).starProjection.toLinearMap =
       (DatabaseDegree.project N t).comp (PolarEmbedding.candidate N).toLinearMap := by
@@ -91,7 +90,7 @@ theorem candidate_intertwines_projection {N t : ℕ} (ht : t ≤ N) :
   simpa only [FiniteIncidence.toEuclideanLin_mul, domainProjection_operator,
     databaseProjection_operator, ← PolarEmbedding.candidate_toLinearMap] using hlin
 
-/-- Every normalized degree-t input has amplitudes only at databases of size t. -/
+/-- A vector of harmonic degree `t` maps to databases of size `t`. -/
 theorem candidate_mem_exactLevel {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ H N t) : PolarEmbedding.candidate N h ∈ DatabaseDegree.exactLevel N t := by
   by_cases ht : t ≤ N
@@ -114,7 +113,7 @@ private theorem sum_apply {ι α : Type*} [Fintype ι] [Fintype α]
     (v : ι → EuclideanSpace ℂ α) (a : α) : (∑ i, v i) a = ∑ i, v i a :=
   map_sum (PiLp.projₗ 2 (𝕜 := ℂ) (fun _ : α => ℂ) a) v Finset.univ
 
-/-- A cumulative knowledge bound becomes the same actual database-size bound. -/
+/-- A bound on knowledge level gives the same upper bound on database size. -/
 theorem candidate_apply_eq_zero_of_mem_K {N t : ℕ} {h : EuclideanSpace ℂ (Perm N)}
     (hh : h ∈ KnowledgeSpace.K N t) (I : Database N) (hI : t < I.size) :
     PolarEmbedding.candidate N h I = 0 := by
@@ -126,7 +125,8 @@ theorem candidate_apply_eq_zero_of_mem_K {N t : ℕ} {h : EuclideanSpace ℂ (Pe
   have hi := i.isLt
   omega
 
-/-- On a normalized pure degree, compression has no lower-size component. -/
+/-- Compressing the polar image of a vector of degree `t` gives no component of size
+less than `t`. -/
 theorem pC_candidate_supported_two_levels {N t : ℕ} (x : Fin N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ H N t) (I : Database N)
     (ht : I.size ≠ t) (ht' : I.size ≠ t + 1) :

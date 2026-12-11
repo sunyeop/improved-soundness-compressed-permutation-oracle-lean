@@ -1,12 +1,11 @@
 import QuantumOracle.Model.OutputDiscard
 
 /-!
-# Purification distance decreases under finite output partial trace
+# Purification distance after discarding an output register
 
-Every common purification before discarding a workspace factor gives a common
-purification afterwards, with exactly the same vector distance. Taking the
-infimum over all original witnesses proves data processing. No numerical
-soundness estimate enters either the state transformation or this argument.
+Move the discarded coordinates of each common purification into its hidden register. This
+preserves the distance between its two vectors. Taking the infimum shows that discarding part
+of the output cannot increase purification distance.
 -/
 
 noncomputable section
@@ -15,7 +14,7 @@ namespace QuantumOracle.DiscardDistance
 
 variable {A B D : Type*} [Fintype A] [Fintype B] [Fintype D]
 
-/-- Undo only the numbered workspace coordinates of an arbitrary purification. -/
+/-- Return the workspace factor of a purification to its original basis labels. -/
 def restoreWorkspaceIsometry (A : Type*) [Fintype A] (n : ℕ) :
     PureState (Fintype.card A) n ≃ₗᵢ[ℂ] EuclideanSpace ℂ (A × Fin n) :=
   Query.linearLift (Equiv.prodCongr (Fintype.equivFin A).symm (Equiv.refl (Fin n)))
@@ -74,7 +73,7 @@ def discardPurification (e : A ≃ B × D)
     (restoreWorkspaceIsometry A p.ancillaDim).norm_map]
   rfl
 
-/-- Output partial trace cannot increase the infimum over all common witnesses. -/
+/-- Taking the partial trace cannot increase purification distance. -/
 theorem purificationDistance_discard_le (e : A ≃ B × D)
     {ρ σ : ReducedState (Fintype.card A)}
     (hex : Nonempty (CommonPurification ρ σ)) :

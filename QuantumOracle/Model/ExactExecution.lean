@@ -3,10 +3,10 @@ import QuantumOracle.Model.WorkspaceKnowledge
 import QuantumOracle.Model.ExactQueryGrowth
 
 /-!
-# Concrete exact-oracle executions
+# Executions with a random permutation
 
-The initial permutation register is the normalized uniform state.  The
-workspace may have arbitrary finite dimension and arbitrary amplitudes.
+The algorithm starts with its workspace state tensored with the uniform permutation state.
+Workspace unitaries alternate with ordinary or marked queries.
 -/
 
 noncomputable section
@@ -18,7 +18,7 @@ open scoped BigOperators
 
 variable {A : Type*} [Fintype A]
 
-/-- An arbitrary workspace state tensored with the actual uniform permutation state. -/
+/-- Tensor a workspace state with the uniform permutation state. -/
 def initial (N : ℕ) (φ : EuclideanSpace ℂ A) :
     EuclideanSpace ℂ (A × Perm N) :=
   WithLp.toLp 2 (fun aπ => φ aπ.1 * ConsistentState.vector Database.empty aπ.2)
@@ -27,7 +27,7 @@ omit [Fintype A] in
 @[simp] theorem initial_apply (N : ℕ) (φ : EuclideanSpace ℂ A) (a : A) (π : Perm N) :
     initial N φ (a, π) = φ a * ConsistentState.vector Database.empty π := rfl
 
-/-- Introducing the actual uniform permutation register preserves the workspace norm. -/
+/-- Adding the uniform permutation register preserves the workspace norm. -/
 theorem initial_norm (N : ℕ) (φ : EuclideanSpace ℂ A) :
     ‖initial N φ‖ = ‖φ‖ := by
   have hsq : ‖initial N φ‖ ^ 2 = ‖φ‖ ^ 2 := by
@@ -39,7 +39,7 @@ theorem initial_norm (N : ℕ) (φ : EuclideanSpace ℂ A) :
     simpa using (EuclideanSpace.norm_sq_eq φ).symm
   nlinarith [norm_nonneg (initial N φ), norm_nonneg φ]
 
-/-- The genuine initialization map is linear and isometric. -/
+/-- Initialization as a linear isometry. -/
 def initialIsometry (N : ℕ) :
     EuclideanSpace ℂ A →ₗᵢ[ℂ] EuclideanSpace ℂ (A × Perm N) where
   toFun := initial N
@@ -54,7 +54,8 @@ def initialIsometry (N : ℕ) :
   norm_map' := initial_norm N
 
 omit [Fintype A] in
-/-- Every oracle slice of the initial state belongs to the genuine level-zero space. -/
+/-- Every permutation-register slice of the initial state belongs to the level-zero knowledge
+space. -/
 theorem initial_supported (N : ℕ) (φ : EuclideanSpace ℂ A) :
     WorkspaceKnowledge.Supported (KnowledgeSpace.K N 0) (initial N φ) :=
   WorkspaceKnowledge.supported_productState _ φ (KnowledgeSpace.vector_empty_mem N)
@@ -68,9 +69,8 @@ variable {N w : ℕ} {Aux : Type*} [Fintype Aux]
 /-- The adversary can jointly manipulate private memory and every query argument. -/
 abbrev Workspace (Aux : Type*) (N w : ℕ) := Aux × Args N w
 
-/-- Actual execution with an arbitrary workspace unitary before the first query and
-after each subsequent query. The Boolean schedule chooses ordinary or marked
-queries; enable, direction, point, marker, and answer remain coherent registers. -/
+/-- Apply a workspace unitary before the first query and after each subsequent query. The
+schedule specifies which queries are marked. -/
 def run (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -80,7 +80,7 @@ def run (encode : Encoding N w) (marked : ℕ → Bool)
   | q + 1 => onWorkspace (Perm N) (gates (q + 1)).toLinearEquiv.toLinearMap
       (liftedQuery Aux encode (marked q) (run encode marked gates φ q))
 
-/-- Every prefix is a genuine isometric evolution of the initial workspace vector. -/
+/-- Each prefix of the execution preserves the initial workspace norm. -/
 theorem run_norm (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -99,9 +99,8 @@ theorem run_normalized (encode : Encoding N w) (marked : ℕ → Bool)
     ‖run encode marked gates φ q‖ = 1 := by
   rw [run_norm, hφ]
 
-/-- The exact-prefix oracle register lies in the actual consistency space, even
-after arbitrary entangling workspace unitaries and mixed query modes. At the
-terminal level, the proven equality `K N N = ⊤` handles all later queries. -/
+/-- After q queries, each permutation-register slice belongs to the knowledge space at level
+min(q, N). -/
 theorem run_supported (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -118,7 +117,7 @@ theorem run_supported (encode : Encoding N w) (marked : ℕ → Bool)
     apply supported_onWorkspace
     exact liftedQuery_supported_min encode (marked q) q ih
 
-/-- Before the full level, the exact-prefix statement has its usual `K N q` form. -/
+/-- Up to level N, the permutation-register slices belong to `K N q` . -/
 theorem run_supported_of_le (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))

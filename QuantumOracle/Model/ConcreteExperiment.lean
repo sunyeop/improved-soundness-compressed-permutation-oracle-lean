@@ -4,13 +4,11 @@ import QuantumOracle.Model.FinitePurification
 import QuantumOracle.Model.ProductReduction
 
 /-!
-# Actual paired experiments and their operational distance
+# Oracle experiments and purification distance
 
-The same finite algorithm is run against the exact and compressed oracles.
-Both final reductions and common purifications are constructed internally.
-The distance is the supremum over these algorithms of the original infimum
-over all finite common normalized purifications. No proposed error bound
-appears in the definitions, and no harmonic comparison is assumed.
+Run each algorithm with the exact and compressed oracles and trace out the hidden registers.
+The distance takes the supremum over algorithms of the infimum over normalized common
+purifications of their workspace states.
 -/
 
 noncomputable section
@@ -43,14 +41,14 @@ def exactFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
 def compressedFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     ReducedState (Fintype.card a.Workspace) := reducedFin (compressedVector encode a)
 
-/-- An explicit common-space purification, used for existence and elementary bounds.
-The comparison pair used for soundness is defined in `SoundnessPurification`. -/
+/-- A common purification in the direct sum of the two hidden registers. `SoundnessPurification`
+uses the comparison isometry for the soundness bound. -/
 def purification (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
     CommonPurification (exactFinal encode a) (compressedFinal encode a) :=
   anyHidden (exactVector encode a) (compressedVector encode a)
     (exactVector_normalized encode a) (compressedVector_normalized encode a)
 
-/-- The experiment-family interface instantiated by actual oracle runs. -/
+/-- The family of output states from exact and compressed runs. -/
 def family (encode : BasisLookup.Encoding N w) : ExperimentFamily (Algorithm N w) where
   queries a := a.queries
   workspaceDim a := Fintype.card a.Workspace
@@ -58,7 +56,7 @@ def family (encode : BasisLookup.Encoding N w) : ExperimentFamily (Algorithm N w
   compressedFinal := compressedFinal encode
   hasPurifications a := ⟨purification encode a⟩
 
-/-- Operational distance for the implemented finite pure/unitary algorithm class. -/
+/-- The worst-case purification distance for finite unitary algorithms. -/
 def Dist (encode : BasisLookup.Encoding N w) (q : ℕ) : ℝ := (family encode).Dist q
 
 theorem dist_def (encode : BasisLookup.Encoding N w) (q : ℕ) :
@@ -111,7 +109,7 @@ theorem dist_mono (encode : BasisLookup.Encoding N w) (hN : 0 < N)
   rintro s ⟨a, ha, rfl⟩
   exact algorithm_distance_le_dist encode r a (ha.trans hqr)
 
-/-- No-query executions have identical observable states despite different hidden registers. -/
+/-- With no queries the two experiments give the same workspace state. -/
 theorem reduced_eq_of_zero_queries (encode : BasisLookup.Encoding N w)
     (a : Algorithm N w) (ha : a.queries = 0) :
     HiddenIsometry.reduced (exactVector encode a) =
@@ -138,7 +136,7 @@ theorem algorithm_distance_zero (encode : BasisLookup.Encoding N w)
   rw [← final_eq_of_zero_queries encode a ha]
   exact purificationDistance_self (exactVector encode a) (exactVector_normalized encode a)
 
-/-- The operational distance is exactly zero with no oracle calls. -/
+/-- The purification distance is zero with no queries. -/
 theorem dist_zero (encode : BasisLookup.Encoding N w) (hN : 0 < N) : Dist encode 0 = 0 := by
   apply le_antisymm ?_ (dist_nonneg encode hN 0)
   rw [dist_def]
@@ -146,9 +144,8 @@ theorem dist_zero (encode : BasisLookup.Encoding N w) (hN : 0 < N) : Dist encode
   rintro r ⟨a, ha, rfl⟩
   exact (algorithm_distance_zero encode a (Nat.eq_zero_of_le_zero ha)).le
 
-/-- A hidden isometry and a uniform bound on the paired final vectors imply
-an operational distance bound. `FiniteSoundnessWitness` proves the required
-vector estimate for the polar embedding. -/
+/-- A uniform upper bound on the distance between the final vectors after a hidden isometry also
+bounds the purification distance. -/
 theorem dist_le_of_hidden_comparison (encode : BasisLookup.Encoding N w)
     (hN : 0 < N) (q : ℕ) (R : ℝ)
     (W : EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database N))

@@ -1,11 +1,10 @@
 import QuantumOracle.Proof.ConditioningFirstRow
 
 /-!
-# Consequences of the actual equal-degree residual overlap
+# Error when the residual degree stays the same
 
-The explicit actual Gram eigenvector equations are retained. Once the overlap
-is proved, the real squared discrepancy and the orientation of the two positive
-eigenvalues follow from norm preservation and positivity.
+Norm preservation expresses the squared conditioning error in terms of the overlap and
+orders the two positive Gram eigenvalues.
 -/
 
 noncomputable section

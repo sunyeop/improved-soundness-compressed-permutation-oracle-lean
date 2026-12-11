@@ -2,13 +2,10 @@ import QuantumOracle.Model.UniformState
 import QuantumOracle.Model.OrthonormalSwap
 
 /-!
-# The finite local partial-database compression block
+# Compression within a database block
 
-For a nonempty finite extension index set, this concrete unitary exchanges the
-empty database basis state and the normalized uniform extension state, fixing
-their common orthogonal complement. The construction is a proved reflection,
-not an assumed unitary. Identifying these blocks with actual database fibres
-and assembling the whole database operator is a separate step.
+A reflection exchanges the base state and the uniform superposition of its extensions, and
+fixes their common orthogonal complement. The extension index set is finite and nonempty.
 -/
 
 noncomputable section
@@ -18,7 +15,7 @@ namespace QuantumOracle.CompressionBlock
 open UniformState
 open scoped InnerProductSpace
 
-/-- The local compression map, as an actual complex linear isometry equivalence. -/
+/-- The local compression swap as a linear isometry. -/
 def compression (α : Type*) [Fintype α] :
     EuclideanSpace ℂ (Option α) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Option α) :=
   orthonormalSwap (emptyKet α) (extensionUniform α)
@@ -61,7 +58,7 @@ theorem compression_apply (α : Type*) [Fintype α] [Nonempty α]
 theorem compression_isometry (α : Type*) [Fintype α] : Isometry (compression α) :=
   (compression α).isometry
 
-/-- The amplitude at the empty state is the previous uniform extension overlap. -/
+/-- The new base amplitude is the inner product with the uniform extension state. -/
 theorem compression_apply_none (α : Type*) [Fintype α] [Nonempty α]
     (v : EuclideanSpace ℂ (Option α)) :
     compression α v none = ⟪extensionUniform α, v⟫_ℂ := by

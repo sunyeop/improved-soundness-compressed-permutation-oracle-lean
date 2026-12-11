@@ -1,13 +1,12 @@
 import QuantumOracle.Proof.ConditioningSpectrum
 
 /-!
-# Actual same-degree residual conditioning overlap
+# Conditioning when the residual degree stays the same
 
-When every answer restriction has the same harmonic degree as the input,
-actual extension-state resolution determines the lower-size component of pC J.
-Explicit full and residual Gram eigenvector equations then give its positive
-square-root ratio and the actual compression overlap. No Specht identification
-or numerical eigenvalue estimate is assumed in these coefficient calculations.
+Suppose each answer restriction has the same harmonic degree as the input. Resolving the
+extension states gives the lower-size component of `pC J`. Its coefficient, and hence
+the overlap with the compressed state, is a square-root ratio of the two Gram
+eigenvalues.
 -/
 
 noncomputable section
@@ -21,8 +20,8 @@ attribute [local irreducible] PolarEmbedding.candidate
 
 variable {N t : ℕ}
 
-/-- Same-degree residual orthogonality kills every degree-t coefficient at a
-database that already records the input, before polar normalization. -/
+/-- When the residual degree stays the same, the raw coefficient at size `t` vanishes on
+databases that already record the input. -/
 theorem raw_apply_eq_zero_of_defined (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t)
@@ -50,7 +49,7 @@ theorem definedPart_raw_eq_zero (x : Fin (N + 1))
   · simp [CompressionCancellation.definedPart_apply, hx, raw_apply_eq_zero_of_defined x hres I hx]
   · simp [CompressionCancellation.definedPart_apply, hx]
 
-/-- The actual full Gram equation transfers this zero defined component to W. -/
+/-- The Gram eigenvector equation gives the same vanishing for the polar embedding. -/
 theorem definedPart_candidate_eq_zero (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) t)
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t)
@@ -59,8 +58,8 @@ theorem definedPart_candidate_eq_zero (x : Fin (N + 1))
   rw [PolarSpectrum.candidate_of_gram_eigen hh gh hfull, map_smul,
     definedPart_raw_eq_zero x hres, smul_zero]
 
-/-- At an actual fresh extension, the J coefficient is the residual scalar
-normalization of the full extended consistent-state inner product. -/
+/-- At a fresh extension, the J coefficient is the residual scalar normalization of the
+full extended consistent-state inner product. -/
 theorem J_apply_extension_of_gram_eigen (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ResidualAdjoint.restrict x y h ∈ H N t) (gr : ℝ)
@@ -84,8 +83,7 @@ theorem J_apply_extension_of_gram_eigen (x y : Fin (N + 1))
       ConditioningSpectrum.J_apply_insert_of_gram_eigen x y hres gr heigen R hR
     _ = _ := by rw [← ResidualAdjoint.inner_vector_insert, hinsert]
 
-/-- The lower-size base coefficient of pC J is fixed by the actual fresh
-extension resolution, including the cancellation of its cardinal normalization. -/
+/-- Summing over fresh extensions determines the lower-size base coefficient of `pC J`. -/
 theorem pC_J_apply_base_of_gram_eigen (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t) (gr : ℝ)
@@ -121,8 +119,8 @@ theorem pC_J_apply_base_of_gram_eigen (x : Fin (N + 1))
   simp only [UniformState.amplitude, card_fresh, Complex.ofReal_inv]
   field_simp
 
-/-- At the original database size, every undefined pC J coefficient is the
-positive full-to-residual square-root ratio times the actual polar coefficient. -/
+/-- At the original database size, every undefined pC J coefficient is the positive
+full-to-residual square-root ratio times the polar coefficient. -/
 theorem pC_J_apply_base_eq_ratio_candidate (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) t)
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t)
@@ -144,9 +142,8 @@ theorem pC_J_apply_base_eq_ratio_candidate (x : Fin (N + 1))
   push_cast
   field_simp
 
-/-- The actual first-row-type compression overlap follows from the actual
-Gram equations and same-degree answer restrictions. The ratio is derived;
-no overlap identity is supplied as a premise. -/
+/-- When restriction preserves the degree, the two Gram eigenvalues determine the
+overlap with the compressed state. -/
 theorem inner_J_pC_candidate (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) t)
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t)

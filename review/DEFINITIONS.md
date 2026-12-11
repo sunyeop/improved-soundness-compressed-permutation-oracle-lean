@@ -1,25 +1,21 @@
-# Complete definition dependencies
+# Definitions used in the soundness statement
 
-This report starts from the final theorem's **type** and follows the types and data definitions of project declarations.
-For named proof declarations, it records the propositions without traversing the proof bodies.
-Proof fields and inline proof references within data definitions are included conservatively; the result is not a mathematically minimal dependency set.
+Starting from the theorem's type, the extractor follows references in declaration types and data definitions.
+For a named proof, it records the proposition. The [tools guide](tools/README.md) describes the traversal.
 
-Of the 233 project declarations, 154 non-proof declarations are collected into the 119 source excerpts below.
-The excerpts come from 36 source files. The propositions for 79 proof obligations appear separately below.
-Each excerpt depends on the namespace, variable, and instance context of its source file and is not a standalone compilation unit.
-Generated fields, constructors, and recursive auxiliary declarations are grouped with their source structure or definition.
-
-## Source definitions
+The 119 excerpts below cover 154 declarations.
+Each uses the namespace, variables, and instances of its source file.
+Fields and other generated declarations are grouped under the command that defines them.
 
 ## `QuantumOracle/Model/BlockOperator.lean`
 
 <a id="source-1"></a>
 ### `QuantumOracle.BlockOperator.diagonal`
 
-Source: `QuantumOracle/Model/BlockOperator.lean:14–19`. Classification: `definition`.
+[`QuantumOracle/Model/BlockOperator.lean`, lines 16–21](../QuantumOracle/Model/BlockOperator.lean#L16-L21) · `definition`
 
 ```lean
-/-- Apply a genuine linear isometry independently on each orthogonal block. -/
+/-- Apply a linear isometry separately to each orthogonal summand. -/
 def diagonal (U : ∀ i, EuclideanSpace ℂ (κ i) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (κ i)) :
     EuclideanSpace ℂ (Sigma κ) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Sigma κ) :=
   (LinearIsometryEquiv.piLpCurry ℂ 2 (fun _ _ => ℂ)).trans
@@ -30,10 +26,10 @@ def diagonal (U : ∀ i, EuclideanSpace ℂ (κ i) ≃ₗᵢ[ℂ] EuclideanSpace
 <a id="source-2"></a>
 ### `QuantumOracle.BlockOperator.transport`
 
-Source: `QuantumOracle/Model/BlockOperator.lean:49–54`. Classification: `definition`.
+[`QuantumOracle/Model/BlockOperator.lean`, lines 51–56](../QuantumOracle/Model/BlockOperator.lean#L51-L56) · `definition`
 
 ```lean
-/-- Reindexing a block direct sum back into a physical basis. -/
+/-- Transport the direct sum to the original coordinates. -/
 def transport {α : Type*} [Fintype α] (e : α ≃ Sigma κ)
     (U : ∀ i, EuclideanSpace ℂ (κ i) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (κ i)) :
     EuclideanSpace ℂ α ≃ₗᵢ[ℂ] EuclideanSpace ℂ α :=
@@ -44,10 +40,10 @@ def transport {α : Type*} [Fintype α] (e : α ≃ Sigma κ)
 <a id="source-3"></a>
 ### `QuantumOracle.BlockOperator.family`
 
-Source: `QuantumOracle/Model/BlockOperator.lean:73–77`. Classification: `definition`.
+[`QuantumOracle/Model/BlockOperator.lean`, lines 75–79](../QuantumOracle/Model/BlockOperator.lean#L75-L79) · `definition`
 
 ```lean
-/-- A family of operators controlled by an unchanged finite register. -/
+/-- Apply an operator selected by a finite control register, preserving the control. -/
 def family {C Y : Type*} [Fintype C] [Fintype Y]
     (U : C → EuclideanSpace ℂ Y ≃ₗᵢ[ℂ] EuclideanSpace ℂ Y) :
     EuclideanSpace ℂ (C × Y) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (C × Y) :=
@@ -57,10 +53,10 @@ def family {C Y : Type*} [Fintype C] [Fintype Y]
 <a id="source-4"></a>
 ### `QuantumOracle.BlockOperator.onRight`
 
-Source: `QuantumOracle/Model/BlockOperator.lean:89–93`. Classification: `definition`.
+[`QuantumOracle/Model/BlockOperator.lean`, lines 91–95](../QuantumOracle/Model/BlockOperator.lean#L91-L95) · `definition`
 
 ```lean
-/-- Tensoring with an identity register, in finite product coordinates. -/
+/-- Tensor an isometry with the identity in product coordinates. -/
 def onRight (C : Type*) {Y : Type*} [Fintype C] [Fintype Y]
     (U : EuclideanSpace ℂ Y ≃ₗᵢ[ℂ] EuclideanSpace ℂ Y) :
     EuclideanSpace ℂ (C × Y) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (C × Y) :=
@@ -72,7 +68,7 @@ def onRight (C : Type*) {Y : Type*} [Fintype C] [Fintype Y]
 <a id="source-5"></a>
 ### `QuantumOracle.BlockSupport.State`
 
-Source: `QuantumOracle/Model/BlockSupport.lean:19–20`. Classification: `type`.
+[`QuantumOracle/Model/BlockSupport.lean`, lines 17–18](../QuantumOracle/Model/BlockSupport.lean#L17-L18) · `type`
 
 ```lean
 abbrev State (Y : Type*) [Fintype Y] (N : ℕ) :=
@@ -82,10 +78,10 @@ abbrev State (Y : Type*) [Fintype Y] (N : ℕ) :=
 <a id="source-6"></a>
 ### `QuantumOracle.BlockSupport.emptyState`
 
-Source: `QuantumOracle/Model/BlockSupport.lean:108–110`. Classification: `definition`.
+[`QuantumOracle/Model/BlockSupport.lean`, lines 106–108](../QuantumOracle/Model/BlockSupport.lean#L106-L108) · `definition`
 
 ```lean
-/-- Arbitrary initial workspace amplitudes tensored with the empty database. -/
+/-- A workspace state tensored with the empty database. -/
 def emptyState (ψ : EuclideanSpace ℂ Y) : State Y N :=
   WithLp.toLp 2 (fun p => if p.2 = Database.empty then ψ p.1 else 0)
 ```
@@ -95,7 +91,7 @@ def emptyState (ψ : EuclideanSpace ℂ Y) : State Y N :=
 <a id="source-7"></a>
 ### `QuantumOracle.CompressedCoherentQuery.ordinaryWithMarker`
 
-Source: `QuantumOracle/Model/CompressedCoherentQuery.lean:22–28`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedCoherentQuery.lean`, lines 22–28](../QuantumOracle/Model/CompressedCoherentQuery.lean#L22-L28) · `definition`
 
 ```lean
 /-- The ordinary compressed query, with its unused marker register retained. -/
@@ -110,10 +106,10 @@ def ordinaryWithMarker (encode : Encoding N w) (inverse : Bool) (x : Fin N) :
 <a id="source-8"></a>
 ### `QuantumOracle.CompressedCoherentQuery.branch`
 
-Source: `QuantumOracle/Model/CompressedCoherentQuery.lean:39–45`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedCoherentQuery.lean`, lines 39–45](../QuantumOracle/Model/CompressedCoherentQuery.lean#L39-L45) · `definition`
 
 ```lean
-/-- A fixed direction and point, on the common marked-answer workspace. -/
+/-- A query at a fixed input and direction, with a marker and response register. -/
 def branch (encode : Encoding N w) (marked inverse : Bool) (x : Fin N) :
     State (Bool × Bits w) N ≃ₗᵢ[ℂ] State (Bool × Bits w) N :=
   if marked then
@@ -125,10 +121,10 @@ def branch (encode : Encoding N w) (marked inverse : Bool) (x : Fin N) :
 <a id="source-9"></a>
 ### `QuantumOracle.CompressedCoherentQuery.controlsEquiv`
 
-Source: `QuantumOracle/Model/CompressedCoherentQuery.lean:66–73`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedCoherentQuery.lean`, lines 66–73](../QuantumOracle/Model/CompressedCoherentQuery.lean#L66-L73) · `definition`
 
 ```lean
-/-- Regroup the unchanged controls independently of the answer/database block. -/
+/-- Separate the control registers from the answer and database registers. -/
 def controlsEquiv :
     (Args N w × Database N) ≃
       ((Bool × (Bool × Fin N)) × ((Bool × Bits w) × Database N)) where
@@ -141,10 +137,10 @@ def controlsEquiv :
 <a id="source-10"></a>
 ### `QuantumOracle.CompressedCoherentQuery.query`
 
-Source: `QuantumOracle/Model/CompressedCoherentQuery.lean:75–81`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedCoherentQuery.lean`, lines 75–81](../QuantumOracle/Model/CompressedCoherentQuery.lean#L75-L81) · `definition`
 
 ```lean
-/-- Actual controlled compressed oracle on precisely the exact query workspace. -/
+/-- The controlled compressed query on `ExactCoherentQuery.Args` . -/
 def query (encode : Encoding N w) (marked : Bool) :
     State (Args N w) N ≃ₗᵢ[ℂ] State (Args N w) N :=
   let R := Query.linearLift (controlsEquiv (N := N) (w := w))
@@ -156,10 +152,10 @@ def query (encode : Encoding N w) (marked : Bool) :
 <a id="source-11"></a>
 ### `QuantumOracle.CompressedCoherentQuery.liftedQuery`
 
-Source: `QuantumOracle/Model/CompressedCoherentQuery.lean:157–161`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedCoherentQuery.lean`, lines 157–161](../QuantumOracle/Model/CompressedCoherentQuery.lean#L157-L161) · `definition`
 
 ```lean
-/-- An arbitrary finite auxiliary register is retained coherently. -/
+/-- Extend the query by the identity on a finite auxiliary register. -/
 def liftedQuery (Aux : Type*) [Fintype Aux] (encode : Encoding N w) (marked : Bool) :
     State (Aux × Args N w) N ≃ₗᵢ[ℂ] State (Aux × Args N w) N :=
   let R := Query.linearLift (Equiv.prodAssoc Aux (Args N w) (Database N))
@@ -171,10 +167,10 @@ def liftedQuery (Aux : Type*) [Fintype Aux] (encode : Encoding N w) (marked : Bo
 <a id="source-12"></a>
 ### `QuantumOracle.CompressedExecution.initial`
 
-Source: `QuantumOracle/Model/CompressedExecution.lean:23–25`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedExecution.lean`, lines 23–25](../QuantumOracle/Model/CompressedExecution.lean#L23-L25) · `definition`
 
 ```lean
-/-- An arbitrary workspace vector tensored with the actual empty database ket. -/
+/-- A workspace vector tensored with the empty database state. -/
 def initial (N : ℕ) (φ : EuclideanSpace ℂ A) :
     EuclideanSpace ℂ (A × Database N) := BlockSupport.emptyState φ
 ```
@@ -182,21 +178,20 @@ def initial (N : ℕ) (φ : EuclideanSpace ℂ A) :
 <a id="source-13"></a>
 ### `QuantumOracle.CompressedExecution.Workspace`
 
-Source: `QuantumOracle/Model/CompressedExecution.lean:97–98`. Classification: `type`.
+[`QuantumOracle/Model/CompressedExecution.lean`, lines 97–98](../QuantumOracle/Model/CompressedExecution.lean#L97-L98) · `type`
 
 ```lean
-/-- Exactly the same private and coherent query workspace as the exact execution. -/
+/-- The workspace shared with the exact-oracle execution. -/
 abbrev Workspace (Aux : Type*) (N w : ℕ) := ExactExecution.Workspace Aux N w
 ```
 
 <a id="source-14"></a>
 ### `QuantumOracle.CompressedExecution.run`
 
-Source: `QuantumOracle/Model/CompressedExecution.lean:100–109`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedExecution.lean`, lines 100–108](../QuantumOracle/Model/CompressedExecution.lean#L100-L108) · `definition`
 
 ```lean
-/-- Actual compressed execution, with a workspace unitary before its first query
-and after every query. No support-growth hypothesis is part of this definition. -/
+/-- Run the compressed oracle, applying a workspace unitary initially and after each query. -/
 def run (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -208,7 +203,7 @@ def run (encode : Encoding N w) (marked : ℕ → Bool)
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.CompressedExecution.run`
 - `QuantumOracle.CompressedExecution.run._f`
@@ -221,10 +216,10 @@ def run (encode : Encoding N w) (marked : ℕ → Bool)
 <a id="source-15"></a>
 ### `QuantumOracle.CompressedQuery.compression`
 
-Source: `QuantumOracle/Model/CompressedQuery.lean:18–21`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedQuery.lean`, lines 22–25](../QuantumOracle/Model/CompressedQuery.lean#L22-L25) · `definition`
 
 ```lean
-/-- Compression leaves an arbitrary answer register unchanged. -/
+/-- Compression acts as the identity on the answer register. -/
 @[irreducible] def compression (Y : Type*) [Fintype Y] (x : Fin N) :
     EuclideanSpace ℂ (Y × Database N) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Y × Database N) :=
   BlockOperator.onRight Y (Compression.pC x)
@@ -233,10 +228,10 @@ Source: `QuantumOracle/Model/CompressedQuery.lean:18–21`. Classification: `def
 <a id="source-16"></a>
 ### `QuantumOracle.CompressedQuery.ordinary`
 
-Source: `QuantumOracle/Model/CompressedQuery.lean:37–42`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedQuery.lean`, lines 41–46](../QuantumOracle/Model/CompressedQuery.lean#L41-L46) · `definition`
 
 ```lean
-/-- The exact forward compressed ordinary query in Section 2.2. -/
+/-- The forward compressed query with ordinary lookup. -/
 @[irreducible] def ordinary (encode : Encoding N w) (x : Fin N) :
     EuclideanSpace ℂ (Bits w × Database N) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Bits w × Database N) :=
@@ -247,10 +242,10 @@ Source: `QuantumOracle/Model/CompressedQuery.lean:37–42`. Classification: `def
 <a id="source-17"></a>
 ### `QuantumOracle.CompressedQuery.marked`
 
-Source: `QuantumOracle/Model/CompressedQuery.lean:44–49`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedQuery.lean`, lines 48–53](../QuantumOracle/Model/CompressedQuery.lean#L48-L53) · `definition`
 
 ```lean
-/-- The exact forward compressed marked query in Section 2.3. -/
+/-- The forward compressed query with marked lookup. -/
 @[irreducible] def marked (encode : Encoding N w) (x : Fin N) :
     EuclideanSpace ℂ ((Bool × Bits w) × Database N) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ ((Bool × Bits w) × Database N) :=
@@ -261,10 +256,10 @@ Source: `QuantumOracle/Model/CompressedQuery.lean:44–49`. Classification: `def
 <a id="source-18"></a>
 ### `QuantumOracle.CompressedQuery.flip`
 
-Source: `QuantumOracle/Model/CompressedQuery.lean:65–68`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedQuery.lean`, lines 69–72](../QuantumOracle/Model/CompressedQuery.lean#L69-L72) · `definition`
 
 ```lean
-/-- Actual database inversion as a complex linear isometry equivalence. -/
+/-- The linear isometry induced by database inversion. -/
 def flip (Y : Type*) [Fintype Y] :
     EuclideanSpace ℂ (Y × Database N) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Y × Database N) :=
   Query.linearLift BasisLookup.flip
@@ -273,7 +268,7 @@ def flip (Y : Type*) [Fintype Y] :
 <a id="source-19"></a>
 ### `QuantumOracle.CompressedQuery.inverseOrdinary`
 
-Source: `QuantumOracle/Model/CompressedQuery.lean:70–73`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedQuery.lean`, lines 74–77](../QuantumOracle/Model/CompressedQuery.lean#L74-L77) · `definition`
 
 ```lean
 def inverseOrdinary (encode : Encoding N w) (x : Fin N) :
@@ -285,7 +280,7 @@ def inverseOrdinary (encode : Encoding N w) (x : Fin N) :
 <a id="source-20"></a>
 ### `QuantumOracle.CompressedQuery.inverseMarked`
 
-Source: `QuantumOracle/Model/CompressedQuery.lean:75–78`. Classification: `definition`.
+[`QuantumOracle/Model/CompressedQuery.lean`, lines 79–82](../QuantumOracle/Model/CompressedQuery.lean#L79-L82) · `definition`
 
 ```lean
 def inverseMarked (encode : Encoding N w) (x : Fin N) :
@@ -299,7 +294,7 @@ def inverseMarked (encode : Encoding N w) (x : Fin N) :
 <a id="source-21"></a>
 ### `QuantumOracle.Compression.State`
 
-Source: `QuantumOracle/Model/Compression.lean:21–21`. Classification: `type`.
+[`QuantumOracle/Model/Compression.lean`, lines 21–21](../QuantumOracle/Model/Compression.lean#L21-L21) · `type`
 
 ```lean
 abbrev State (N : ℕ) := EuclideanSpace ℂ (Database N)
@@ -308,10 +303,10 @@ abbrev State (N : ℕ) := EuclideanSpace ℂ (Database N)
 <a id="source-22"></a>
 ### `QuantumOracle.Compression.pC`
 
-Source: `QuantumOracle/Model/Compression.lean:34–37`. Classification: `definition`.
+[`QuantumOracle/Model/Compression.lean`, lines 34–37](../QuantumOracle/Model/Compression.lean#L34-L37) · `definition`
 
 ```lean
-/-- Carolan's actual permutation compression, on the entire database space. -/
+/-- Carolan's permutation compression at `x` . -/
 def pC (x : Fin N) : State N ≃ₗᵢ[ℂ] State N :=
   BlockOperator.transport (databaseEquiv x)
     (fun J => CompressionBlock.compression (Fresh J.val))
@@ -322,10 +317,10 @@ def pC (x : Fin N) : State N ≃ₗᵢ[ℂ] State N :=
 <a id="source-23"></a>
 ### `QuantumOracle.CompressionBlock.compression`
 
-Source: `QuantumOracle/Model/CompressionBlock.lean:21–24`. Classification: `definition`.
+[`QuantumOracle/Model/CompressionBlock.lean`, lines 18–21](../QuantumOracle/Model/CompressionBlock.lean#L18-L21) · `definition`
 
 ```lean
-/-- The local compression map, as an actual complex linear isometry equivalence. -/
+/-- The local compression swap as a linear isometry. -/
 def compression (α : Type*) [Fintype α] :
     EuclideanSpace ℂ (Option α) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Option α) :=
   orthonormalSwap (emptyKet α) (extensionUniform α)
@@ -336,7 +331,7 @@ def compression (α : Type*) [Fintype α] :
 <a id="source-24"></a>
 ### `QuantumOracle.CompressionIndex.Base`
 
-Source: `QuantumOracle/Model/CompressionIndex.lean:19–20`. Classification: `type`.
+[`QuantumOracle/Model/CompressionIndex.lean`, lines 17–18](../QuantumOracle/Model/CompressionIndex.lean#L17-L18) · `type`
 
 ```lean
 /-- A base database for compression at input `x`. -/
@@ -346,17 +341,17 @@ abbrev Base (x : Fin N) := {J : Database N // x ∉ J.domain}
 <a id="source-25"></a>
 ### `QuantumOracle.CompressionIndex.Fresh`
 
-Source: `QuantumOracle/Model/CompressionIndex.lean:22–23`. Classification: `type`.
+[`QuantumOracle/Model/CompressionIndex.lean`, lines 20–21](../QuantumOracle/Model/CompressionIndex.lean#L20-L21) · `type`
 
 ```lean
-/-- Unused output values of an actual partial-injective database. -/
+/-- Output values outside the image of the base database. -/
 abbrev Fresh (J : Database N) := {y : Fin N // y ∉ J.image}
 ```
 
 <a id="source-26"></a>
 ### `QuantumOracle.CompressionIndex.baseFintype`
 
-Source: `QuantumOracle/Model/CompressionIndex.lean:25–26`. Classification: `instance`.
+[`QuantumOracle/Model/CompressionIndex.lean`, lines 23–24](../QuantumOracle/Model/CompressionIndex.lean#L23-L24) · `instance`
 
 ```lean
 noncomputable instance baseFintype (x : Fin N) : Fintype (Base x) :=
@@ -366,7 +361,7 @@ noncomputable instance baseFintype (x : Fin N) : Fintype (Base x) :=
 <a id="source-27"></a>
 ### `QuantumOracle.CompressionIndex.freshFintype`
 
-Source: `QuantumOracle/Model/CompressionIndex.lean:28–29`. Classification: `instance`.
+[`QuantumOracle/Model/CompressionIndex.lean`, lines 26–27](../QuantumOracle/Model/CompressionIndex.lean#L26-L27) · `instance`
 
 ```lean
 noncomputable instance freshFintype (J : Database N) : Fintype (Fresh J) :=
@@ -376,27 +371,27 @@ noncomputable instance freshFintype (J : Database N) : Fintype (Fresh J) :=
 <a id="source-28"></a>
 ### `QuantumOracle.CompressionIndex.Index`
 
-Source: `QuantumOracle/Model/CompressionIndex.lean:31–32`. Classification: `type`.
+[`QuantumOracle/Model/CompressionIndex.lean`, lines 29–30](../QuantumOracle/Model/CompressionIndex.lean#L29-L30) · `type`
 
 ```lean
-/-- One undefined basis vector, followed by one vector for each fresh output. -/
+/-- Index the base by `none` and an extension by its fresh output. -/
 abbrev Index (x : Fin N) := Σ J : Base x, Option (Fresh J.val)
 ```
 
 <a id="source-29"></a>
 ### `QuantumOracle.CompressionIndex.decode`
 
-Source: `QuantumOracle/Model/CompressionIndex.lean:54–57`. Classification: `definition`.
+[`QuantumOracle/Model/CompressionIndex.lean`, lines 52–55](../QuantumOracle/Model/CompressionIndex.lean#L52-L55) · `definition`
 
 ```lean
-/-- Interpret block coordinates as actual databases. -/
+/-- Recover a database from its block coordinates. -/
 def decode (x : Fin N) : Index x → Database N
   | ⟨J, none⟩ => J.val
   | ⟨J, some y⟩ => J.val.set x y.val
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.CompressionIndex.decode`
 - `QuantumOracle.CompressionIndex.decode.match_1`
@@ -406,10 +401,10 @@ def decode (x : Fin N) : Index x → Database N
 <a id="source-30"></a>
 ### `QuantumOracle.CompressionIndex.databaseEquiv`
 
-Source: `QuantumOracle/Model/CompressionIndex.lean:108–110`. Classification: `definition`.
+[`QuantumOracle/Model/CompressionIndex.lean`, lines 106–108](../QuantumOracle/Model/CompressionIndex.lean#L106-L108) · `definition`
 
 ```lean
-/-- The genuine database basis is partitioned into its compression blocks. -/
+/-- The database basis is partitioned by the result of deleting the entry at `x` . -/
 noncomputable def databaseEquiv (x : Fin N) : Database N ≃ Index x :=
   (Equiv.ofBijective (decode x) ⟨decode_injective x, decode_surjective x⟩).symm
 ```
@@ -419,10 +414,10 @@ noncomputable def databaseEquiv (x : Fin N) : Database N ≃ Index x :=
 <a id="source-31"></a>
 ### `QuantumOracle.ConcreteExperiment.Algorithm`
 
-Source: `QuantumOracle/Model/ConcreteAlgorithm.lean:18–26`. Classification: `type`.
+[`QuantumOracle/Model/ConcreteAlgorithm.lean`, lines 17–25](../QuantumOracle/Model/ConcreteAlgorithm.lean#L17-L25) · `type`
 
 ```lean
-/-- Finite algorithms in the implemented pure/unitary query model. -/
+/-- An algorithm in the finite unitary query model. -/
 structure Algorithm (N w : ℕ) where
   auxDim : ℕ
   queries : ℕ
@@ -434,7 +429,7 @@ structure Algorithm (N w : ℕ) where
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.ConcreteExperiment.Algorithm`
 - `QuantumOracle.ConcreteExperiment.Algorithm.auxDim`
@@ -449,7 +444,7 @@ structure Algorithm (N w : ℕ) where
 <a id="source-32"></a>
 ### `QuantumOracle.ConcreteExperiment.Algorithm.Workspace`
 
-Source: `QuantumOracle/Model/ConcreteAlgorithm.lean:28–29`. Classification: `type`.
+[`QuantumOracle/Model/ConcreteAlgorithm.lean`, lines 27–28](../QuantumOracle/Model/ConcreteAlgorithm.lean#L27-L28) · `type`
 
 ```lean
 abbrev Algorithm.Workspace {N w : ℕ} (a : Algorithm N w) :=
@@ -461,7 +456,7 @@ abbrev Algorithm.Workspace {N w : ℕ} (a : Algorithm N w) :=
 <a id="source-33"></a>
 ### `QuantumOracle.ConcreteExperiment.exactVector`
 
-Source: `QuantumOracle/Model/ConcreteExperiment.lean:24–26`. Classification: `definition`.
+[`QuantumOracle/Model/ConcreteExperiment.lean`, lines 22–24](../QuantumOracle/Model/ConcreteExperiment.lean#L22-L24) · `definition`
 
 ```lean
 def exactVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
@@ -472,7 +467,7 @@ def exactVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
 <a id="source-34"></a>
 ### `QuantumOracle.ConcreteExperiment.compressedVector`
 
-Source: `QuantumOracle/Model/ConcreteExperiment.lean:28–30`. Classification: `definition`.
+[`QuantumOracle/Model/ConcreteExperiment.lean`, lines 26–28](../QuantumOracle/Model/ConcreteExperiment.lean#L26-L28) · `definition`
 
 ```lean
 def compressedVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
@@ -485,10 +480,10 @@ def compressedVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
 <a id="source-35"></a>
 ### `QuantumOracle.ConsistentState.amplitude`
 
-Source: `QuantumOracle/Model/ConsistentState.lean:30–32`. Classification: `definition`.
+[`QuantumOracle/Model/ConsistentState.lean`, lines 28–30](../QuantumOracle/Model/ConsistentState.lean#L28-L30) · `definition`
 
 ```lean
-/-- The manuscript's exact factorial amplitude. -/
+/-- The amplitude of a permutation extending the database. -/
 def amplitude (I : Database N) : ℝ :=
   (Real.sqrt ((N - I.size).factorial : ℝ))⁻¹
 ```
@@ -496,10 +491,10 @@ def amplitude (I : Database N) : ℝ :=
 <a id="source-36"></a>
 ### `QuantumOracle.ConsistentState.vector`
 
-Source: `QuantumOracle/Model/ConsistentState.lean:49–52`. Classification: `definition`.
+[`QuantumOracle/Model/ConsistentState.lean`, lines 47–50](../QuantumOracle/Model/ConsistentState.lean#L47-L50) · `definition`
 
 ```lean
-/-- Uniform superposition over the genuine permutations extending `I`. -/
+/-- The uniform superposition of permutations extending `I` . -/
 def vector (I : Database N) : EuclideanSpace ℂ (Perm N) := by
   classical
   exact WithLp.toLp 2 (fun π => if Extends I π then (amplitude I : ℂ) else 0)
@@ -510,7 +505,7 @@ def vector (I : Database N) : EuclideanSpace ℂ (Perm N) := by
 <a id="source-37"></a>
 ### `QuantumOracle.Database`
 
-Source: `QuantumOracle/Model/Database.lean:19–24`. Classification: `type`.
+[`QuantumOracle/Model/Database.lean`, lines 16–21](../QuantumOracle/Model/Database.lean#L16-L21) · `type`
 
 ```lean
 /-- A finite graph representing a partial injective function on `Fin N`. -/
@@ -522,7 +517,7 @@ structure Database (N : ℕ) where
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.Database`
 - `QuantumOracle.Database.casesOn`
@@ -538,7 +533,7 @@ structure Database (N : ℕ) where
 <a id="source-38"></a>
 ### `QuantumOracle.Database.instFintype`
 
-Source: `QuantumOracle/Model/Database.lean:40–40`. Classification: `instance`.
+[`QuantumOracle/Model/Database.lean`, lines 37–37](../QuantumOracle/Model/Database.lean#L37-L37) · `instance`
 
 ```lean
 noncomputable instance : Fintype (Database N) := Fintype.ofFinite _
@@ -547,7 +542,7 @@ noncomputable instance : Fintype (Database N) := Fintype.ofFinite _
 <a id="source-39"></a>
 ### `QuantumOracle.Database.empty`
 
-Source: `QuantumOracle/Model/Database.lean:42–46`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 39–43](../QuantumOracle/Model/Database.lean#L39-L43) · `definition`
 
 ```lean
 /-- The empty database, denoted `⊥_I` in the manuscript. -/
@@ -560,7 +555,7 @@ def empty : Database N where
 <a id="source-40"></a>
 ### `QuantumOracle.Database.domain`
 
-Source: `QuantumOracle/Model/Database.lean:48–49`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 45–46](../QuantumOracle/Model/Database.lean#L45-L46) · `definition`
 
 ```lean
 /-- The input points on which a database is defined. -/
@@ -570,7 +565,7 @@ def domain (I : Database N) : Finset (Fin N) := I.edges.image Prod.fst
 <a id="source-41"></a>
 ### `QuantumOracle.Database.image`
 
-Source: `QuantumOracle/Model/Database.lean:51–52`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 48–49](../QuantumOracle/Model/Database.lean#L48-L49) · `definition`
 
 ```lean
 /-- The values attained by a database. -/
@@ -580,17 +575,17 @@ def image (I : Database N) : Finset (Fin N) := I.edges.image Prod.snd
 <a id="source-42"></a>
 ### `QuantumOracle.Database.size`
 
-Source: `QuantumOracle/Model/Database.lean:54–55`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 51–52](../QuantumOracle/Model/Database.lean#L51-L52) · `definition`
 
 ```lean
-/-- Database size is its domain cardinality, as in the manuscript. -/
+/-- The size of a database is the cardinality of its domain. -/
 def size (I : Database N) : ℕ := I.domain.card
 ```
 
 <a id="source-43"></a>
 ### `QuantumOracle.Database.lookup`
 
-Source: `QuantumOracle/Model/Database.lean:84–86`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 81–83](../QuantumOracle/Model/Database.lean#L81-L83) · `definition`
 
 ```lean
 /-- The option-valued partial function encoded by the edge graph. -/
@@ -601,7 +596,7 @@ noncomputable def lookup (I : Database N) (x : Fin N) : Option (Fin N) :=
 <a id="source-44"></a>
 ### `QuantumOracle.Database.inverse`
 
-Source: `QuantumOracle/Model/Database.lean:124–136`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 121–133](../QuantumOracle/Model/Database.lean#L121-L133) · `definition`
 
 ```lean
 /-- Inversion exchanges input and output coordinates. -/
@@ -622,11 +617,10 @@ def inverse (I : Database N) : Database N where
 <a id="source-45"></a>
 ### `QuantumOracle.Database.set`
 
-Source: `QuantumOracle/Model/Database.lean:201–222`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 198–218](../QuantumOracle/Model/Database.lean#L198-L218) · `definition`
 
 ```lean
-/-- Set the edge at `x` to `y`, deleting the former edge at `x` and
-any conflicting preimage of `y`, exactly as in Section 2.2. -/
+/-- Set `I(x) = y` , deleting any old edge at `x` and any other preimage of `y` . -/
 def set (I : Database N) (x y : Fin N) : Database N where
   edges := insert (x, y) (I.edges.filter (fun e => e.1 ≠ x ∧ e.2 ≠ y))
   functional := by
@@ -652,7 +646,7 @@ def set (I : Database N) (x y : Fin N) : Database N where
 <a id="source-46"></a>
 ### `QuantumOracle.Database.update`
 
-Source: `QuantumOracle/Model/Database.lean:224–227`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 220–223](../QuantumOracle/Model/Database.lean#L220-L223) · `definition`
 
 ```lean
 /-- The manuscript's update, including deletion for an undefined value. -/
@@ -664,17 +658,17 @@ def update (I : Database N) (x : Fin N) : Option (Fin N) → Database N
 <a id="source-47"></a>
 ### `QuantumOracle.Database.level`
 
-Source: `QuantumOracle/Model/Database.lean:384–385`. Classification: `type`.
+[`QuantumOracle/Model/Database.lean`, lines 380–381](../QuantumOracle/Model/Database.lean#L380-L381) · `type`
 
 ```lean
-/-- The databases at a fixed level of the manuscript's direct sum. -/
+/-- The basis databases of size `t` . -/
 def level (N t : ℕ) := {I : Database N // I.size = t}
 ```
 
 <a id="source-48"></a>
 ### `QuantumOracle.BasisLookup.Bits`
 
-Source: `QuantumOracle/Model/Database.lean:403–404`. Classification: `type`.
+[`QuantumOracle/Model/Database.lean`, lines 399–400](../QuantumOracle/Model/Database.lean#L399-L400) · `type`
 
 ```lean
 /-- A fixed-length bit string. -/
@@ -684,7 +678,7 @@ abbrev Bits (w : ℕ) := Fin w → Bool
 <a id="source-49"></a>
 ### `QuantumOracle.BasisLookup.xor`
 
-Source: `QuantumOracle/Model/Database.lean:406–406`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 402–402](../QuantumOracle/Model/Database.lean#L402-L402) · `definition`
 
 ```lean
 def xor (z a : Bits w) : Bits w := fun i => Bool.xor (z i) (a i)
@@ -693,10 +687,10 @@ def xor (z a : Bits w) : Bits w := fun i => Bool.xor (z i) (a i)
 <a id="source-50"></a>
 ### `QuantumOracle.BasisLookup.xorPerm`
 
-Source: `QuantumOracle/Model/Database.lean:418–423`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 414–419](../QuantumOracle/Model/Database.lean#L414-L419) · `definition`
 
 ```lean
-/-- XOR with a fixed bit string is an actual permutation. -/
+/-- XOR with a fixed bit string permutes the answer register. -/
 def xorPerm (a : Bits w) : Equiv.Perm (Bits w) where
   toFun := fun z => xor z a
   invFun := fun z => xor z a
@@ -707,7 +701,7 @@ def xorPerm (a : Bits w) : Equiv.Perm (Bits w) where
 <a id="source-51"></a>
 ### `QuantumOracle.BasisLookup.bitXorPerm`
 
-Source: `QuantumOracle/Model/Database.lean:425–429`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 421–425](../QuantumOracle/Model/Database.lean#L421-L425) · `definition`
 
 ```lean
 def bitXorPerm (a : Bool) : Equiv.Perm Bool where
@@ -720,7 +714,7 @@ def bitXorPerm (a : Bool) : Equiv.Perm Bool where
 <a id="source-52"></a>
 ### `QuantumOracle.BasisLookup.liftLookup`
 
-Source: `QuantumOracle/Model/Database.lean:431–437`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 427–433](../QuantumOracle/Model/Database.lean#L427-L433) · `definition`
 
 ```lean
 /-- Apply a database-dependent output permutation, keeping the database. -/
@@ -735,7 +729,7 @@ def liftLookup {Y : Type*} (action : Database N → Equiv.Perm Y) :
 <a id="source-53"></a>
 ### `QuantumOracle.BasisLookup.Encoding`
 
-Source: `QuantumOracle/Model/Database.lean:450–451`. Classification: `type`.
+[`QuantumOracle/Model/Database.lean`, lines 446–447](../QuantumOracle/Model/Database.lean#L446-L447) · `type`
 
 ```lean
 /-- A representation by distinct bit strings, as required in Section 2.1. -/
@@ -745,7 +739,7 @@ abbrev Encoding (N w : ℕ) := Fin N ↪ Bits w
 <a id="source-54"></a>
 ### `QuantumOracle.BasisLookup.ordinaryAnswer`
 
-Source: `QuantumOracle/Model/Database.lean:453–457`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 449–453](../QuantumOracle/Model/Database.lean#L449-L453) · `definition`
 
 ```lean
 noncomputable def ordinaryAnswer (encode : Encoding N w) (I : Database N)
@@ -758,7 +752,7 @@ noncomputable def ordinaryAnswer (encode : Encoding N w) (I : Database N)
 <a id="source-55"></a>
 ### `QuantumOracle.BasisLookup.markedAnswer`
 
-Source: `QuantumOracle/Model/Database.lean:459–465`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 455–461](../QuantumOracle/Model/Database.lean#L455-L461) · `definition`
 
 ```lean
 /-- Marked answers encode a defined value as `(true, encode y)` and
@@ -773,7 +767,7 @@ noncomputable def markedAnswer (encode : Encoding N w) (I : Database N)
 <a id="source-56"></a>
 ### `QuantumOracle.BasisLookup.ordinary`
 
-Source: `QuantumOracle/Model/Database.lean:467–470`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 463–466](../QuantumOracle/Model/Database.lean#L463-L466) · `definition`
 
 ```lean
 /-- The manuscript's ordinary extended lookup `P_x` on basis states. -/
@@ -785,7 +779,7 @@ noncomputable def ordinary (encode : Encoding N w) (x : Fin N) :
 <a id="source-57"></a>
 ### `QuantumOracle.BasisLookup.marked`
 
-Source: `QuantumOracle/Model/Database.lean:472–477`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 468–473](../QuantumOracle/Model/Database.lean#L468-L473) · `definition`
 
 ```lean
 /-- The marked extended lookup, including an arbitrary marker-qubit value. -/
@@ -799,10 +793,10 @@ noncomputable def marked (encode : Encoding N w) (x : Fin N) :
 <a id="source-58"></a>
 ### `QuantumOracle.BasisLookup.flip`
 
-Source: `QuantumOracle/Model/Database.lean:522–527`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 518–523](../QuantumOracle/Model/Database.lean#L518-L523) · `definition`
 
 ```lean
-/-- Database inversion, with an arbitrary unchanged output register. -/
+/-- Invert the database and preserve the output register. -/
 def flip {Y : Type*} : Equiv.Perm (Y × Database N) where
   toFun := fun zI => (zI.1, zI.2.inverse)
   invFun := fun zI => (zI.1, zI.2.inverse)
@@ -813,10 +807,10 @@ def flip {Y : Type*} : Equiv.Perm (Y × Database N) where
 <a id="source-59"></a>
 ### `QuantumOracle.BasisLookup.controlled`
 
-Source: `QuantumOracle/Model/Database.lean:552–557`. Classification: `definition`.
+[`QuantumOracle/Model/Database.lean`, lines 548–553](../QuantumOracle/Model/Database.lean#L548-L553) · `definition`
 
 ```lean
-/-- A coherent-control basis permutation. Its linear lift remains to be proved. -/
+/-- Select a basis permutation by a coherent control. -/
 def controlled {Y : Type*} (e : Equiv.Perm Y) : Equiv.Perm (Bool × Y) where
   toFun := fun cy => (cy.1, if cy.1 then e cy.2 else cy.2)
   invFun := fun cy => (cy.1, if cy.1 then e.symm cy.2 else cy.2)
@@ -829,21 +823,20 @@ def controlled {Y : Type*} (e : Equiv.Perm Y) : Equiv.Perm (Bool × Y) where
 <a id="source-60"></a>
 ### `QuantumOracle.ExactCoherentQuery.Args`
 
-Source: `QuantumOracle/Model/ExactCoherentQuery.lean:21–22`. Classification: `type`.
+[`QuantumOracle/Model/ExactCoherentQuery.lean`, lines 19–20](../QuantumOracle/Model/ExactCoherentQuery.lean#L19-L20) · `type`
 
 ```lean
-/-- Enable, direction/point, and marker/output registers. -/
+/-- The enable, direction, input, marker and answer registers. -/
 abbrev Args (N w : ℕ) := Bool × ((Bool × Fin N) × (Bool × Bits w))
 ```
 
 <a id="source-61"></a>
 ### `QuantumOracle.ExactCoherentQuery.argumentBasis`
 
-Source: `QuantumOracle/Model/ExactCoherentQuery.lean:56–62`. Classification: `definition`.
+[`QuantumOracle/Model/ExactCoherentQuery.lean`, lines 54–59](../QuantumOracle/Model/ExactCoherentQuery.lean#L54-L59) · `definition`
 
 ```lean
-/-- For one fixed permutation, the enable and input registers coherently control
-the reversible output update. -/
+/-- For a fixed permutation, the query arguments control the reversible answer update. -/
 def argumentBasis (encode : Encoding N w) (marked : Bool)
     (π : Equiv.Perm (Fin N)) : Equiv.Perm (Args N w) :=
   BasisLookup.controlled (Query.indexedBasis fun ix : Bool × Fin N =>
@@ -854,10 +847,10 @@ def argumentBasis (encode : Encoding N w) (marked : Bool)
 <a id="source-62"></a>
 ### `QuantumOracle.ExactCoherentQuery.queryBasis`
 
-Source: `QuantumOracle/Model/ExactCoherentQuery.lean:78–81`. Classification: `definition`.
+[`QuantumOracle/Model/ExactCoherentQuery.lean`, lines 75–78](../QuantumOracle/Model/ExactCoherentQuery.lean#L75-L78) · `definition`
 
 ```lean
-/-- The concrete permutation-query basis map, with an unchanged oracle register. -/
+/-- The query permutes the basis states while preserving the permutation register. -/
 def queryBasis (encode : Encoding N w) (marked : Bool) :
     Equiv.Perm (Args N w × Equiv.Perm (Fin N)) :=
   Query.registerBasis (argumentBasis encode marked)
@@ -866,11 +859,10 @@ def queryBasis (encode : Encoding N w) (marked : Bool) :
 <a id="source-63"></a>
 ### `QuantumOracle.ExactCoherentQuery.query`
 
-Source: `QuantumOracle/Model/ExactCoherentQuery.lean:108–113`. Classification: `definition`.
+[`QuantumOracle/Model/ExactCoherentQuery.lean`, lines 105–109](../QuantumOracle/Model/ExactCoherentQuery.lean#L105-L109) · `definition`
 
 ```lean
-/-- Exact ordinary (`marked = false`) and marked (`marked = true`) queries on
-the same complete coherent argument space. -/
+/-- The ordinary and marked query operators on the same registers. -/
 def query (encode : Encoding N w) (marked : Bool) :
     EuclideanSpace ℂ (Args N w × Equiv.Perm (Fin N)) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Args N w × Equiv.Perm (Fin N)) :=
@@ -882,10 +874,10 @@ def query (encode : Encoding N w) (marked : Bool) :
 <a id="source-64"></a>
 ### `QuantumOracle.ExactExecution.initial`
 
-Source: `QuantumOracle/Model/ExactExecution.lean:21–24`. Classification: `definition`.
+[`QuantumOracle/Model/ExactExecution.lean`, lines 21–24](../QuantumOracle/Model/ExactExecution.lean#L21-L24) · `definition`
 
 ```lean
-/-- An arbitrary workspace state tensored with the actual uniform permutation state. -/
+/-- Tensor a workspace state with the uniform permutation state. -/
 def initial (N : ℕ) (φ : EuclideanSpace ℂ A) :
     EuclideanSpace ℂ (A × Perm N) :=
   WithLp.toLp 2 (fun aπ => φ aπ.1 * ConsistentState.vector Database.empty aπ.2)
@@ -894,7 +886,7 @@ def initial (N : ℕ) (φ : EuclideanSpace ℂ A) :
 <a id="source-65"></a>
 ### `QuantumOracle.ExactExecution.Workspace`
 
-Source: `QuantumOracle/Model/ExactExecution.lean:68–69`. Classification: `type`.
+[`QuantumOracle/Model/ExactExecution.lean`, lines 69–70](../QuantumOracle/Model/ExactExecution.lean#L69-L70) · `type`
 
 ```lean
 /-- The adversary can jointly manipulate private memory and every query argument. -/
@@ -904,12 +896,11 @@ abbrev Workspace (Aux : Type*) (N w : ℕ) := Aux × Args N w
 <a id="source-66"></a>
 ### `QuantumOracle.ExactExecution.run`
 
-Source: `QuantumOracle/Model/ExactExecution.lean:71–81`. Classification: `definition`.
+[`QuantumOracle/Model/ExactExecution.lean`, lines 72–81](../QuantumOracle/Model/ExactExecution.lean#L72-L81) · `definition`
 
 ```lean
-/-- Actual execution with an arbitrary workspace unitary before the first query and
-after each subsequent query. The Boolean schedule chooses ordinary or marked
-queries; enable, direction, point, marker, and answer remain coherent registers. -/
+/-- Apply a workspace unitary before the first query and after each subsequent query. The
+schedule specifies which queries are marked. -/
 def run (encode : Encoding N w) (marked : ℕ → Bool)
     (gates : ℕ → EuclideanSpace ℂ (Workspace Aux N w) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Workspace Aux N w))
@@ -921,7 +912,7 @@ def run (encode : Encoding N w) (marked : ℕ → Bool)
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.ExactExecution.run`
 - `QuantumOracle.ExactExecution.run._f`
@@ -934,11 +925,11 @@ def run (encode : Encoding N w) (marked : ℕ → Bool)
 <a id="source-67"></a>
 ### `QuantumOracle.ExactQueryGrowth.liftedQuery`
 
-Source: `QuantumOracle/Model/ExactQueryGrowth.lean:40–47`. Classification: `definition`.
+[`QuantumOracle/Model/ExactQueryGrowth.lean`, lines 38–45](../QuantumOracle/Model/ExactQueryGrowth.lean#L38-L45) · `definition`
 
 ```lean
-/-- The actual coherent query, tensored with the identity on an auxiliary register.
-The reassociation keeps the full workspace on the left of the oracle register. -/
+/-- Tensor the query with the identity on an auxiliary register, keeping the workspace to the
+left of the permutation register. -/
 def liftedQuery (Aux : Type*) [Fintype Aux] (encode : BasisLookup.Encoding N w)
     (marked : Bool) :
     EuclideanSpace ℂ ((Aux × Args N w) × Perm N) ≃ₗᵢ[ℂ]
@@ -952,7 +943,7 @@ def liftedQuery (Aux : Type*) [Fintype Aux] (encode : BasisLookup.Encoding N w)
 <a id="source-68"></a>
 ### `QuantumOracle.ExtensionOperator.Level`
 
-Source: `QuantumOracle/Model/ExtensionOperator.lean:21–21`. Classification: `type`.
+[`QuantumOracle/Model/ExtensionOperator.lean`, lines 21–21](../QuantumOracle/Model/ExtensionOperator.lean#L21-L21) · `type`
 
 ```lean
 abbrev Level (N t : ℕ) := Database.level N t
@@ -961,7 +952,7 @@ abbrev Level (N t : ℕ) := Database.level N t
 <a id="source-69"></a>
 ### `QuantumOracle.ExtensionOperator.levelFintype`
 
-Source: `QuantumOracle/Model/ExtensionOperator.lean:23–26`. Classification: `instance`.
+[`QuantumOracle/Model/ExtensionOperator.lean`, lines 23–26](../QuantumOracle/Model/ExtensionOperator.lean#L23-L26) · `instance`
 
 ```lean
 noncomputable instance levelFintype (N t : ℕ) : Fintype (Level N t) := by
@@ -973,10 +964,10 @@ noncomputable instance levelFintype (N t : ℕ) : Fintype (Level N t) := by
 <a id="source-70"></a>
 ### `QuantumOracle.ExtensionOperator.matrix`
 
-Source: `QuantumOracle/Model/ExtensionOperator.lean:31–33`. Classification: `definition`.
+[`QuantumOracle/Model/ExtensionOperator.lean`, lines 31–33](../QuantumOracle/Model/ExtensionOperator.lean#L31-L33) · `definition`
 
 ```lean
-/-- Columns are the actual normalized consistent-permutation vectors. -/
+/-- Each matrix column is the completion state of a database. -/
 def matrix (N t : ℕ) : Matrix (Perm N) (Level N t) ℂ :=
   fun π I => ConsistentState.vector I.val π
 ```
@@ -984,10 +975,10 @@ def matrix (N t : ℕ) : Matrix (Perm N) (Level N t) ℂ :=
 <a id="source-71"></a>
 ### `QuantumOracle.ExtensionOperator.T`
 
-Source: `QuantumOracle/Model/ExtensionOperator.lean:35–38`. Classification: `definition`.
+[`QuantumOracle/Model/ExtensionOperator.lean`, lines 35–38](../QuantumOracle/Model/ExtensionOperator.lean#L35-L38) · `definition`
 
 ```lean
-/-- The manuscript's `T_{N,t}` as a concrete complex linear map. -/
+/-- The completion map from size-t database states to permutation states. -/
 def T (N t : ℕ) :
     EuclideanSpace ℂ (Level N t) →ₗ[ℂ] EuclideanSpace ℂ (Perm N) :=
   (matrix N t).toEuclideanLin
@@ -998,10 +989,10 @@ def T (N t : ℕ) :
 <a id="source-72"></a>
 ### `QuantumOracle.FinitePurification.reducedFin`
 
-Source: `QuantumOracle/Model/FinitePurification.lean:21–24`. Classification: `definition`.
+[`QuantumOracle/Model/FinitePurification.lean`, lines 19–22](../QuantumOracle/Model/FinitePurification.lean#L19-L22) · `definition`
 
 ```lean
-/-- Actual workspace reduction, expressed in a numbered finite basis. -/
+/-- The reduced workspace matrix in a numbered finite basis. -/
 def reducedFin (ψ : EuclideanSpace ℂ (A × O)) : ReducedState (Fintype.card A) :=
   fun a b => HiddenIsometry.reduced ψ ((Fintype.equivFin A).symm a)
     ((Fintype.equivFin A).symm b)
@@ -1010,10 +1001,10 @@ def reducedFin (ψ : EuclideanSpace ℂ (A × O)) : ReducedState (Fintype.card A
 <a id="source-73"></a>
 ### `QuantumOracle.FinitePurification.coordinateIsometry`
 
-Source: `QuantumOracle/Model/FinitePurification.lean:26–30`. Classification: `definition`.
+[`QuantumOracle/Model/FinitePurification.lean`, lines 24–28](../QuantumOracle/Model/FinitePurification.lean#L24-L28) · `definition`
 
 ```lean
-/-- A change of basis labels only, on both actual registers. -/
+/-- Reindex the workspace and hidden-register bases. -/
 def coordinateIsometry (A O : Type*) [Fintype A] [Fintype O] :
     EuclideanSpace ℂ (A × O) ≃ₗᵢ[ℂ]
       PureState (Fintype.card A) (Fintype.card O) :=
@@ -1023,7 +1014,7 @@ def coordinateIsometry (A O : Type*) [Fintype A] [Fintype O] :
 <a id="source-74"></a>
 ### `QuantumOracle.FinitePurification.coordinateState`
 
-Source: `QuantumOracle/Model/FinitePurification.lean:32–33`. Classification: `definition`.
+[`QuantumOracle/Model/FinitePurification.lean`, lines 30–31](../QuantumOracle/Model/FinitePurification.lean#L30-L31) · `definition`
 
 ```lean
 def coordinateState (ψ : EuclideanSpace ℂ (A × O)) :
@@ -1035,18 +1026,18 @@ def coordinateState (ψ : EuclideanSpace ℂ (A × O)) :
 <a id="source-75"></a>
 ### `QuantumOracle.HarmonicLayers.H`
 
-Source: `QuantumOracle/Model/HarmonicLayers.lean:19–23`. Classification: `definition`.
+[`QuantumOracle/Model/HarmonicLayers.lean`, lines 18–22](../QuantumOracle/Model/HarmonicLayers.lean#L18-L22) · `definition`
 
 ```lean
-/-- Degree zero is the uniform line; each later degree is the orthogonal
-increment of the actual consistent-state filtration. -/
+/-- Degree zero is the uniform line. Higher degrees are the successive orthogonal increments of
+the knowledge spaces. -/
 def H (N : ℕ) : ℕ → Submodule ℂ (EuclideanSpace ℂ (Perm N))
   | 0 => K N 0
   | t + 1 => K N (t + 1) ⊓ (K N t)ᗮ
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.HarmonicLayers.H`
 - `QuantumOracle.HarmonicLayers.H.match_1`
@@ -1058,7 +1049,7 @@ def H (N : ℕ) : ℕ → Submodule ℂ (EuclideanSpace ℂ (Perm N))
 <a id="source-76"></a>
 ### `QuantumOracle.HiddenIsometry.reduced`
 
-Source: `QuantumOracle/Model/HiddenIsometry.lean:22–24`. Classification: `definition`.
+[`QuantumOracle/Model/HiddenIsometry.lean`, lines 20–22](../QuantumOracle/Model/HiddenIsometry.lean#L20-L22) · `definition`
 
 ```lean
 /-- Finite partial trace over the hidden register, on any finite basis types. -/
@@ -1069,10 +1060,10 @@ def reduced (ψ : EuclideanSpace ℂ (A × O)) : Matrix A A ℂ :=
 <a id="source-77"></a>
 ### `QuantumOracle.HiddenIsometry.onOracle`
 
-Source: `QuantumOracle/Model/HiddenIsometry.lean:44–65`. Classification: `definition`.
+[`QuantumOracle/Model/HiddenIsometry.lean`, lines 42–63](../QuantumOracle/Model/HiddenIsometry.lean#L42-L63) · `definition`
 
 ```lean
-/-- Apply an actual hidden-register isometry independently at each workspace coordinate. -/
+/-- Apply a hidden-register isometry at each workspace coordinate. -/
 def onOracle (A : Type*) [Fintype A]
     (W : EuclideanSpace ℂ O →ₗᵢ[ℂ] EuclideanSpace ℂ P) :
     EuclideanSpace ℂ (A × O) →ₗᵢ[ℂ] EuclideanSpace ℂ (A × P) where
@@ -1101,10 +1092,10 @@ def onOracle (A : Type*) [Fintype A]
 <a id="source-78"></a>
 ### `QuantumOracle.KnowledgeSpace.K`
 
-Source: `QuantumOracle/Model/KnowledgeSpace.lean:21–23`. Classification: `definition`.
+[`QuantumOracle/Model/KnowledgeSpace.lean`, lines 20–22](../QuantumOracle/Model/KnowledgeSpace.lean#L20-L22) · `definition`
 
 ```lean
-/-- The manuscript's span of size-t consistent-permutation states. -/
+/-- The span of completion states of size-t databases. -/
 def K (N t : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Perm N)) :=
   Submodule.span ℂ (Set.range (fun I : ExtensionOperator.Level N t => vector I.val))
 ```
@@ -1114,10 +1105,10 @@ def K (N t : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Perm N)) :=
 <a id="source-79"></a>
 ### `QuantumOracle.LevelEmbedding.embed`
 
-Source: `QuantumOracle/Model/LevelEmbedding.lean:20–51`. Classification: `definition`.
+[`QuantumOracle/Model/LevelEmbedding.lean`, lines 19–50](../QuantumOracle/Model/LevelEmbedding.lean#L19-L50) · `definition`
 
 ```lean
-/-- Actual zero padding from one database size to the full database register. -/
+/-- Extend a vector on size-t databases by zero. -/
 def embed (N t : ℕ) :
     EuclideanSpace ℂ (Level N t) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database N) := by
   classical
@@ -1156,7 +1147,7 @@ def embed (N t : ℕ) :
 <a id="source-80"></a>
 ### `QuantumOracle.MatrixPolar.gramSqrt`
 
-Source: `QuantumOracle/Model/MatrixPolar.lean:22–23`. Classification: `definition`.
+[`QuantumOracle/Model/MatrixPolar.lean`, lines 21–22](../QuantumOracle/Model/MatrixPolar.lean#L21-L22) · `definition`
 
 ```lean
 /-- The canonical positive square root of the domain Gram matrix. -/
@@ -1166,20 +1157,20 @@ def gramSqrt (A : Matrix R C ℂ) : Matrix C C ℂ := CFC.sqrt (Aᴴ * A)
 <a id="source-81"></a>
 ### `QuantumOracle.MatrixPolar.normalize`
 
-Source: `QuantumOracle/Model/MatrixPolar.lean:25–26`. Classification: `definition`.
+[`QuantumOracle/Model/MatrixPolar.lean`, lines 24–25](../QuantumOracle/Model/MatrixPolar.lean#L24-L25) · `definition`
 
 ```lean
-/-- Actual positive polar normalization, defined using the inverse square root. -/
+/-- Multiply the matrix by the inverse positive square root of its Gram matrix. -/
 def normalize (A : Matrix R C ℂ) : Matrix R C ℂ := A * (gramSqrt A)⁻¹
 ```
 
 <a id="source-82"></a>
 ### `QuantumOracle.MatrixPolar.isometry`
 
-Source: `QuantumOracle/Model/MatrixPolar.lean:105–108`. Classification: `definition`.
+[`QuantumOracle/Model/MatrixPolar.lean`, lines 105–108](../QuantumOracle/Model/MatrixPolar.lean#L105-L108) · `definition`
 
 ```lean
-/-- The bundled Euclidean isometry is exactly the positive polar matrix. -/
+/-- The linear isometry represented by the normalized matrix. -/
 def isometry (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec) :
     EuclideanSpace ℂ C →ₗᵢ[ℂ] EuclideanSpace ℂ R :=
   (normalize A).toEuclideanLin.isometryOfInner (normalize_inner A hA)
@@ -1190,11 +1181,10 @@ def isometry (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec) :
 <a id="source-83"></a>
 ### `QuantumOracle.orthonormalSwap`
 
-Source: `QuantumOracle/Model/OrthonormalSwap.lean:19–22`. Classification: `definition`.
+[`QuantumOracle/Model/OrthonormalSwap.lean`, lines 17–19](../QuantumOracle/Model/OrthonormalSwap.lean#L17-L19) · `definition`
 
 ```lean
-/-- Reflection in the hyperplane perpendicular to `e - u`.
-No unproved isometry hypothesis is part of this definition. -/
+/-- Reflection in the hyperplane perpendicular to `e - u` . -/
 def orthonormalSwap (e u : E) : E ≃ₗᵢ[ℂ] E :=
   (ℂ ∙ (e - u))ᗮ.reflection
 ```
@@ -1204,10 +1194,10 @@ def orthonormalSwap (e u : E) : E ≃ₗᵢ[ℂ] E :=
 <a id="source-84"></a>
 ### `QuantumOracle.OutputDiscard.discardIsometry`
 
-Source: `QuantumOracle/Model/OutputDiscard.lean:19–22`. Classification: `definition`.
+[`QuantumOracle/Model/OutputDiscard.lean`, lines 18–21](../QuantumOracle/Model/OutputDiscard.lean#L18-L21) · `definition`
 
 ```lean
-/-- Reassociate an actual workspace factor into the hidden register. -/
+/-- Reassociate a workspace factor with the hidden register. -/
 def discardIsometry (e : A ≃ B × D) :
     EuclideanSpace ℂ (A × O) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (B × (D × O)) :=
   Query.linearLift ((Equiv.prodCongr e (Equiv.refl O)).trans (Equiv.prodAssoc B D O))
@@ -1216,7 +1206,7 @@ def discardIsometry (e : A ≃ B × D) :
 <a id="source-85"></a>
 ### `QuantumOracle.OutputDiscard.discardVector`
 
-Source: `QuantumOracle/Model/OutputDiscard.lean:24–25`. Classification: `definition`.
+[`QuantumOracle/Model/OutputDiscard.lean`, lines 23–24](../QuantumOracle/Model/OutputDiscard.lean#L23-L24) · `definition`
 
 ```lean
 def discardVector (e : A ≃ B × D) (ψ : EuclideanSpace ℂ (A × O)) :
@@ -1228,12 +1218,11 @@ def discardVector (e : A ≃ B × D) (ψ : EuclideanSpace ℂ (A × O)) :
 <a id="source-86"></a>
 ### `QuantumOracle.OutputExperiment.Algorithm`
 
-Source: `QuantumOracle/Model/OutputExperiment.lean:24–33`. Classification: `type`.
+[`QuantumOracle/Model/OutputExperiment.lean`, lines 23–31](../QuantumOracle/Model/OutputExperiment.lean#L23-L31) · `type`
 
 ```lean
-/-- An implemented finite unitary algorithm together with its chosen final
-output factor. Both finite basis types are data, allowing the entire original
-workspace as a special case without changing its coordinate convention. -/
+/-- A finite unitary algorithm with a factorization of its final workspace into retained and
+discarded registers. -/
 structure Algorithm (N w : ℕ) where
   base : ConcreteExperiment.Algorithm N w
   Output : Type
@@ -1244,7 +1233,7 @@ structure Algorithm (N w : ℕ) where
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.OutputExperiment.Algorithm`
 - `QuantumOracle.OutputExperiment.Algorithm.Discard`
@@ -1260,7 +1249,7 @@ structure Algorithm (N w : ℕ) where
 <a id="source-87"></a>
 ### `QuantumOracle.OutputExperiment.exactVector`
 
-Source: `QuantumOracle/Model/OutputExperiment.lean:46–48`. Classification: `definition`.
+[`QuantumOracle/Model/OutputExperiment.lean`, lines 44–46](../QuantumOracle/Model/OutputExperiment.lean#L44-L46) · `definition`
 
 ```lean
 def exactVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
@@ -1271,7 +1260,7 @@ def exactVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
 <a id="source-88"></a>
 ### `QuantumOracle.OutputExperiment.compressedVector`
 
-Source: `QuantumOracle/Model/OutputExperiment.lean:50–52`. Classification: `definition`.
+[`QuantumOracle/Model/OutputExperiment.lean`, lines 48–50](../QuantumOracle/Model/OutputExperiment.lean#L48-L50) · `definition`
 
 ```lean
 def compressedVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
@@ -1282,7 +1271,7 @@ def compressedVector (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
 <a id="source-89"></a>
 ### `QuantumOracle.OutputExperiment.exactFinal`
 
-Source: `QuantumOracle/Model/OutputExperiment.lean:62–63`. Classification: `definition`.
+[`QuantumOracle/Model/OutputExperiment.lean`, lines 60–61](../QuantumOracle/Model/OutputExperiment.lean#L60-L61) · `definition`
 
 ```lean
 def exactFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
@@ -1292,7 +1281,7 @@ def exactFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
 <a id="source-90"></a>
 ### `QuantumOracle.OutputExperiment.compressedFinal`
 
-Source: `QuantumOracle/Model/OutputExperiment.lean:65–66`. Classification: `definition`.
+[`QuantumOracle/Model/OutputExperiment.lean`, lines 63–64](../QuantumOracle/Model/OutputExperiment.lean#L63-L64) · `definition`
 
 ```lean
 def compressedFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
@@ -1302,7 +1291,7 @@ def compressedFinal (encode : BasisLookup.Encoding N w) (a : Algorithm N w) :
 <a id="source-91"></a>
 ### `QuantumOracle.OutputExperiment.family`
 
-Source: `QuantumOracle/Model/OutputExperiment.lean:114–119`. Classification: `definition`.
+[`QuantumOracle/Model/OutputExperiment.lean`, lines 112–117](../QuantumOracle/Model/OutputExperiment.lean#L112-L117) · `definition`
 
 ```lean
 def family (encode : BasisLookup.Encoding N w) : ExperimentFamily (Algorithm N w) where
@@ -1316,10 +1305,10 @@ def family (encode : BasisLookup.Encoding N w) : ExperimentFamily (Algorithm N w
 <a id="source-92"></a>
 ### `QuantumOracle.OutputExperiment.Dist`
 
-Source: `QuantumOracle/Model/OutputExperiment.lean:121–122`. Classification: `definition`.
+[`QuantumOracle/Model/OutputExperiment.lean`, lines 119–120](../QuantumOracle/Model/OutputExperiment.lean#L119-L120) · `definition`
 
 ```lean
-/-- The supremum now also ranges over all finite final output decompositions. -/
+/-- Worst-case purification distance over algorithms and choices of final output register. -/
 def Dist (encode : BasisLookup.Encoding N w) (q : ℕ) : ℝ := (family encode).Dist q
 ```
 
@@ -1328,7 +1317,7 @@ def Dist (encode : BasisLookup.Encoding N w) (q : ℕ) : ℝ := (family encode).
 <a id="source-93"></a>
 ### `QuantumOracle.PermutationExtensions.Perm`
 
-Source: `QuantumOracle/Model/PermutationExtensions.lean:11–11`. Classification: `type`.
+[`QuantumOracle/Model/PermutationExtensions.lean`, lines 12–12](../QuantumOracle/Model/PermutationExtensions.lean#L12-L12) · `type`
 
 ```lean
 abbrev Perm (N : ℕ) := Equiv.Perm (Fin N)
@@ -1337,10 +1326,10 @@ abbrev Perm (N : ℕ) := Equiv.Perm (Fin N)
 <a id="source-94"></a>
 ### `QuantumOracle.PermutationExtensions.Extends`
 
-Source: `QuantumOracle/Model/PermutationExtensions.lean:15–17`. Classification: `type`.
+[`QuantumOracle/Model/PermutationExtensions.lean`, lines 16–18](../QuantumOracle/Model/PermutationExtensions.lean#L16-L18) · `type`
 
 ```lean
-/-- A genuine permutation agrees with every recorded edge of the database. -/
+/-- A permutation extends a database if it agrees with every recorded pair. -/
 def Extends (I : Database N) (π : Perm N) : Prop :=
   ∀ x y, (x, y) ∈ I.edges → π x = y
 ```
@@ -1350,10 +1339,10 @@ def Extends (I : Database N) (π : Perm N) : Prop :=
 <a id="source-95"></a>
 ### `QuantumOracle.PolarEmbedding.matrix`
 
-Source: `QuantumOracle/Model/PolarEmbedding.lean:25–27`. Classification: `definition`.
+[`QuantumOracle/Model/PolarEmbedding.lean`, lines 21–23](../QuantumOracle/Model/PolarEmbedding.lean#L21-L23) · `definition`
 
 ```lean
-/-- The matrix of the actual assembled degree map in the Euclidean bases. -/
+/-- The matrix of `RawEmbedding.total` in the permutation and database bases. -/
 def matrix (N : ℕ) : Matrix (Database N) (Perm N) ℂ :=
   Matrix.toEuclideanLin.symm (RawEmbedding.total N)
 ```
@@ -1361,10 +1350,10 @@ def matrix (N : ℕ) : Matrix (Database N) (Perm N) ℂ :=
 <a id="source-96"></a>
 ### `QuantumOracle.PolarEmbedding.candidate`
 
-Source: `QuantumOracle/Model/PolarEmbedding.lean:49–52`. Classification: `definition`.
+[`QuantumOracle/Model/PolarEmbedding.lean`, lines 46–49](../QuantumOracle/Model/PolarEmbedding.lean#L46-L49) · `definition`
 
 ```lean
-/-- Canonical positive polar normalization of the actual assembled map. -/
+/-- The permutation-state isometry obtained by polar normalization. -/
 def candidate (N : ℕ) :
     EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] Compression.State N :=
   MatrixPolar.isometry (matrix N) (matrix_mulVec_injective N)
@@ -1375,10 +1364,10 @@ def candidate (N : ℕ) :
 <a id="source-97"></a>
 ### `QuantumOracle.ProjectorPurification.project`
 
-Source: `QuantumOracle/Model/ProjectorPurification.lean:26–29`. Classification: `definition`.
+[`QuantumOracle/Model/ProjectorPurification.lean`, lines 24–27](../QuantumOracle/Model/ProjectorPurification.lean#L24-L27) · `definition`
 
 ```lean
-/-- Lift the output's Hilbert orthogonal projection to the actual joint vector. -/
+/-- Apply the orthogonal projection to the output factor of the joint vector. -/
 def project (P : Submodule ℂ (EuclideanSpace ℂ (Fin d))) :
     PureState d n →ₗ[ℂ] PureState d n :=
   onWorkspace (Fin n) P.starProjection.toLinearMap
@@ -1389,7 +1378,7 @@ def project (P : Submodule ℂ (EuclideanSpace ℂ (Fin d))) :
 <a id="source-98"></a>
 ### `QuantumOracle.PureState`
 
-Source: `QuantumOracle/Model/PurificationDistance.lean:19–19`. Classification: `type`.
+[`QuantumOracle/Model/PurificationDistance.lean`, lines 18–18](../QuantumOracle/Model/PurificationDistance.lean#L18-L18) · `type`
 
 ```lean
 abbrev PureState (d n : ℕ) := EuclideanSpace ℂ (Fin d × Fin n)
@@ -1398,7 +1387,7 @@ abbrev PureState (d n : ℕ) := EuclideanSpace ℂ (Fin d × Fin n)
 <a id="source-99"></a>
 ### `QuantumOracle.ReducedState`
 
-Source: `QuantumOracle/Model/PurificationDistance.lean:20–20`. Classification: `type`.
+[`QuantumOracle/Model/PurificationDistance.lean`, lines 19–19](../QuantumOracle/Model/PurificationDistance.lean#L19-L19) · `type`
 
 ```lean
 abbrev ReducedState (d : ℕ) := Matrix (Fin d) (Fin d) ℂ
@@ -1407,7 +1396,7 @@ abbrev ReducedState (d : ℕ) := Matrix (Fin d) (Fin d) ℂ
 <a id="source-100"></a>
 ### `QuantumOracle.reducedState`
 
-Source: `QuantumOracle/Model/PurificationDistance.lean:22–24`. Classification: `definition`.
+[`QuantumOracle/Model/PurificationDistance.lean`, lines 21–23](../QuantumOracle/Model/PurificationDistance.lean#L21-L23) · `definition`
 
 ```lean
 /-- Partial trace of the rank-one matrix `|ψ⟩⟨ψ|` over the common ancilla. -/
@@ -1418,11 +1407,11 @@ def reducedState {d n : ℕ} (ψ : PureState d n) : ReducedState d :=
 <a id="source-101"></a>
 ### `QuantumOracle.CommonPurification`
 
-Source: `QuantumOracle/Model/PurificationDistance.lean:26–35`. Classification: `type`.
+[`QuantumOracle/Model/PurificationDistance.lean`, lines 25–34](../QuantumOracle/Model/PurificationDistance.lean#L25-L34) · `type`
 
 ```lean
-/-- An actual pair of normalized purifications of the given reduced states.
-The common ambient space is part of the witness. -/
+/-- A pair of normalized purifications of the specified reduced states on a common finite
+ancilla. -/
 structure CommonPurification {d : ℕ} (ρ σ : ReducedState d) where
   ancillaDim : ℕ
   exactVector : PureState d ancillaDim
@@ -1434,7 +1423,7 @@ structure CommonPurification {d : ℕ} (ρ σ : ReducedState d) where
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.CommonPurification`
 - `QuantumOracle.CommonPurification.ancillaDim`
@@ -1447,7 +1436,7 @@ structure CommonPurification {d : ℕ} (ρ σ : ReducedState d) where
 <a id="source-102"></a>
 ### `QuantumOracle.CommonPurification.distance`
 
-Source: `QuantumOracle/Model/PurificationDistance.lean:37–39`. Classification: `definition`.
+[`QuantumOracle/Model/PurificationDistance.lean`, lines 36–38](../QuantumOracle/Model/PurificationDistance.lean#L36-L38) · `definition`
 
 ```lean
 def CommonPurification.distance {d : ℕ} {ρ σ : ReducedState d}
@@ -1458,10 +1447,10 @@ def CommonPurification.distance {d : ℕ} {ρ σ : ReducedState d}
 <a id="source-103"></a>
 ### `QuantumOracle.purificationDistance`
 
-Source: `QuantumOracle/Model/PurificationDistance.lean:50–52`. Classification: `definition`.
+[`QuantumOracle/Model/PurificationDistance.lean`, lines 49–51](../QuantumOracle/Model/PurificationDistance.lean#L49-L51) · `definition`
 
 ```lean
-/-- The infimum is over purifications, and is independent of any proposed bound. -/
+/-- The infimum of the distances between common purifications. -/
 def purificationDistance {d : ℕ} (ρ σ : ReducedState d) : ℝ :=
   sInf (Set.range (CommonPurification.distance (ρ := ρ) (σ := σ)))
 ```
@@ -1469,11 +1458,10 @@ def purificationDistance {d : ℕ} (ρ σ : ReducedState d) : ℝ :=
 <a id="source-104"></a>
 ### `QuantumOracle.ExperimentFamily`
 
-Source: `QuantumOracle/Model/PurificationDistance.lean:71–78`. Classification: `type`.
+[`QuantumOracle/Model/PurificationDistance.lean`, lines 70–76](../QuantumOracle/Model/PurificationDistance.lean#L70-L76) · `type`
 
 ```lean
-/-- An interface for a family of final reduced states and query counts.
-`ConcreteExperiment.family` instantiates it with algorithms and oracle runs. -/
+/-- A family of algorithms with a query count and two final reduced states for each algorithm. -/
 structure ExperimentFamily (Algorithm : Type*) where
   queries : Algorithm → ℕ
   workspaceDim : Algorithm → ℕ
@@ -1483,7 +1471,7 @@ structure ExperimentFamily (Algorithm : Type*) where
 ```
 
 <details>
-<summary>Corresponding declarations, including generated declarations and fields</summary>
+<summary>Declarations from this source command</summary>
 
 - `QuantumOracle.ExperimentFamily`
 - `QuantumOracle.ExperimentFamily.compressedFinal`
@@ -1497,11 +1485,11 @@ structure ExperimentFamily (Algorithm : Type*) where
 <a id="source-105"></a>
 ### `QuantumOracle.ExperimentFamily.Dist`
 
-Source: `QuantumOracle/Model/PurificationDistance.lean:80–84`. Classification: `definition`.
+[`QuantumOracle/Model/PurificationDistance.lean`, lines 78–82](../QuantumOracle/Model/PurificationDistance.lean#L78-L82) · `definition`
 
 ```lean
-/-- Section 2.4's supremum/infimum construction for a supplied experiment family.
-No soundness upper bound appears in this definition. -/
+/-- The supremum of the purification distance over admissible algorithms with the specified query
+limit. -/
 def ExperimentFamily.Dist {Algorithm : Type*} (F : ExperimentFamily Algorithm) (q : ℕ) : ℝ :=
   sSup {r : ℝ | ∃ a, F.queries a ≤ q ∧
     r = purificationDistance (F.exactFinal a) (F.compressedFinal a)}
@@ -1512,7 +1500,7 @@ def ExperimentFamily.Dist {Algorithm : Type*} (F : ExperimentFamily Algorithm) (
 <a id="source-106"></a>
 ### `QuantumOracle.Query.linearLift`
 
-Source: `QuantumOracle/Model/Query.lean:21–25`. Classification: `definition`.
+[`QuantumOracle/Model/Query.lean`, lines 18–22](../QuantumOracle/Model/Query.lean#L18-L22) · `definition`
 
 ```lean
 /-- A basis reindexing extended linearly to the finite complex Hilbert space.
@@ -1525,10 +1513,10 @@ def linearLift {α β : Type*} [Fintype α] [Fintype β] (e : α ≃ β) :
 <a id="source-107"></a>
 ### `QuantumOracle.Query.ordinaryLookup`
 
-Source: `QuantumOracle/Model/Query.lean:46–50`. Classification: `definition`.
+[`QuantumOracle/Model/Query.lean`, lines 43–47](../QuantumOracle/Model/Query.lean#L43-L47) · `definition`
 
 ```lean
-/-- Ordinary extended database lookup `P_x`, as a genuine Hilbert-space map. -/
+/-- Database lookup at x acts on the answer and database registers. -/
 def ordinaryLookup (encode : Encoding N w) (x : Fin N) :
     EuclideanSpace ℂ (Bits w × Database N) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ (Bits w × Database N) :=
@@ -1538,7 +1526,7 @@ def ordinaryLookup (encode : Encoding N w) (x : Fin N) :
 <a id="source-108"></a>
 ### `QuantumOracle.Query.markedLookup`
 
-Source: `QuantumOracle/Model/Query.lean:52–56`. Classification: `definition`.
+[`QuantumOracle/Model/Query.lean`, lines 49–53](../QuantumOracle/Model/Query.lean#L49-L53) · `definition`
 
 ```lean
 /-- Marked lookup shifts both marker and output bits, for arbitrary inputs. -/
@@ -1551,7 +1539,7 @@ def markedLookup (encode : Encoding N w) (x : Fin N) :
 <a id="source-109"></a>
 ### `QuantumOracle.Query.registerBasis`
 
-Source: `QuantumOracle/Model/Query.lean:100–106`. Classification: `definition`.
+[`QuantumOracle/Model/Query.lean`, lines 97–103](../QuantumOracle/Model/Query.lean#L97-L103) · `definition`
 
 ```lean
 /-- A read-only oracle register controls a reversible answer-register operation. -/
@@ -1566,10 +1554,10 @@ def registerBasis {R Y : Type*} (action : R → Equiv.Perm Y) :
 <a id="source-110"></a>
 ### `QuantumOracle.Query.permutationAnswer`
 
-Source: `QuantumOracle/Model/Query.lean:112–114`. Classification: `definition`.
+[`QuantumOracle/Model/Query.lean`, lines 109–111](../QuantumOracle/Model/Query.lean#L109-L111) · `definition`
 
 ```lean
-/-- `false` is the forward direction; `true` is inverse. -/
+/-- The direction bit is false for forward queries and true for inverse queries. -/
 def permutationAnswer (inverse : Bool) (π : Equiv.Perm (Fin N)) (x : Fin N) : Fin N :=
   if inverse then π.symm x else π x
 ```
@@ -1577,7 +1565,7 @@ def permutationAnswer (inverse : Bool) (π : Equiv.Perm (Fin N)) (x : Fin N) : F
 <a id="source-111"></a>
 ### `QuantumOracle.Query.indexedBasis`
 
-Source: `QuantumOracle/Model/Query.lean:182–188`. Classification: `definition`.
+[`QuantumOracle/Model/Query.lean`, lines 180–186](../QuantumOracle/Model/Query.lean#L180-L186) · `definition`
 
 ```lean
 /-- Coherent selection of point, direction, or both. The index remains intact. -/
@@ -1594,10 +1582,10 @@ def indexedBasis {C Y : Type*} (action : C → Equiv.Perm Y) :
 <a id="source-112"></a>
 ### `QuantumOracle.RawEmbedding.total`
 
-Source: `QuantumOracle/Model/RawEmbedding.lean:24–26`. Classification: `definition`.
+[`QuantumOracle/Model/RawEmbedding.lean`, lines 24–26](../QuantumOracle/Model/RawEmbedding.lean#L24-L26) · `definition`
 
 ```lean
-/-- Assemble all actual degree components into their physical database levels. -/
+/-- Sum the database vectors obtained from the orthogonal degree components. -/
 def total (N : ℕ) : EuclideanSpace ℂ (Perm N) →ₗ[ℂ] Compression.State N :=
   ∑ i : Fin (N + 1), (raw N i.val).comp (H N i.val).starProjection.toLinearMap
 ```
@@ -1607,10 +1595,10 @@ def total (N : ℕ) : EuclideanSpace ℂ (Perm N) →ₗ[ℂ] Compression.State 
 <a id="source-113"></a>
 ### `QuantumOracle.RawHarmonic.raw`
 
-Source: `QuantumOracle/Model/RawHarmonic.lean:24–27`. Classification: `definition`.
+[`QuantumOracle/Model/RawHarmonic.lean`, lines 23–26](../QuantumOracle/Model/RawHarmonic.lean#L23-L26) · `definition`
 
 ```lean
-/-- The actual extension adjoint, placed at its exact physical database size. -/
+/-- Apply the adjoint completion map and extend the result by zero outside its database size. -/
 def raw (N t : ℕ) :
     EuclideanSpace ℂ (Perm N) →ₗ[ℂ] Compression.State N :=
   (LevelEmbedding.embed N t).toLinearMap.comp (T N t).adjoint
@@ -1621,10 +1609,10 @@ def raw (N t : ℕ) :
 <a id="source-114"></a>
 ### `QuantumOracle.FiniteSoundnessWitness.outputPurification`
 
-Source: `QuantumOracle/Model/SoundnessPurification.lean:52–70`. Classification: `definition`.
+[`QuantumOracle/Model/SoundnessPurification.lean`, lines 49–67](../QuantumOracle/Model/SoundnessPurification.lean#L49-L67) · `definition`
 
 ```lean
-/-- The discarded coordinates join the actual common database ancilla. -/
+/-- Reassign the discarded coordinates to the common database ancilla. -/
 def outputPurification (encode : BasisLookup.Encoding N w)
     (a : OutputExperiment.Algorithm N w) :
     CommonPurification (OutputExperiment.exactFinal encode a)
@@ -1650,7 +1638,7 @@ def outputPurification (encode : BasisLookup.Encoding N w)
 <a id="source-115"></a>
 ### `QuantumOracle.UniformState.amplitude`
 
-Source: `QuantumOracle/Model/UniformState.lean:19–21`. Classification: `definition`.
+[`QuantumOracle/Model/UniformState.lean`, lines 17–19](../QuantumOracle/Model/UniformState.lean#L17-L19) · `definition`
 
 ```lean
 /-- The common real amplitude of a uniform state on a finite set. -/
@@ -1661,10 +1649,10 @@ def amplitude (α : Type*) [Fintype α] : ℝ :=
 <a id="source-116"></a>
 ### `QuantumOracle.UniformState.emptyKet`
 
-Source: `QuantumOracle/Model/UniformState.lean:46–49`. Classification: `definition`.
+[`QuantumOracle/Model/UniformState.lean`, lines 44–47](../QuantumOracle/Model/UniformState.lean#L44-L47) · `definition`
 
 ```lean
-/-- The empty database basis vector in a local extension block. -/
+/-- The base database basis vector of a compression block. -/
 def emptyKet (α : Type*) [Fintype α] : EuclideanSpace ℂ (Option α) := by
   classical
   exact EuclideanSpace.single none 1
@@ -1673,10 +1661,10 @@ def emptyKet (α : Type*) [Fintype α] : EuclideanSpace ℂ (Option α) := by
 <a id="source-117"></a>
 ### `QuantumOracle.UniformState.extensionUniform`
 
-Source: `QuantumOracle/Model/UniformState.lean:64–66`. Classification: `definition`.
+[`QuantumOracle/Model/UniformState.lean`, lines 62–64](../QuantumOracle/Model/UniformState.lean#L62-L64) · `definition`
 
 ```lean
-/-- Uniform vector on the extensions, with zero empty-database amplitude. -/
+/-- The uniform extension vector has zero amplitude at the base database. -/
 def extensionUniform (α : Type*) [Fintype α] : EuclideanSpace ℂ (Option α) :=
   WithLp.toLp 2 (fun a => a.elim 0 (fun _ => (amplitude α : ℂ)))
 ```
@@ -1686,7 +1674,7 @@ def extensionUniform (α : Type*) [Fintype α] : EuclideanSpace ℂ (Option α) 
 <a id="source-118"></a>
 ### `QuantumOracle.WorkspaceKnowledge.slice`
 
-Source: `QuantumOracle/Model/WorkspaceKnowledge.lean:19–21`. Classification: `definition`.
+[`QuantumOracle/Model/WorkspaceKnowledge.lean`, lines 19–21](../QuantumOracle/Model/WorkspaceKnowledge.lean#L19-L21) · `definition`
 
 ```lean
 /-- Oracle vector at one workspace coordinate. -/
@@ -1697,10 +1685,10 @@ def slice (ψ : EuclideanSpace ℂ (A × O)) (a : A) : EuclideanSpace ℂ O :=
 <a id="source-119"></a>
 ### `QuantumOracle.WorkspaceKnowledge.onWorkspace`
 
-Source: `QuantumOracle/Model/WorkspaceKnowledge.lean:83–98`. Classification: `definition`.
+[`QuantumOracle/Model/WorkspaceKnowledge.lean`, lines 83–98](../QuantumOracle/Model/WorkspaceKnowledge.lean#L83-L98) · `definition`
 
 ```lean
-/-- Apply `U` to the workspace at each unchanged oracle coordinate. -/
+/-- Apply `U` to the workspace at each oracle coordinate. -/
 def onWorkspace (O : Type*) [Fintype O]
     (U : EuclideanSpace ℂ A →ₗ[ℂ] EuclideanSpace ℂ A) :
     EuclideanSpace ℂ (A × O) →ₗ[ℂ] EuclideanSpace ℂ (A × O) where
@@ -1718,10 +1706,9 @@ def onWorkspace (O : Type*) [Fintype O]
     rfl
 ```
 
-## Propositions of proof obligations
+## Propositions
 
-The following are printed types from the extraction, with proof bodies omitted. They are reading material, not Lean declarations introducing new assumptions.
-The compiled implementation supplies proofs of these propositions. The final theorem is also included in this list.
+Lean reports the following types for the 79 named proofs in the graph, including the soundness theorem itself.
 
 ### `QuantumOracle.BasisLookup.bitXorPerm._proof_1`
 
@@ -2309,11 +2296,9 @@ RingHomInvPair (starRingEnd ℂ) (starRingEnd ℂ)
   (ℂ ∙ (e - u))ᗮ.HasOrthogonalProjection
 ```
 
-## Library boundary
+## Library declarations
 
-The library implementations of the following declarations are not reproduced in this bundle.
-This boundary includes complex numbers, Euclidean norms, finite sums, orthogonal projections, and positive matrix square roots.
-Choice functions, coordinate enumerations, and instances remain recorded as their actual dependencies, without substituting other definitions.
+The graph stops at the following declarations. The second column gives the source module of each one.
 
 | Declaration | Module |
 | --- | --- |

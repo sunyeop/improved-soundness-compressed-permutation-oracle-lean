@@ -3,13 +3,11 @@ import QuantumOracle.Model.CompressedCoherentQuery
 import QuantumOracle.Model.ExactQueryGrowth
 
 /-!
-# Actual query-error assembly across coherent controls
+# Query error under coherent control
 
-The enable, direction, point and marker registers are sliced in the actual
-query coordinate space. Squared norms add across these orthogonal slices.
-Consequently a uniform bound for the actual enabled query blocks gives the
-same bound for their coherent combination; disabled slices have zero error.
-Numerical block bounds remain explicit hypotheses in these assembly results.
+The squared error is the sum of the squared errors on the enable, direction and
+query-point subspaces. Disabled queries contribute zero, so a uniform bound on the
+enabled queries also bounds a coherently controlled query.
 -/
 
 noncomputable section
@@ -60,7 +58,7 @@ theorem ordinarySlice_onOracle {O D : Type*} [Fintype O] [Fintype D]
   ext ⟨z, I⟩
   rfl
 
-/-- Difference of the two actual coherent queries after the constructed embedding. -/
+/-- Difference between the compressed query and the embedded permutation query. -/
 def difference (encode : Encoding N w) (marked : Bool)
     (ψ : EuclideanSpace ℂ (Args N w × Perm N)) :
     EuclideanSpace ℂ (Args N w × Database N) :=
@@ -237,7 +235,7 @@ theorem auxiliarySlice_liftedDifference {Aux : Type*} [Fintype Aux]
   rw [hc, auxiliarySlice_onOracle, auxiliarySlice_onOracle, he]
   rfl
 
-/-- Entangled finite private memory introduces no dimension or control-count factor. -/
+/-- The same error bound holds with an entangled finite private workspace. -/
 theorem lifted_error_le {Aux : Type*} [Fintype Aux]
     (encode : Encoding N w) (marked : Bool) (ε : ℝ) (hε : 0 ≤ ε)
     (ψ : EuclideanSpace ℂ ((Aux × Args N w) × Perm N))

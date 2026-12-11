@@ -2,13 +2,11 @@ import QuantumOracle.Model.ConcreteExperiment
 import Mathlib.Tactic.Ring
 
 /-!
-# Exact-prefix hybrids for the actual paired executions
+# Comparing the two oracle executions
 
-The oracle runs, compressed isometries, and their common purifications are
-constructed internally. The hidden isometry, its initial-state identity, and
-the local error estimate remain explicit mathematical hypotheses. In
-particular, this module does not construct the harmonic isometry or prove
-the manuscript's sharp one-query bound.
+Suppose an isometry maps the initial permutation state to the initial database state.
+Replacing the queries one at a time bounds the distance between the final purifications
+by the sum of the query errors on the exact prefixes.
 -/
 
 noncomputable section
@@ -19,9 +17,8 @@ open PermutationExtensions HiddenIsometry WorkspaceKnowledge ConcreteExperiment
 
 variable {N w : ℕ}
 
-/-- A proposed actual hidden isometry must take the exact uniform permutation
-state to the actual empty database ket. This lemma propagates that identity
-through an arbitrary initial workspace vector. -/
+/-- An isometry taking the uniform permutation to the empty database preserves this
+identity when tensored with an initial workspace state. -/
 theorem initial_transport {A : Type*} [Fintype A]
     (W : EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database N))
     (hinit : W (ConsistentState.vector Database.empty) = EuclideanSpace.single Database.empty 1)
@@ -30,8 +27,8 @@ theorem initial_transport {A : Type*} [Fintype A]
   change onOracle A W (productState φ (ConsistentState.vector Database.empty)) = _
   rw [onOracle_productState, hinit, CompressedExecution.initial_eq_productState]
 
-/-- Error of the two actual next-query operations, evaluated only on a genuine
-exact prefix. All coherent controls and private memory are retained. -/
+/-- Difference between the two next-query operations on an exact prefix, including the
+query controls and private memory. -/
 def localError (encode : BasisLookup.Encoding N w)
     (W : EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database N))
     (a : Algorithm N w) (j : ℕ) : ℝ :=
@@ -48,10 +45,8 @@ private theorem norm_onWorkspace_sub {A O : Type*} [Fintype A] [Fintype O]
       onWorkspace O U.toLinearEquiv.toLinearMap χ‖ = ‖ψ - χ‖ := by
   rw [← map_sub, norm_onWorkspace]
 
-/-- A telescoping bound for the genuine executions. The only comparison
-hypotheses are the hidden initial identity and the next-query error on each
-exact prefix. In particular, no run, purification, or compressed-step
-isometry is supplied as a hypothesis. -/
+/-- If the initial states agree under the isometry, the final distance is bounded by the
+sum of the query errors on the exact prefixes. -/
 theorem run_error_le (encode : BasisLookup.Encoding N w)
     (W : EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database N))
     (hinit : W (ConsistentState.vector Database.empty) = EuclideanSpace.single Database.empty 1)
@@ -106,9 +101,8 @@ theorem vector_error_le (encode : BasisLookup.Encoding N w)
       (a.queries : ℝ) * ε :=
   run_error_le encode W hinit a a.queries ε hlocal
 
-/-- The genuine supremum/infimum operational distance inherits a uniform local
-query comparison. The construction of `W`, its initial identity, and this
-local estimate are deliberately still explicit obligations. -/
+/-- A uniform bound on the local query errors gives a bound on the worst-case output
+distance. -/
 theorem dist_le_of_local_error (encode : BasisLookup.Encoding N w) (hN : 0 < N)
     (W : EuclideanSpace ℂ (Perm N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database N))
     (hinit : W (ConsistentState.vector Database.empty) = EuclideanSpace.single Database.empty 1)

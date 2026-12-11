@@ -83,7 +83,7 @@ def code_only(text):
 
 
 def expected_declarations(source):
-    """Read the explicit, one-command-per-line audit list; fail if ambiguous."""
+    """Read the declarations named by the audit, one command per line."""
     code = code_only(source)
     names = re.findall(r"^\s*#print[ \t]+axioms[ \t]+(\S+)[ \t]*$", code, re.M)
     commands = re.findall(r"#print\s+axioms\b", code)
@@ -94,8 +94,8 @@ def expected_declarations(source):
     return set(names)
 
 
-def audit_output(expected, output):
-    """Match names as well as counts, including names ending in apostrophes."""
+def check_axiom_output(expected, output):
+    """Check that each listed declaration appears once and uses only allowed axioms."""
     output = ANSI_ESCAPE.sub("", output).replace("\r\n", "\n")
     records = AXIOM_OUTPUT.findall(output)
     counts = Counter(name for name, _ in records)
@@ -213,11 +213,10 @@ def main(argv=None):
             raise CheckFailure("The Model/Statement/Proof import boundary check failed.")
         run_stage(report, "statement-build", lake + ["build", "QuantumOracle.Statement.Soundness"])
         run_stage(report, "build", lake + ["build"])
-        # Lake 4.32 may keep dependency .oleans in its artifact store instead of
-        # the package build tree. `lake lean` supplies their import setup; raw
-        # `lake env lean` only supplies search paths and can miss those artifacts.
+        # Lake 4.32 can store dependency .oleans outside the package build tree.
+        # Use `lake lean` so Lean can resolve those imports.
         audit_log = run_stage(report, "axioms", lake + ["lean", "AxiomAudit.lean"])
-        report["axiomAudit"] = audit_output(expected, audit_log.read_text(encoding="utf-8", errors="replace"))
+        report["axiomAudit"] = check_axiom_output(expected, audit_log.read_text(encoding="utf-8", errors="replace"))
         if report["axiomAudit"]["status"] != "passed":
             raise CheckFailure("The axiom audit failed its declaration or dependency checks.")
         run_stage(report, "statement-review", lake + ["lean", "review/Statement.lean"])

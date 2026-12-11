@@ -1,13 +1,11 @@
 import QuantumOracle.Proof.SpechtIsotypic
 
 /-!
-# Hilbert orthogonality of the actual full Specht isotypic blocks
+# Orthogonality of the full Specht components
 
-Actual left translations are unitary. Consequently Hilbert projection onto
-an invariant block commutes with those translations and is linear over the
-whole group algebra. It therefore preserves every isotypic component. Since
-distinct Specht types are nonisomorphic, projection from one full block onto
-another is zero. No distinctness of Gram eigenvalues is required.
+Left translations are unitary, so orthogonal projection onto an invariant component
+commutes with them. The projection is therefore linear over the group algebra. It
+vanishes on every component of a different Specht type.
 -/
 
 noncomputable section
@@ -58,7 +56,7 @@ theorem map_space_relabel_left (N : ℕ) (la : Nat.Partition N) (π : Perm N) :
     rw [equiv_relabel_left, equiv_relabel_left, ← mul_assoc, ← map_mul]
     simp only [mul_inv_cancel, map_one, one_mul]
 
-/-- The actual Hilbert projection commutes with the actual unitary regular action. -/
+/-- The Hilbert projection commutes with the unitary regular action. -/
 theorem projection_relabel_left (N : ℕ) (la : Nat.Partition N) (π : Perm N)
     (h : EuclideanSpace ℂ (Perm N)) :
     (space N la).starProjection (relabelOperator (Equiv.refl _) π h) =
@@ -70,7 +68,7 @@ theorem projection_relabel_left (N : ℕ) (la : Nat.Partition N) (π : Perm N)
       (relabelOperator (Equiv.refl _) π h) at he
   simpa only [map_space_relabel_left] using he.symm
 
-/-- Coefficient transport of the actual Hilbert orthogonal projection. -/
+/-- Coefficient transport of the Hilbert orthogonal projection. -/
 def projectionLinear (N : ℕ) (la : Nat.Partition N) :
     GroupAlgebra N →ₗ[ℂ] GroupAlgebra N :=
   (equiv N).toLinearMap.comp
@@ -90,7 +88,7 @@ theorem projectionLinear_mul_basis (N : ℕ) (la : Nat.Partition N)
   rw [projectionLinear_apply, he, projection_relabel_left, equiv_relabel_left,
     projectionLinear_apply]
 
-/-- The actual Hilbert projection is linear over the regular group algebra. -/
+/-- The Hilbert projection is linear over the regular group algebra. -/
 def projectionAlgebra (N : ℕ) (la : Nat.Partition N) :
     GroupAlgebra N →ₗ[GroupAlgebra N] GroupAlgebra N where
   toFun := projectionLinear N la
@@ -105,7 +103,7 @@ def projectionAlgebra (N : ℕ) (la : Nat.Partition N) :
 @[simp] theorem projectionAlgebra_apply (N : ℕ) (la : Nat.Partition N) (a : GroupAlgebra N) :
     projectionAlgebra N la a = equiv N ((space N la).starProjection ((equiv N).symm a)) := rfl
 
-/-- As a module map, Hilbert projection preserves every actual isotypic block. -/
+/-- As a module map, Hilbert projection preserves every isotypic block. -/
 theorem projection_mem_space (N : ℕ) (la mu : Nat.Partition N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ space N mu) :
     (space N la).starProjection h ∈ space N mu := by
@@ -128,7 +126,7 @@ theorem projection_eq_zero_of_ne {N : ℕ} {la mu : Nat.Partition N} (hne : la �
   change equiv N ((space N la).starProjection h) = 0 at hz
   exact hz.trans (map_zero _).symm
 
-/-- Distinct partition types are perpendicular in the actual permutation Hilbert space. -/
+/-- Specht components of distinct types are orthogonal in the permutation register. -/
 theorem space_le_orthogonal {N : ℕ} {la mu : Nat.Partition N} (hne : la ≠ mu) :
     space N mu ≤ (space N la)ᗮ := by
   intro h hh
@@ -146,7 +144,7 @@ attribute [local irreducible] SpechtIsotypic.space
 local instance blockInnerProductSpace (N : ℕ) :
     (la : Nat.Partition N) → InnerProductSpace ℂ ↥(space N la) := fun _ => inferInstance
 
-/-- The actual full blocks form an orthogonal family, including all multiplicities. -/
+/-- The full blocks form an orthogonal family, including all multiplicities. -/
 theorem orthogonalFamily (N : ℕ) :
     OrthogonalFamily ℂ (fun la : Nat.Partition N => ↥(space N la))
       (fun la => (space N la).subtypeₗᵢ) := by
@@ -154,7 +152,7 @@ theorem orthogonalFamily (N : ℕ) :
   intro la mu hne
   exact Submodule.IsOrtho.symm (space_le_orthogonal hne)
 
-/-- Their actual orthogonal projections reconstruct every permutation-register vector. -/
+/-- Their orthogonal projections reconstruct every permutation-register vector. -/
 theorem sum_projection (N : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     (∑ la : Nat.Partition N, (space N la).starProjection h) = h := by
   apply (orthogonalFamily N).sum_projection_of_mem_iSup

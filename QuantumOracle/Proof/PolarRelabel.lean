@@ -3,11 +3,11 @@ import QuantumOracle.Model.PolarEmbedding
 import QuantumOracle.Proof.PolarUnitary
 
 /-!
-# Full input/output relabeling symmetry of the actual polar embedding
+# Relabeling under the polar embedding
 
-These are the concrete basis permutations on actual permutations and partial
-injections. Their unitarity and the raw intertwining theorem supply all inputs
-to polar normalization; no equivariance premise is supplied by the caller.
+Relabeling the inputs and outputs permutes the bases of the permutation and database
+registers. These maps are unitary, so the raw embedding's intertwining relation also
+holds after polar normalization.
 -/
 
 noncomputable section
@@ -30,7 +30,7 @@ theorem candidate_intertwines_linearMap (α β : Perm N) :
   intro h
   exact RelabelSymmetry.total_intertwines α β h
 
-/-- Relabeling actual inputs and outputs commutes with the normalized embedding. -/
+/-- Relabeling inputs and outputs commutes with the normalized embedding. -/
 theorem candidate_intertwines (α β : Perm N) (h : EuclideanSpace ℂ (Perm N)) :
     PolarEmbedding.candidate N (relabelOperator α β h) =
       DatabaseRelabel.operator α β (PolarEmbedding.candidate N h) :=
@@ -42,7 +42,7 @@ theorem candidate_apply_relabel (α β : Perm N)
       PolarEmbedding.candidate N h I := by
   rw [candidate_intertwines, DatabaseRelabel.operator_apply_relabel]
 
-/-- The relabeled actual image has the same physical cancellation at every input. -/
+/-- The relabeled image has the same physical cancellation at every input. -/
 theorem candidate_cancels_relabel (α β : Perm N) (x : Fin N)
     (h : EuclideanSpace ℂ (Perm N)) :
     CompressionCancellation.Cancels x

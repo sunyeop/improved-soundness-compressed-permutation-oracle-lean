@@ -1,10 +1,11 @@
 import QuantumOracle.Proof.HookRowFactorization
 import QuantumOracle.Proof.SpechtHookBridge
 
-/-! # Corner branching below the first row
+/-!
+# Corner branching below the first row
 
-Actual partitions obtained by removing a corner while preserving the first row
-are in bijection with removable corners of the actual tail diagram.
+Removing a corner while preserving the first row is equivalent to removing a corner from
+the tail diagram.
 -/
 
 noncomputable section
@@ -28,7 +29,7 @@ theorem diagram_injective (N : ℕ) : Function.Injective (diagram (N := N)) := b
   apply Nat.Partition.ext
   simpa only [Multiset.sort_eq] using congrArg (fun l : List ℕ => (l : Multiset ℕ)) hh
 
-/-- A corner of the tail is an actual corner one row lower in the full diagram. -/
+/-- A corner of the tail is a corner one row lower in the full diagram. -/
 theorem tail_corner_shift (mu : YoungDiagram) (c : CornerCells (tail mu)) :
     CS mu (c.1.val.1 + 1) c.1.val.2 := by
   refine ⟨(mem_tail mu c.1.val).mp c.1.property, ?_, ?_⟩
@@ -101,7 +102,7 @@ theorem removeTailCorner_injective {N : ℕ} (mu : Nat.Partition (N + 1)) :
   have hcd := (Finset.erase_inj _ ((mem_tail _ _).mp c.1.property)).mp hh
   exact Subtype.ext (Subtype.ext (shiftRow.injective hcd))
 
-/-- Containment with a one-cell cardinality difference removes one actual corner. -/
+/-- Containment with an one-cell cardinality difference removes one corner. -/
 theorem exists_erased_corner {mu nu : YoungDiagram} (hle : nu ≤ mu)
     (hcard : nu.card + 1 = mu.card) :
     ∃ c : CornerCells mu, nu.cells = mu.cells.erase c.1.val := by
@@ -174,7 +175,7 @@ theorem removeTailCorner_surjective {N : ℕ} (mu : Nat.Partition (N + 1))
   apply YoungDiagram.ext
   rw [removeTailCorner_cells, hshift, hd]
 
-/-- Reindex corner branching through the actual tail diagram. -/
+/-- Reindex corner branching through the tail diagram. -/
 theorem sum_preserving_firstRow {N : ℕ} (mu : Nat.Partition (N + 1))
     {M : Type*} [AddCommMonoid M] (f : YoungDiagram → M) :
     (∑ la ∈ (removeCorners mu).filter

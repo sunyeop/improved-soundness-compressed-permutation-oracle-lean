@@ -2,11 +2,11 @@ import QuantumOracle.Proof.SpechtFoundation
 import Mathlib.RepresentationTheory.Character
 
 /-!
-# Actual one-corner restriction intertwiner spaces
+# Intertwiners into a restricted Specht module
 
-Character averaging computes the dimension of maps from the actual smaller
-Specht module into the actual larger Specht module restricted along the
-last-point stabilizer. Off the corner relation every such map is zero.
+Character averaging gives the dimension of the space of maps from a smaller Specht
+module to a larger one restricted to the last-point stabilizer. This space is zero
+unless the smaller diagram is a corner deletion.
 -/
 
 noncomputable section
@@ -16,16 +16,16 @@ namespace QuantumOracle.SpechtRestrictionHom
 open SpechtFoundation
 open scoped BigOperators Classical
 
-/-- The actual larger Specht representation restricted to the last-point stabilizer. -/
+/-- The larger Specht representation restricted to the last-point stabilizer. -/
 abbrev restricted (N : ℕ) (la : Nat.Partition (N + 1)) :
     Representation ℂ (Equiv.Perm (Fin N)) (specht (N + 1) la) :=
   (representation (N + 1) la).comp (includePerm N)
 
-/-- Actual equivariant linear maps into that restricted Specht representation. -/
+/-- Equivariant linear maps into that restricted Specht representation. -/
 abbrev Hom (N : ℕ) (mu : Nat.Partition N) (la : Nat.Partition (N + 1)) :=
   Representation.IntertwiningMap (representation N mu) (restricted N la)
 
-/-- The actual intertwiner dimension is exactly the one-corner indicator. -/
+/-- The intertwiner space has dimension one for a corner deletion and zero otherwise. -/
 theorem finrank_eq_indicator (N : ℕ) (mu : Nat.Partition N)
     (la : Nat.Partition (N + 1)) :
     Module.finrank ℂ (Hom N mu la) = if mu ∈ removeCorners la then 1 else 0 := by
@@ -63,7 +63,7 @@ theorem finrank_eq_zero_of_not_mem (N : ℕ) (mu : Nat.Partition N)
     Module.finrank ℂ (Hom N mu la) = 0 := by
   rw [finrank_eq_indicator, if_neg hm]
 
-/-- There is no nonzero actual intertwiner outside the one-corner relation. -/
+/-- There is no nonzero intertwiner outside the one-corner relation. -/
 theorem hom_eq_zero_of_not_mem (N : ℕ) (mu : Nat.Partition N)
     (la : Nat.Partition (N + 1)) (hm : mu ∉ removeCorners la) (f : Hom N mu la) :
     f = 0 := by
@@ -77,7 +77,8 @@ theorem mem_removeCorners_of_ne_zero {N : ℕ} {mu : Nat.Partition N}
   by_contra hm
   exact hf (hom_eq_zero_of_not_mem N mu la hm f)
 
-/-- Actual nonzero maps exist precisely for removal of one actual corner. -/
+/-- There is a nonzero intertwiner if and only if the smaller diagram is a corner
+deletion. -/
 theorem exists_ne_zero_iff_mem (N : ℕ) (mu : Nat.Partition N)
     (la : Nat.Partition (N + 1)) :
     (∃ f : Hom N mu la, f ≠ 0) ↔ mu ∈ removeCorners la := by

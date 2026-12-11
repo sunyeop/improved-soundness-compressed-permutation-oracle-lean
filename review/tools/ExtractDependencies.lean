@@ -1,11 +1,9 @@
 import QuantumOracle.Proof.ImprovedSoundness
 import Lean
 
-/-! A read-only environment inspection, not a proof-validation command.
-The root theorem's VALUE is never traversed. This first, conservative slice
-stops at Prop-valued declaration bodies but retains inline proof references
-occurring inside computational definitions. All such references are labelled.
--/
+/-! List the declarations used in the soundness statement. The traversal
+follows definitions, including references to proofs within them. For each
+named proof it visits the type and stops before the proof body. -/
 
 open Lean Meta Elab Command
 
@@ -31,7 +29,7 @@ def moduleName (env : Environment) (name : Name) : Name :=
   | some idx => env.header.moduleNames[idx.toNat]!
   | none => env.mainModule
 
-def boundaryModule (m : Name) : Bool :=
+def isBoundaryModule (m : Name) : Bool :=
   ["Mathlib", "Lean", "Std", "Init"].any fun modulePrefix =>
     m.toString == modulePrefix || m.toString.startsWith (modulePrefix ++ ".")
 
@@ -99,7 +97,7 @@ def extract : MetaM Unit := do
     let some ci := env.find? n | missing := missing.push n; continue
     let mod := moduleName env n
     let proof ← isProp ci.type
-    if boundaryModule mod then
+    if isBoundaryModule mod then
       boundary := boundary.push <| Json.mkObj [
         ("name", toJson n), ("module", toJson mod),
         ("kind", toJson (constantKind ci)), ("isProof", toJson proof)]
@@ -138,12 +136,12 @@ def extract : MetaM Unit := do
   let report := Json.mkObj [
     ("schemaVersion", toJson (1 : Nat)),
     ("root", toJson rootName),
-    ("rootTraversal", toJson "type only; theorem proof value excluded"),
-    ("scope", toJson "Syntactic semantic slice, not a minimal mathematical closure or a standalone proof"),
-    ("declarationPolicy", toJson "Follow types plus non-Prop values, inductive constructors and recursor rules; stop Prop-valued declaration bodies"),
-    ("inlineProofPolicy", toJson "Conservative: retain inline proof references inside non-Prop values, then stop their named Prop declaration bodies"),
+    ("rootTraversal", toJson "type of the theorem"),
+    ("scope", toJson "Dependencies of the soundness statement"),
+    ("declarationPolicy", toJson "Follow types, non-proof values, constructors, and recursor rules. Stop at proof bodies."),
+    ("inlineProofPolicy", toJson "Include references to proofs inside definitions. Follow the types of named proofs."),
     ("boundaryModulePrefixes", toJson #["Mathlib", "Lean", "Std", "Init"]),
-    ("sourceCoordinates", toJson "Lean declaration ranges: 1-based lines, 0-based Unicode-codepoint columns, exclusive end"),
+    ("sourceCoordinates", toJson "Lines start at 1 and Unicode code-point columns at 0. The end position is exclusive."),
     ("declarationCount", toJson nodes.size),
     ("proofObligationCount", toJson proofCount),
     ("traversedValueCount", toJson valueCount),

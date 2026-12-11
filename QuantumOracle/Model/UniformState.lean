@@ -2,12 +2,10 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Fintype.BigOperators
 
 /-!
-# Normalized uniform vectors
+# Uniform vectors in a compression block
 
-This file constructs actual finite complex vectors used in a local compression
-block. `Option α` indexes an empty database together with its possible one-edge
-extensions. The unit-norm assertions require a nonempty extension set; the
-definitions themselves are also available when it is empty.
+The index type `Option α` represents the base database and its one-pair extensions. When the
+extension set is nonempty, its uniform state has norm one.
 -/
 
 noncomputable section
@@ -43,7 +41,7 @@ def uniform (α : Type*) [Fintype α] : EuclideanSpace ℂ α :=
     abs_of_nonneg (amplitude_nonneg α), Finset.sum_const, Finset.card_univ,
     nsmul_eq_mul, card_mul_amplitude_sq, Real.sqrt_one]
 
-/-- The empty database basis vector in a local extension block. -/
+/-- The base database basis vector of a compression block. -/
 def emptyKet (α : Type*) [Fintype α] : EuclideanSpace ℂ (Option α) := by
   classical
   exact EuclideanSpace.single none 1
@@ -61,7 +59,7 @@ def emptyKet (α : Type*) [Fintype α] : EuclideanSpace ℂ (Option α) := by
   classical
   simp [emptyKet]
 
-/-- Uniform vector on the extensions, with zero empty-database amplitude. -/
+/-- The uniform extension vector has zero amplitude at the base database. -/
 def extensionUniform (α : Type*) [Fintype α] : EuclideanSpace ℂ (Option α) :=
   WithLp.toLp 2 (fun a => a.elim 0 (fun _ => (amplitude α : ℂ)))
 

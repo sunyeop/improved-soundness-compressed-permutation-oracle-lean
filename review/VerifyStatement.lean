@@ -1,18 +1,15 @@
 import QuantumOracle.Soundness
 
 /-!
-# Checking the statement against the full proof
+# Checking the proof against the statement
 
-This verification entrypoint intentionally imports the full public theorem.
-The separate `review/Statement.lean` imports only the canonical specification.
-The public endpoint directly assigns the existing theorem to that specification,
-without weakening the claim or adding a premise.
-
+Lean checks the type of `QuantumOracle.soundness` against `SoundnessStatement`
+and prints the axioms on which the proof depends.
 -/
 
 namespace QuantumOracle.StatementReview
 
-/-- The public proved theorem has exactly the canonical proposition. -/
+/-- The public theorem has the type given in the statement module. -/
 theorem verified : SoundnessStatement := QuantumOracle.soundness
 
 #check QuantumOracle.soundness

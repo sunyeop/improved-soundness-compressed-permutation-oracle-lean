@@ -4,18 +4,15 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Elementary scalar estimates used after the overlap calculation
+# Scalar bounds for conditioning overlaps
 
-These are the real inequalities in manuscript §3.4, following
-`eq:first-row-ratio-bound`. They do not construct representation components,
-prove the hook-length formula, or identify the overlap of any actual oracle maps.
-In particular, no overlap identity is introduced as an axiom here.
+The first-row and tail-corner inequalities bound the deficits in the two hook-product
+ratios. A finite-product inequality bounds the first-row deficit by a sum over columns.
 -/
 
 namespace QuantumOracle
 
-/-- The first-row numerical estimate in §3.4. Both parameters are real;
-the manuscript's natural parameters may be cast to the reals. -/
+/-- The first-row scalar bound for `4 * t ≤ N`. -/
 theorem first_row_scalar_bound {N t : ℝ} (hN : 0 < N)
     (ht : 0 ≤ t) (hrange : 4 * t ≤ N) :
     t / (N - 2 * t + 1) ^ 2 ≤ 2 / N := by
@@ -30,8 +27,7 @@ theorem first_row_scalar_bound {N t : ℝ} (hN : 0 < N)
       mul_le_mul_of_nonneg_right htd (by linarith)
     _ = 2 * (N - 2 * t + 1) ^ 2 := by ring
 
-/-- The tail-corner numerical estimate in §3.4. This estimate does not need
-the additional nonnegativity assumption on `t`. -/
+/-- The tail-corner scalar bound for `4 * t ≤ N`. -/
 theorem tail_corner_scalar_bound {N t : ℝ} (hN : 0 < N)
     (hrange : 4 * t ≤ N) :
     1 / (N - 2 * t + 2) ≤ 2 / N := by
@@ -39,9 +35,7 @@ theorem tail_corner_scalar_bound {N t : ℝ} (hN : 0 < N)
   apply (div_le_div_iff₀ hd hN).2
   linarith
 
-/-- The finite-product estimate used to bound the first-row ratio.
-This is an inequality about arbitrary real numbers in `[0,1]`, independent
-of whether the numbers arise from hook lengths. -/
+/-- The deficit of a product of factors in `[0,1]` is at most the sum of their deficits. -/
 theorem one_sub_prod_one_sub_le_sum {ι : Type*} (s : Finset ι) (u : ι → ℝ)
     (hu : ∀ i ∈ s, 0 ≤ u i ∧ u i ≤ 1) :
     1 - ∏ i ∈ s, (1 - u i) ≤ ∑ i ∈ s, u i := by

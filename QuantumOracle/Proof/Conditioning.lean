@@ -4,13 +4,11 @@ import QuantumOracle.Model.PolarEmbedding
 import QuantumOracle.Model.HiddenIsometry
 
 /-!
-# Actual conditioning maps from residual permutation registers
+# Recording the answer to a permutation query
 
-The exact permutation is first split into its answer at x and its residual
-permutation. The actual polar isometry embeds the residual register, and the
-actual residual-database insertion adjoins the recorded answer edge. The result
-is a genuine isometry J, with a corresponding isometry D on the actual global
-polar image. No query-comparison estimate is assumed here.
+For each answer at `x`, `J` embeds the permutation on the remaining labels and inserts
+the recorded pair into the database. The answer subspaces are orthogonal, so `J` is an
+isometry. The map `D` sends the polar encoding of a state to its image under `J`.
 -/
 
 noncomputable section
@@ -24,7 +22,7 @@ variable {N : ℕ}
 
 attribute [local irreducible] PolarEmbedding.candidate
 
-/-- Actual conditioning: answer decomposition, residual polar map, and edge insertion. -/
+/-- Split off the answer, embed the residual permutation and insert the recorded pair. -/
 def J (x : Fin (N + 1)) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database (N + 1)) :=
   (ResidualDatabase.jointIota x).comp
@@ -36,7 +34,7 @@ theorem J_apply (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
       (HiddenIsometry.onOracle (Fin (N + 1)) (PolarEmbedding.candidate N)
         (ResidualPermutation.reindex x h)) := rfl
 
-/-- The coefficient on an actual inserted edge graph is the residual polar coefficient. -/
+/-- The amplitude of an inserted database is its residual polar coefficient. -/
 @[simp] theorem J_apply_insert (x y : Fin (N + 1))
     (h : EuclideanSpace ℂ (Perm (N + 1))) (I : Database N) :
     J x h (ResidualDatabase.insert x y I) =
@@ -67,18 +65,18 @@ theorem J_defines (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1)))
 theorem J_inner (x : Fin (N + 1)) (h k : EuclideanSpace ℂ (Perm (N + 1))) :
     ⟪J x h, J x k⟫_ℂ = ⟪h, k⟫_ℂ := (J x).inner_map_map h k
 
-/-- The actual global polar image, rather than an independently chosen subspace. -/
+/-- The range of the polar embedding. -/
 abbrev Image (N : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Database N)) :=
   LinearMap.range (PolarEmbedding.candidate N).toLinearMap
 
 local instance imageInnerProductSpace (N : ℕ) : InnerProductSpace ℂ ↥(Image N) :=
   inferInstance
 
-/-- Conditioning on the actual polar image via its genuine inverse isometry. -/
+/-- Condition on an encoded state by first inverting the polar embedding on its range. -/
 def D (x : Fin (N + 1)) : Image (N + 1) →ₗᵢ[ℂ] EuclideanSpace ℂ (Database (N + 1)) :=
   (J x).comp (PolarEmbedding.candidate (N + 1)).equivRange.symm.toLinearIsometry
 
-/-- The constructed D and J obey their defining comparison identity on every exact state. -/
+/-- Applying `D` to the encoded state gives `J` applied to the original state. -/
 @[simp] theorem D_candidate (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
     D x ((PolarEmbedding.candidate (N + 1)).equivRange h) = J x h := by
   change J x ((PolarEmbedding.candidate (N + 1)).equivRange.symm
@@ -99,7 +97,7 @@ theorem D_apply_of_undefined (x : Fin (N + 1)) (ψ : Image (N + 1))
     (I : Database (N + 1)) (hx : x ∉ I.domain) : D x ψ I = 0 :=
   J_apply_of_undefined x ((PolarEmbedding.candidate (N + 1)).equivRange.symm ψ) I hx
 
-/-- The actual adjoint is the inverse on the actual isometric image. -/
+/-- The adjoint inverts the isometry on its image. -/
 @[simp] theorem candidate_adjoint_candidate (N : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     (PolarEmbedding.candidate N).toLinearMap.adjoint (PolarEmbedding.candidate N h) = h := by
   apply ext_inner_right ℂ
@@ -107,7 +105,7 @@ theorem D_apply_of_undefined (x : Fin (N + 1)) (ψ : Image (N + 1))
   rw [LinearMap.adjoint_inner_left]
   exact (PolarEmbedding.candidate N).inner_map_map h k
 
-/-- On its declared domain, D is precisely J composed with the actual W adjoint. -/
+/-- On the image of `W`, `D` is `J` composed with the adjoint of `W`. -/
 theorem D_eq_J_adjoint (x : Fin (N + 1)) (ψ : Image (N + 1)) :
     D x ψ = J x ((PolarEmbedding.candidate (N + 1)).toLinearMap.adjoint ψ.val) := by
   rcases ψ with ⟨_, ⟨h, rfl⟩⟩

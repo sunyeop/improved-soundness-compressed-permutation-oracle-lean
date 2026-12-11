@@ -1,11 +1,10 @@
 import QuantumOracle.Proof.ConditioningSpechtBounds
 
 /-!
-# Bilinear conditioning overlaps and actual error cross terms
+# Cross terms in the conditioning error
 
-The coefficient identities are applied to two different input vectors. The
-proofs use the physical database degrees and the actual compression blocks;
-no distinctness of Gram eigenvalues or error-image orthogonality is assumed.
+The bilinear overlap identities express the cross terms for two input vectors in terms
+of their components at each database size.
 -/
 
 noncomputable section
@@ -57,8 +56,8 @@ theorem pC_J_apply_defined_of_size_ne (x : Fin (N + 1))
     rw [coordinates_pC, hc, map_zero]
     rfl
 
-/-- The complete lower-degree part of pC J is the normalized raw adjoint.
-The input itself need not have that full harmonic degree. -/
+/-- The lower-degree component of `pC J` is the normalized raw adjoint, including for
+inputs with components of other degrees. -/
 theorem project_pC_J_eq_raw (x : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N t) (gr : ℝ)
@@ -110,7 +109,7 @@ theorem inner_J_pC_candidate_lower (x : Fin (N + 1))
       field_simp
       rw [← hs]
 
-/-- The adjacent-degree bilinear overlap comes from the actual defined part. -/
+/-- The adjacent-degree bilinear overlap comes from the defined part. -/
 theorem inner_J_pC_candidate_tail (x : Fin (N + 1))
     {h k : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
@@ -132,9 +131,9 @@ theorem inner_J_pC_candidate_tail (x : Fin (N + 1))
         ConditioningSpectrum.definedPart_candidate_eq_ratio_J x hk kres gk gr hgk hgr
           hfull hresidual, inner_smul_right, Conditioning.J_inner]
 
-/-- All directed cross terms vanish between orthogonal inputs with the actual
-full/residual degree pattern. Both same-degree and adjacent-degree cases are
-covered by the proved bilinear formulas; all other degrees have disjoint support. -/
+/-- The cross terms between orthogonal inputs vanish for matching and adjacent degrees
+by the bilinear overlap identities, and for the remaining degrees by disjoint
+support. -/
 theorem inner_J_pC_candidate_eq_zero {v : ℕ} (x : Fin (N + 1))
     {h k : EuclideanSpace ℂ (Perm (N + 1))}
     (hres : ∀ y, ResidualAdjoint.restrict x y h ∈ H N u)
@@ -180,7 +179,7 @@ theorem inner_J_pC_candidate_eq_zero {v : ℕ} (x : Fin (N + 1))
 
 open SpechtFoundation HookRowFactorization
 
-/-- Actual corner deletion supplies exactly the two harmonic degree patterns. -/
+/-- Deleting a corner gives one of the two possible pairs of harmonic degrees. -/
 theorem branch_degrees {N : ℕ} (la : Nat.Partition (N + 1)) (mu : Nat.Partition N)
     (hbranch : mu ∈ removeCorners la) :
     (tail (diagram mu)).card = (tail (diagram la)).card ∨
@@ -191,8 +190,8 @@ theorem branch_degrees {N : ℕ} (la : Nat.Partition (N + 1)) (mu : Nat.Partitio
     rw [ht]
     exact AtlasKnownTheorems.HookLengthFormula.eraseCorner_card_add_one _ c.1 c.2
 
-/-- Cross overlap between distinct actual joint blocks is zero; the genuine
-hook scalar and harmonic degree are obtained internally from their types. -/
+/-- The cross overlap vanishes between distinct joint components associated with corner
+deletions. -/
 theorem inner_J_pC_candidate_joint_eq_zero (x : Fin (N + 1))
     (a b : JointSpectralDecomposition.Labels N) (hne : a ≠ b)
     (hbranch : b.2 ∈ removeCorners b.1)
@@ -218,8 +217,7 @@ theorem inner_J_pC_candidate_joint_eq_zero (x : Fin (N + 1))
     (branch_degrees b.1 b.2 hbranch)
     (JointSpectralDecomposition.inner_eq_zero hne hh hk)
 
-/-- The actual error images of distinct allowed joint branches are orthogonal.
-This is derived from the actual coefficient formulas and two isometries. -/
+/-- The conditioning errors on distinct allowed joint components are orthogonal. -/
 theorem error_inner_eq_zero (x : Fin (N + 1))
     (a b : JointSpectralDecomposition.Labels N) (hne : a ≠ b)
     (ha : a.2 ∈ removeCorners a.1) (hb : b.2 ∈ removeCorners b.1)

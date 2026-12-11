@@ -1,11 +1,10 @@
 import QuantumOracle.Model.FinitePurification
 
 /-!
-# Discarding part of an actual finite output workspace
+# Discarding part of the output workspace
 
-A workspace decomposition moves the discarded coordinates into the hidden
-register by a genuine linear isometry. Its reduction is the finite partial
-trace of the original workspace reduction.
+Moving the discarded factor to the hidden register gives a purification of the partial trace
+over that factor.
 -/
 
 noncomputable section
@@ -16,7 +15,7 @@ open scoped BigOperators
 
 variable {A B D O : Type*} [Fintype A] [Fintype B] [Fintype D] [Fintype O]
 
-/-- Reassociate an actual workspace factor into the hidden register. -/
+/-- Reassociate a workspace factor with the hidden register. -/
 def discardIsometry (e : A ≃ B × D) :
     EuclideanSpace ℂ (A × O) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (B × (D × O)) :=
   Query.linearLift ((Equiv.prodCongr e (Equiv.refl O)).trans (Equiv.prodAssoc B D O))
@@ -49,7 +48,8 @@ def discardMatrix (e : A ≃ B × D) (ρ : ReducedState (Fintype.card A)) :
     ρ (Fintype.equivFin A (e.symm ((Fintype.equivFin B).symm b, d)))
       (Fintype.equivFin A (e.symm ((Fintype.equivFin B).symm c, d)))
 
-/-- Discarding actual vector coordinates agrees with the matrix partial trace. -/
+/-- Moving the discarded factor to the hidden register gives the same reduction as taking its
+partial trace. -/
 theorem reducedFin_discardVector (e : A ≃ B × D)
     (ψ : EuclideanSpace ℂ (A × O)) :
     FinitePurification.reducedFin (discardVector e ψ) =

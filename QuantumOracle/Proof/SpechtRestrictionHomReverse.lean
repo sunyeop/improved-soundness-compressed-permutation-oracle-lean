@@ -1,11 +1,10 @@
 import QuantumOracle.Proof.SpechtRestrictionHom
 
 /-!
-# Actual maps from a restricted Specht module to a smaller Specht module
+# Intertwiners from a restricted Specht module
 
-The opposite orientation of the restriction intertwiner space has the same
-one-corner dimension. This orientation applies directly to actual restriction
-followed by a residual Specht projection.
+The intertwiner space in the reverse direction has the same dimension. This form applies
+to answer restriction followed by residual Specht projection.
 -/
 
 noncomputable section
@@ -16,11 +15,12 @@ open SpechtFoundation
 open SpechtRestrictionHom (restricted)
 open scoped BigOperators Classical
 
-/-- Actual equivariant maps out of the larger restricted Specht representation. -/
+/-- Equivariant maps out of the larger restricted Specht representation. -/
 abbrev Hom (N : ℕ) (mu : Nat.Partition N) (la : Nat.Partition (N + 1)) :=
   Representation.IntertwiningMap (restricted N la) (representation N mu)
 
-/-- Character averaging in this orientation gives the actual one-corner dimension. -/
+/-- The dimension of the reverse intertwiner space is one for a corner deletion and zero
+otherwise. -/
 theorem finrank_eq_indicator (N : ℕ) (mu : Nat.Partition N)
     (la : Nat.Partition (N + 1)) :
     Module.finrank ℂ (Hom N mu la) = if mu ∈ removeCorners la then 1 else 0 := by
@@ -48,7 +48,7 @@ theorem finrank_eq_zero_of_not_mem (N : ℕ) (mu : Nat.Partition N)
     Module.finrank ℂ (Hom N mu la) = 0 := by
   rw [finrank_eq_indicator, if_neg hm]
 
-/-- Every actual map to an off-corner residual Specht module is zero. -/
+/-- Every map to an off-corner residual Specht module is zero. -/
 theorem hom_eq_zero_of_not_mem (N : ℕ) (mu : Nat.Partition N)
     (la : Nat.Partition (N + 1)) (hm : mu ∉ removeCorners la) (f : Hom N mu la) :
     f = 0 := by

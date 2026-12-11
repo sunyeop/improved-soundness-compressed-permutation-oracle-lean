@@ -2,11 +2,10 @@ import QuantumOracle.Model.FinitePurification
 import QuantumOracle.Model.ExactFinalState
 
 /-!
-# Density properties in the numbered finite output basis
+# Density matrices of finite output registers
 
-The actual reduction of any finite joint vector is positive semidefinite and
-Hermitian, with trace equal to its squared norm. These statements apply equally
-to exact and compressed runs and to vectors after discarding workspace factors.
+The reduced matrix of a joint vector is positive semidefinite and Hermitian. Its trace equals
+the squared norm of the vector.
 -/
 
 noncomputable section

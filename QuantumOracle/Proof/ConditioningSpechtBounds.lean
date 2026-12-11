@@ -4,13 +4,11 @@ import QuantumOracle.Proof.YoungBranchCases
 import QuantumOracle.Proof.JointSpectralDecomposition
 
 /-!
-# Actual conditioning bound on an allowed joint Specht branch
+# Conditioning error on a pair of Specht components
 
-Membership in actual full and residual isotypic blocks supplies both harmonic
-degrees and both computed hook-product Gram equations internally. The only
-branching premise is that the actual residual partition is obtained by corner
-deletion. Establishing support on such pairs, and combining their error images
-orthogonally, remain separate obligations for the uniform knowledge-space bound.
+When the residual partition is obtained from the full partition by deleting a corner,
+their Specht components determine the two harmonic degrees and Gram eigenvalues. The
+hook-product bounds then give the conditioning error on their joint component.
 -/
 
 noncomputable section
@@ -24,8 +22,8 @@ attribute [local irreducible] PolarEmbedding.candidate
 
 variable {N : ℕ}
 
-/-- The manuscript constant for actual full/residual types in either allowed
-corner branch, without any supplied degree or Gram eigenvalue equations. -/
+/-- The conditioning error on the full and residual Specht components is bounded in
+either corner case. -/
 theorem error_le (x : Fin (N + 1)) (la : Nat.Partition (N + 1)) (mu : Nat.Partition N)
     (hbranch : mu ∈ removeCorners la) (hsparse : 4 * (tail (diagram la)).card ≤ N + 1)
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ SpechtIsotypic.space (N + 1) la)
@@ -50,8 +48,8 @@ theorem error_le (x : Fin (N + 1)) (la : Nat.Partition (N + 1)) (mu : Nat.Partit
     exact ConditioningHookBounds.tailCorner_error_le x (tail (diagram la)) c hsparse
       hdegree hresdegree hfull hresgram
 
-/-- Apply the bound to the constructed actual joint projection. Allowed-branch
-support remains visible as a partition-containment premise. -/
+/-- Apply the bound to the joint projection when the residual diagram is a corner
+deletion. -/
 theorem error_project_le (x : Fin (N + 1)) (la : Nat.Partition (N + 1))
     (mu : Nat.Partition N) (hbranch : mu ∈ removeCorners la)
     (hsparse : 4 * (tail (diagram la)).card ≤ N + 1)

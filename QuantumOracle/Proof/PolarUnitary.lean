@@ -3,10 +3,8 @@ import QuantumOracle.Proof.PolarIntertwining
 /-!
 # Unitary symmetries of positive polar normalization
 
-The input and output symmetry need not be involutions. Their actual unitarity
-and a raw intertwining identity imply the same identity for the positive polar
-isometry. Matrices of bundled Euclidean isometry equivalences supply the
-unitarity identities internally.
+If the raw map intertwines two unitary operators, its positive polar isometry
+intertwines them as well.
 -/
 
 noncomputable section
@@ -46,7 +44,7 @@ theorem normalize_intertwines (A : Matrix R C ℂ)
   PolarIntertwining.normalize_intertwines_of_gram_commute A hA P Q
     (gram_commute_of_unitary_intertwines A P Q hP hQ hAP) hAP
 
-/-- The matrix of an actual Euclidean isometry equivalence. -/
+/-- The matrix of an Euclidean isometry equivalence. -/
 def matrix (e : EuclideanSpace ℂ C ≃ₗᵢ[ℂ] EuclideanSpace ℂ C) : Matrix C C ℂ :=
   Matrix.toEuclideanLin.symm e.toLinearEquiv.toLinearMap
 
@@ -90,7 +88,7 @@ theorem matrix_conjTranspose_mul (e : EuclideanSpace ℂ C ≃ₗᵢ[ℂ] Euclid
   change e.symm (e v) i = ((1 : Matrix C C ℂ) *ᵥ WithLp.ofLp v) i
   simp
 
-/-- A raw intertwiner between actual unitary symmetries survives normalization. -/
+/-- A raw intertwiner between unitary symmetries survives normalization. -/
 theorem isometry_intertwines (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec)
     (p : EuclideanSpace ℂ C ≃ₗᵢ[ℂ] EuclideanSpace ℂ C)
     (q : EuclideanSpace ℂ R ≃ₗᵢ[ℂ] EuclideanSpace ℂ R)

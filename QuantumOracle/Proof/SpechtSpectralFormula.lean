@@ -2,11 +2,10 @@ import QuantumOracle.Proof.SpechtMinimalMultiplicity
 import QuantumOracle.Proof.SpechtIsotypicLayers
 
 /-!
-# Actual full Specht blocks at their manuscript harmonic degree
+# Harmonic degree and Gram eigenvalue of a full Specht component
 
-The first-row support and minimal hook scalar are attached here to the full
-regular isotypic blocks, including every multiplicity. No Gram eigenvector or
-harmonic-degree hypothesis is supplied by the caller.
+For a full isotypic component the first row determines its harmonic degree, and the hook
+product gives its Gram eigenvalue at that degree.
 -/
 
 noncomputable section
@@ -36,8 +35,8 @@ theorem space_le_H_minimal (N : ℕ) (la : Nat.Partition N) :
     apply SpechtMultiplicitySupport.eigenvalue_eq_zero_of_rowLen_lt N t (by omega) la
     omega
 
-/-- The actual Gram equation on every copy of this Specht type, with its
-explicit normalized first-row hook product and its proved harmonic degree. -/
+/-- On every copy of the given Specht type, the Gram eigenvalue at its harmonic degree
+is the normalized first-row hook product. -/
 theorem gram_minimal (N : ℕ) (la : Nat.Partition N)
     {h : EuclideanSpace ℂ (Perm N)} (hh : h ∈ SpechtIsotypic.space N la) :
     GramFiltration.gram N (tail (diagram la)).card h =
@@ -74,7 +73,8 @@ theorem space_le_H_iff_tail_card (N t : ℕ) (la : Nat.Partition N) :
     · intro he
       omega
 
-/-- Any vector in a nonmatching actual block is perpendicular to the requested layer. -/
+/-- A Specht component whose tail size differs from the layer degree is orthogonal to
+that layer. -/
 theorem space_le_H_orthogonal_of_tail_ne {N t : ℕ} (la : Nat.Partition N)
     (hne : (tail (diagram la)).card ≠ t) :
     SpechtIsotypic.space N la ≤ (H N t)ᗮ := by
@@ -87,8 +87,8 @@ theorem space_le_H_orthogonal_of_tail_ne {N t : ℕ} (la : Nat.Partition N)
   · rw [H_eq_bot_of_gt (Nat.lt_of_not_ge ht), Submodule.bot_orthogonal_eq_top]
     exact le_top
 
-/-- An arbitrary vector is in `H_t` precisely when every full block of a
-different tail size vanishes under its actual orthogonal projection. -/
+/-- A vector belongs to `H_t` if and only if its projections onto all components with
+tail size different from `t` vanish. -/
 theorem mem_H_iff_projection_eq_zero (N t : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     h ∈ H N t ↔ ∀ la : Nat.Partition N, (tail (diagram la)).card ≠ t →
       (SpechtIsotypic.space N la).starProjection h = 0 := by

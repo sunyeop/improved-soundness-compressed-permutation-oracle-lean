@@ -1,11 +1,11 @@
 import QuantumOracle.Model.RawHarmonic
 
 /-!
-# Assembling the unnormalized degree maps
+# Assembling the unnormalized embedding
 
-Orthogonal projections onto the actual knowledge layers followed by their
-actual extension adjoints give a concrete injective map into the database
-register. This is an algebraic precursor to W, with no isometry claim.
+Project each permutation state onto its orthogonal knowledge layers, apply the adjoint
+completion map on each layer, and sum the results in the database register. This map is
+injective.
 -/
 
 noncomputable section
@@ -21,7 +21,7 @@ private theorem sum_apply {ι α : Type*} [Fintype ι] [Fintype α]
     (v : ι → EuclideanSpace ℂ α) (a : α) : (∑ i, v i) a = ∑ i, v i a :=
   map_sum (PiLp.projₗ 2 (𝕜 := ℂ) (fun _ : α => ℂ) a) v Finset.univ
 
-/-- Assemble all actual degree components into their physical database levels. -/
+/-- Sum the database vectors obtained from the orthogonal degree components. -/
 def total (N : ℕ) : EuclideanSpace ℂ (Perm N) →ₗ[ℂ] Compression.State N :=
   ∑ i : Fin (N + 1), (raw N i.val).comp (H N i.val).starProjection.toLinearMap
 
@@ -41,7 +41,7 @@ theorem total_inner_component (N : ℕ) (h : EuclideanSpace ℂ (Perm N))
     exact inner_raw_of_ne (fun heq => hji (Fin.ext heq)) _ _
   · simp
 
-/-- No exact hidden-register vector is lost by the unnormalized layer assembly. -/
+/-- A permutation state maps to zero only if it is zero. -/
 theorem total_eq_zero_iff (N : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     total N h = 0 ↔ h = 0 := by
   constructor
@@ -62,7 +62,7 @@ theorem total_injective (N : ℕ) : Function.Injective (total N) := by
   apply (total_eq_zero_iff N (h - k)).mp
   rw [map_sub, heq, sub_self]
 
-/-- Every assembled vector satisfies the actual fresh-extension cancellation. -/
+/-- The fresh-extension amplitudes of each image vector sum to zero. -/
 theorem total_cancels {N : ℕ} (x : Fin N) (h : EuclideanSpace ℂ (Perm N)) :
     CompressionCancellation.Cancels x (total N h) := by
   classical
@@ -74,7 +74,7 @@ theorem total_cancels {N : ℕ} (x : Fin N) (h : EuclideanSpace ℂ (Perm N)) :
   intro i _
   exact raw_cancels x _ ((H N i.val).starProjection_apply_mem h) J
 
-/-- The degree-zero initialization is unchanged by assembling all degrees. -/
+/-- The map sends the uniform permutation state to the empty database. -/
 theorem total_uniform (N : ℕ) :
     total N (ConsistentState.vector Database.empty) =
       EuclideanSpace.single (Database.empty : Database N) 1 := by
@@ -128,14 +128,13 @@ theorem total_adjoint_empty (N : ℕ) :
   rw [LinearMap.adjoint_inner_left, EuclideanSpace.inner_single_left, total_apply_empty]
   simp
 
-/-- Uniform initialization lies in the unit-eigenvalue sector of the actual
-domain Gram operator, so positive polar normalization can preserve it. -/
+/-- The uniform permutation state is a unit-eigenvalue vector of the Gram operator. -/
 theorem total_gram_uniform (N : ℕ) :
     (total N).adjoint (total N (ConsistentState.vector Database.empty)) =
       ConsistentState.vector Database.empty := by
   rw [total_uniform, total_adjoint_empty]
 
-/-- The actual image subspace consists entirely of cancelling database vectors. -/
+/-- In every vector in the range, fresh-extension amplitudes sum to zero. -/
 theorem cancels_of_mem_range {N : ℕ} (x : Fin N) (ψ : Compression.State N)
     (hψ : ψ ∈ LinearMap.range (total N)) : CompressionCancellation.Cancels x ψ := by
   obtain ⟨h, rfl⟩ := hψ

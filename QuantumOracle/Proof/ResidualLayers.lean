@@ -2,10 +2,10 @@ import QuantumOracle.Model.HarmonicLayers
 import QuantumOracle.Proof.ResidualKnowledge
 
 /-!
-# Two adjacent residual harmonic degrees
+# Adjacent harmonic degrees after answer restriction
 
-The geometry uses the actual consistency-space filtration and orthogonal
-complements. No representation-theoretic branching rule is assumed.
+The knowledge filtration and its orthogonal complements restrict the residual state to
+two adjacent harmonic degrees.
 -/
 
 noncomputable section
@@ -17,8 +17,8 @@ open scoped InnerProductSpace
 
 attribute [local irreducible] HarmonicLayers.H KnowledgeSpace.K
 
-/-- Inside a valid filtration level, orthogonality two levels below leaves
-exactly the two adjacent orthogonal increments. -/
+/-- Orthogonality to the space two levels below a given knowledge level leaves only its
+last two harmonic layers. -/
 theorem mem_two_layers_of_mem_K {N s : ℕ} (hs : s + 2 ≤ N)
     {v : EuclideanSpace ℂ (Perm N)} (hv : v ∈ K N (s + 2))
     (horth : v ∈ (K N s)ᗮ) : v ∈ H N (s + 1) ⊔ H N (s + 2) := by
@@ -35,8 +35,8 @@ theorem mem_two_layers_of_mem_K {N s : ℕ} (hs : s + 2 ≤ N)
   rw [H_succ]
   exact ⟨ha, haorth⟩
 
-/-- Saturation of the residual space at its full level also covers the last
-possible input degree, where only the lower of the two residual layers remains. -/
+/-- At the final degree, saturation of the residual knowledge space leaves only the
+lower residual layer. -/
 theorem mem_two_layers_of_mem_K_min {N s : ℕ} (hs : s + 1 ≤ N)
     {v : EuclideanSpace ℂ (Perm N)} (hv : v ∈ K N (min (s + 2) N))
     (horth : v ∈ (K N s)ᗮ) : v ∈ H N (s + 1) ⊔ H N (s + 2) := by
@@ -61,15 +61,15 @@ theorem knowledge_one_le_two_layers (N : ℕ) :
     rw [hNzero, Nat.min_zero, H_zero]
     exact le_sup_left
 
-/-- Restricting the actual degree-zero subspace stays in residual degree zero. -/
+/-- Restricting the degree-zero subspace stays in residual degree zero. -/
 theorem restrict_mem_zero {N : ℕ} (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (hh : h ∈ H (N + 1) 0) :
     ResidualAdjoint.restrict x y h ∈ H N 0 := by
   rw [H_zero] at hh ⊢
   simpa only [Nat.zero_min] using ResidualKnowledge.restrict_mem_K x y hh
 
-/-- Actual answer restriction has only the two adjacent residual harmonic
-degrees. This includes the terminal degree and the zero out-of-range spaces. -/
+/-- Answer restriction of a harmonic state is supported on the adjacent residual
+degrees. -/
 theorem restrict_mem_two_layers {N t : ℕ} (x y : Fin (N + 1))
     {h : EuclideanSpace ℂ (Perm (N + 1))} (ht : 0 < t) (hh : h ∈ H (N + 1) t) :
     ResidualAdjoint.restrict x y h ∈ H N (t - 1) ⊔ H N t := by

@@ -1,13 +1,11 @@
 import QuantumOracle.Proof.HookRatioBounds
 
 /-!
-# Cancellation of row factors under actual corner deletion
+# Ratios of row products under corner deletion
 
-The row product is built from actual tail column lengths. Its quotient under
-decreasing the first-row length gives the first-row product bounded in
-`HookRatioBounds`. Actual corner deletion changes only its own column and
-gives the tail-corner ratio. This module does not identify the row product
-with a Gram eigenvalue or an oracle overlap.
+Deleting a first-row corner reduces the row length by one. Deleting a tail corner
+changes one column height. In both cases, canceling common factors gives a ratio bounded
+in `HookRatioBounds`.
 -/
 
 noncomputable section
@@ -22,7 +20,7 @@ attribute [local instance] Classical.propDecidable
 def rowFactor (a : ℕ) (θ : YoungDiagram) (j : ℕ) : ℝ :=
   ((a : ℝ) - j + θ.colLen j) / ((a : ℝ) - j)
 
-/-- The normalized first-row factors determined by the actual tail diagram. -/
+/-- The normalized first-row factors determined by the tail diagram. -/
 def normalizedRowProduct (a : ℕ) (θ : YoungDiagram) : ℝ :=
   ∏ j ∈ Finset.range (θ.rowLen 0), rowFactor a θ j
 
@@ -99,7 +97,7 @@ theorem rowLen_eraseCorner_le (θ : YoungDiagram) (c : CornerCells θ) :
     ((mem_eraseCorner_cells_iff θ c.1 c.2 _).mp hmem).1
   exact (lt_irrefl _) (YoungDiagram.mem_iff_lt_rowLen.mp hmem')
 
-/-- Actual corner deletion changes exactly one row factor. -/
+/-- Deleting a tail corner changes the factor for its column. -/
 theorem normalizedRowProduct_tailCorner_ratio (a : ℕ) (θ : YoungDiagram)
     (ha : θ.card < a) (c : CornerCells θ) :
     normalizedRowProduct a (eraseCorner θ c.1 c.2) / normalizedRowProduct a θ =
@@ -130,14 +128,14 @@ theorem normalizedRowProduct_tailCorner_ratio (a : ℕ) (θ : YoungDiagram)
   · intro hc
     exact False.elim (hc (Finset.mem_range.mpr (corner_column_lt_rowLen θ c)))
 
-/-- The first-row quotient inherits the proved diagram-dependent product estimate. -/
+/-- The product bound for the first-row quotient. -/
 theorem firstRow_quotient_deficit_bound (a : ℕ) (θ : YoungDiagram) (ha : θ.card < a) :
     1 - normalizedRowProduct a θ / normalizedRowProduct (a - 1) θ ≤
       (θ.card : ℝ) / ((a : ℝ) - θ.card + 1) ^ 2 := by
   rw [normalizedRowProduct_firstRow_ratio a θ ha]
   exact firstRow_deficit_bound a θ ha
 
-/-- The quotient under an actual corner deletion has the tail-corner estimate. -/
+/-- The tail-corner bound for the quotient after deleting a corner. -/
 theorem tailCorner_quotient_deficit_bound (a : ℕ) (θ : YoungDiagram) (ha : θ.card < a)
     (c : CornerCells θ) :
     1 - normalizedRowProduct a (eraseCorner θ c.1 c.2) / normalizedRowProduct a θ ≤

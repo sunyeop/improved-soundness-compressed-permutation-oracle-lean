@@ -3,10 +3,11 @@ import QuantumOracle.Model.LevelEmbedding
 import Mathlib.Data.Fin.SuccPred
 
 /-!
-# Inserting a residual database with a prescribed input/output edge
+# Inserting a prescribed pair into a residual database
 
-Residual coordinates omit the selected input and output by `Fin.succAbove`.
-The construction maps the actual edge graph and then adjoins the selected edge.
+The `Fin.succAbove` maps relabel the residual inputs and outputs to omit the selected
+pair's input and output. Inserting the pair in this relabeled database increases its
+size by one.
 -/
 
 noncomputable section
@@ -202,8 +203,8 @@ private theorem zeroPad_apply_of_notMem {A B : Type*} [Fintype A] [Fintype B]
 
 attribute [local irreducible] zeroPad
 
-/-- Actual zero padding of the answer and residual-database register into the
-full database register, along the concrete insertion of edge graphs. -/
+/-- Embed the answer and residual-database register by insertion, with zero amplitude
+outside the image. -/
 def jointIota (x : Fin (N + 1)) :
     EuclideanSpace ℂ (Fin (N + 1) × Database N) →ₗᵢ[ℂ]
       EuclideanSpace ℂ (Database (N + 1)) :=

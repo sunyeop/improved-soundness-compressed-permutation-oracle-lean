@@ -3,13 +3,11 @@ import QuantumOracle.Proof.ConditioningInverse
 import QuantumOracle.Proof.PolarInversion
 
 /-!
-# Actual inverse-query comparison from two forward conditioning errors
+# Bounding the error of an inverse query
 
-The constructed polar map intertwines the actual register inversions. The
-database flip is an isometry and the actual inverse compressed query is its
-conjugate of the forward query. These facts transfer the concrete forward
-two-error reduction to inverse ordinary and marked queries, without any
-numerical conditioning-error premise.
+The polar embedding commutes with inversion. Conjugating by the database inversion
+therefore bounds the error of ordinary and marked inverse queries by the corresponding
+forward conditioning errors.
 -/
 
 noncomputable section
@@ -22,7 +20,8 @@ variable {N w : ℕ}
 
 attribute [local irreducible] PolarEmbedding.candidate
 
-/-- The proved actual polar inversion relation lifts over any finite workspace. -/
+/-- The polar embedding still commutes with inversion after adjoining a finite
+workspace. -/
 theorem onOracle_candidate_inversion {A : Type*} [Fintype A]
     (ψ : EuclideanSpace ℂ (A × Perm N)) :
     onOracle A (PolarEmbedding.candidate N)
@@ -88,7 +87,7 @@ theorem inverse_marked_error_eq (encode : Encoding N w) (x : Fin N)
     ← onOracle_candidate_inversion (Query.exactMarked encode true x ψ),
     ConditioningInverse.oracle_exactMarked_inverse encode x ψ]
 
-/-- Two actual conditioning discrepancies bound the actual inverse ordinary query error. -/
+/-- The two forward conditioning errors bound the inverse ordinary query error. -/
 theorem inverse_ordinary_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1))
     (ψ : EuclideanSpace ℂ (Bits w × Perm (N + 1))) :
     ‖CompressedQuery.inverseOrdinary encode x
@@ -104,7 +103,7 @@ theorem inverse_ordinary_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1)
     ConditioningInverse.oracle_exactOrdinary_inverse encode x ψ]
   exact ConditioningComparison.ordinary_error_le encode x _
 
-/-- The actual inverse marked query obeys the same two-error reduction. -/
+/-- The same sum bounds the error of the inverse marked query. -/
 theorem inverse_marked_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1))
     (ψ : EuclideanSpace ℂ ((Bool × Bits w) × Perm (N + 1))) :
     ‖CompressedQuery.inverseMarked encode x

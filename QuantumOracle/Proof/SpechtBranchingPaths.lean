@@ -2,12 +2,11 @@ import QuantumOracle.Proof.SpechtBranchingMultiplicity
 import QuantumOracle.Proof.ResidualPermutation
 
 /-!
-# One-corner recursion for actual tuple multiplicities
+# Corner recursion for tuple multiplicities
 
-Appending the last point to a tuple identifies its pointwise stabilizer with
-the old stabilizer through the actual last-point-fixing inclusion. Character
-restriction and subgroup averaging then give the one-corner recursion for
-the actual intertwiner dimensions. No branching count is used as a definition.
+Appending the last point to a tuple identifies its pointwise stabilizer with the old
+stabilizer under the last-point-fixing inclusion. Character restriction and subgroup
+averaging then express the multiplicity as a sum over corner deletions.
 -/
 
 noncomputable section
@@ -17,7 +16,7 @@ namespace QuantumOracle.SpechtBranchingPaths
 open PermutationExtensions SpechtFoundation SpechtMultiplicity SpechtBranchingMultiplicity
 open scoped BigOperators Classical
 
-/-- Append the new last point to an actual tuple. -/
+/-- Append the new last point to a tuple. -/
 def snocTuple {N t : ℕ} (e : Tuple N t) : Tuple (N + 1) (t + 1) where
   toFun := Fin.lastCases (Fin.last N) (fun i => (e i).castSucc)
   inj' := by
@@ -63,7 +62,7 @@ private def lastFiber {N t : ℕ} (e : Tuple N t)
     ResidualPermutation.Fiber (Fin.last N) (Fin.last N) :=
   ⟨π.val, by simpa only [snocTuple_last] using π.property (Fin.last t)⟩
 
-/-- Actual stabilizers before and after adding a new fixed last point. -/
+/-- Stabilizers before and after adding a new fixed last point. -/
 def stabilizerSuccEquiv {N t : ℕ} (e : Tuple N t) :
     pointwiseStabilizer e ≃ pointwiseStabilizer (snocTuple e) where
   toFun σ := ⟨ResidualPermutation.insert (Fin.last N) (Fin.last N) σ.val, by
@@ -93,7 +92,7 @@ def stabilizerSuccEquiv {N t : ℕ} (e : Tuple N t) :
     (stabilizerSuccEquiv e σ).val = includePerm N σ.val :=
   (includePerm_eq_insert N σ.val).symm
 
-/-- The actual invariant dimensions satisfy one-corner branching. -/
+/-- The invariant dimensions satisfy one-corner branching. -/
 theorem stabilizer_finrank_snoc (N t : ℕ) (e : Tuple N t)
     (mu : Nat.Partition (N + 1)) :
     Module.finrank ℂ (stabilizerInvariants mu (snocTuple e)) =
@@ -116,8 +115,8 @@ theorem stabilizer_finrank_snoc (N t : ℕ) (e : Tuple N t)
   rw [← tupleMultiplicity_eq_stabilizer_finrank N t la e]
   exact (tupleMultiplicity_eq_stabilizer_average N t la e).symm
 
-/-- The actual tuple-intertwiner multiplicity obeys the manuscript's
-`(N + 1, t + 1)` to `(N, t)` one-corner recursion. -/
+/-- The tuple multiplicity at `(N + 1, t + 1)` is a sum of multiplicities at `(N, t)`
+over corner deletions. -/
 theorem tupleMultiplicity_succ (N t : ℕ) (ht : t ≤ N)
     (mu : Nat.Partition (N + 1)) :
     tupleMultiplicity (N + 1) (t + 1) mu =

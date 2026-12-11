@@ -1,12 +1,11 @@
 import QuantumOracle.Proof.HookLengthFormula
 
 /-!
-# Actual tableau counts and normalized corner ratios
+# Tableau counts and corner weights
 
-The hook-length formula is applied to the genuine finite count of standard
-tableaux and to actual corner deletion in a Young diagram. The resulting
-positive corner weights sum to one. No identification with Specht dimensions,
-Gram eigenvalues or conditioning overlaps is made in this module.
+The hook-length formula expresses the number of standard tableaux after a corner
+deletion in terms of hook lengths. Dividing by the count for the original shape gives
+positive corner weights that sum to one.
 -/
 
 noncomputable section
@@ -18,7 +17,7 @@ open scoped BigOperators
 
 attribute [local instance] Classical.propDecidable
 
-/-- The actual tableau count is positive, including the empty shape. -/
+/-- The tableau count is positive, including the empty shape. -/
 theorem standardTableauCount_pos (μ : YoungDiagram) : 0 < standardTableauCount μ := by
   have h := Nat.factorial_pos μ.card
   rw [← hookLengthFormula μ] at h
@@ -27,13 +26,13 @@ theorem standardTableauCount_pos (μ : YoungDiagram) : 0 < standardTableauCount 
 theorem standardTableauCount_ne_zero (μ : YoungDiagram) : standardTableauCount μ ≠ 0 :=
   Nat.ne_of_gt (standardTableauCount_pos μ)
 
-/-- The proved hook-length formula, with rational division and no formula premise. -/
+/-- The hook-length formula expressed using rational division. -/
 theorem standardTableauCount_eq_factorial_div_hookProduct (μ : YoungDiagram) :
     (standardTableauCount μ : ℚ) = (Nat.factorial μ.card : ℚ) / hookProduct μ :=
   standardTableauCount_eq_factorial_div_hookProduct_of_formula μ (hookLengthFormula μ)
 
-/-- Corner deletion turns the two actual hook formulas into a denominator-free
-identity relating the two tableau counts. -/
+/-- Applying the hook-length formula before and after a corner deletion gives an
+identity between tableau counts and hook products. -/
 theorem corner_count_mul_hookProduct (μ : YoungDiagram) (c : CornerCells μ) :
     μ.card * standardTableauCount (eraseCorner μ c.1 c.2) *
       hookProduct (eraseCorner μ c.1 c.2) = standardTableauCount μ * hookProduct μ := by
@@ -47,8 +46,8 @@ theorem corner_count_mul_hookProduct (μ : YoungDiagram) (c : CornerCells μ) :
     _ = standardTableauCount μ * hookProduct μ := by
       rw [← hookLengthFormula μ, Nat.mul_comm]
 
-/-- The actual deleted-to-original tableau-count ratio is the original-to-deleted
-hook-product ratio divided by the original number of cells. -/
+/-- The deleted-to-original tableau-count ratio is the original-to-deleted hook-product
+ratio divided by the original number of cells. -/
 theorem corner_count_ratio (μ : YoungDiagram) (c : CornerCells μ) :
     (standardTableauCount (eraseCorner μ c.1 c.2) : ℚ) / standardTableauCount μ =
       hookProductCornerRatio μ c / μ.card := by
@@ -67,7 +66,7 @@ theorem corner_count_ratio (μ : YoungDiagram) (c : CornerCells μ) :
   field_simp [hcount, hhook, hcard]
   nlinarith [hcross]
 
-/-- Real-valued version of the same actual count ratio for subsequent inequalities. -/
+/-- The tableau-count ratio as an identity over the reals. -/
 theorem corner_count_ratio_real (μ : YoungDiagram) (c : CornerCells μ) :
     (standardTableauCount (eraseCorner μ c.1 c.2) : ℝ) / standardTableauCount μ =
       (hookProduct μ : ℝ) / hookProduct (eraseCorner μ c.1 c.2) / μ.card := by
@@ -76,7 +75,8 @@ theorem corner_count_ratio_real (μ : YoungDiagram) (c : CornerCells μ) :
   simpa only [Rat.cast_div, Rat.cast_natCast] using
     congrArg (fun q : ℚ => (q : ℝ)) h
 
-/-- A normalized weight defined by actual tableau counts, not by a desired bound. -/
+/-- The weight of a corner is the proportion of standard tableaux whose largest entry
+lies in that corner. -/
 def cornerWeight (μ : YoungDiagram) (c : CornerCells μ) : ℝ :=
   (standardTableauCount (eraseCorner μ c.1 c.2) : ℝ) / standardTableauCount μ
 
@@ -91,8 +91,7 @@ theorem cornerWeight_eq_hook_ratio (μ : YoungDiagram) (c : CornerCells μ) :
       (hookProduct μ : ℝ) / hookProduct (eraseCorner μ c.1 c.2) / μ.card :=
   corner_count_ratio_real μ c
 
-/-- Actual tableau branching normalizes the corner weights to one for every
-nonempty diagram. The empty shape deliberately has no such normalization. -/
+/-- The corner weights of every nonempty diagram sum to one. -/
 theorem sum_cornerWeight (μ : YoungDiagram) (hμ : μ.cells.Nonempty) :
     ∑ c : CornerCells μ, cornerWeight μ c = 1 := by
   classical
@@ -110,8 +109,7 @@ theorem cornerWeight_le_one (μ : YoungDiagram) (c : CornerCells μ) :
   rw [← sum_cornerWeight μ ⟨c.1.val, c.1.property⟩]
   exact Finset.single_le_sum (fun d _ => le_of_lt (cornerWeight_pos μ d)) (Finset.mem_univ c)
 
-/-- The hook-product expression inherits both positivity and the unit upper
-bound from the actual normalized corner counts. -/
+/-- The hook-product expression for a corner weight lies in `(0, 1]`. -/
 theorem hook_ratio_mem_Ioc (μ : YoungDiagram) (c : CornerCells μ) :
     (hookProduct μ : ℝ) / hookProduct (eraseCorner μ c.1 c.2) / μ.card ∈
       Set.Ioc (0 : ℝ) 1 := by

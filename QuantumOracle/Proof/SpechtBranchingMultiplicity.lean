@@ -2,12 +2,11 @@ import QuantumOracle.Proof.SpechtMultiplicity
 import Mathlib.Logic.Equiv.Fintype
 
 /-!
-# Actual tuple multiplicities and pointwise stabilizer invariants
+# Tuple multiplicities and stabilizer invariants
 
-Evaluation at an actual tuple basis vector identifies the intertwiner space
-with the actual Specht vectors fixed by that tuple's pointwise stabilizer.
-The inverse is constructed by transporting a fixed vector along permutations
-that send the base tuple to each tuple. No desired dimension is prescribed.
+Evaluation at a tuple basis vector identifies the intertwiner space with the Specht
+vectors fixed by the tuple's pointwise stabilizer. Transporting a fixed vector along a
+permutation that maps the base tuple to each tuple gives the inverse.
 -/
 
 noncomputable section
@@ -30,7 +29,7 @@ def pointwiseStabilizer {N t : ℕ} (e₀ : Tuple N t) : Subgroup (Perm N) where
 @[simp] theorem mem_pointwiseStabilizer {N t : ℕ} (e₀ : Tuple N t) (π : Perm N) :
     π ∈ pointwiseStabilizer e₀ ↔ ∀ i, π (e₀ i) = e₀ i := Iff.rfl
 
-/-- The actual fixed subspace of the restricted Specht representation. -/
+/-- The fixed subspace of the restricted Specht representation. -/
 def stabilizerInvariants {N t : ℕ} (la : Nat.Partition N) (e₀ : Tuple N t) :
     Submodule ℂ (specht N la) :=
   Representation.invariants ((representation N la).comp (pointwiseStabilizer e₀).subtype)
@@ -93,7 +92,7 @@ private theorem transport_equivariant {N t : ℕ} (la : Nat.Partition N)
     simp only [Equiv.Perm.mul_apply, moveTuple_apply, tuplePerm_apply]), map_mul]
   rfl
 
-/-- Evaluate an actual equivariant map at the chosen tuple basis vector. -/
+/-- Evaluate an equivariant map at the chosen tuple basis vector. -/
 def evaluation {N t : ℕ} (la : Nat.Partition N) (e₀ : Tuple N t) :
     Representation.IntertwiningMap (tupleRepresentation N t) (representation N la) →ₗ[ℂ]
       stabilizerInvariants la e₀ where
@@ -153,7 +152,7 @@ theorem evaluation_surjective {N t : ℕ} (la : Nat.Partition N) (e₀ : Tuple N
   change (∑ e, tupleBasis e₀ e • transport la e₀ v e) = v.val
   simp [tupleBasis, Pi.single_apply, transport_base]
 
-/-- Concrete Frobenius reciprocity for the actual tuple permutation representation. -/
+/-- Concrete Frobenius reciprocity for the tuple permutation representation. -/
 def evaluationEquiv {N t : ℕ} (la : Nat.Partition N) (e₀ : Tuple N t) :
     Representation.IntertwiningMap (tupleRepresentation N t) (representation N la) ≃ₗ[ℂ]
       stabilizerInvariants la e₀ :=
@@ -172,8 +171,8 @@ theorem tupleMultiplicity_eq_initialStabilizer_finrank (N t : ℕ) (ht : t ≤ N
       Module.finrank ℂ (stabilizerInvariants la (Fin.castLEEmb ht)) :=
   tupleMultiplicity_eq_stabilizer_finrank N t la (Fin.castLEEmb ht)
 
-/-- The actual multiplicity is the normalized character sum over the actual
-pointwise stabilizer, by the invariant-space averaging projection. -/
+/-- Averaging the character over the tuple's pointwise stabilizer gives the dimension of
+its invariant subspace and hence the multiplicity. -/
 theorem tupleMultiplicity_eq_stabilizer_average (N t : ℕ) (la : Nat.Partition N)
     (e₀ : Tuple N t) :
     (tupleMultiplicity N t la : ℂ) =
@@ -185,7 +184,7 @@ theorem tupleMultiplicity_eq_stabilizer_average (N t : ℕ) (la : Nat.Partition 
   exact (Representation.card_inv_mul_sum_char_eq_finrank
     ((representation N la).comp (pointwiseStabilizer e₀).subtype)).symm
 
-/-- Weighted fixed-point character averaging equals actual stabilizer averaging. -/
+/-- Weighted fixed-point character averaging equals stabilizer averaging. -/
 theorem fixedPoint_average_eq_stabilizer_average (N t : ℕ) (la : Nat.Partition N)
     (e₀ : Tuple N t) :
     (N.factorial : ℂ)⁻¹ * ∑ π : Perm N,
@@ -196,8 +195,8 @@ theorem fixedPoint_average_eq_stabilizer_average (N t : ℕ) (la : Nat.Partition
   rw [← tupleMultiplicity_eq_fixedPoint_average,
     tupleMultiplicity_eq_stabilizer_average N t la e₀]
 
-/-- At degree zero the actual multiplicity is the dimension of the full
-permutation-invariant part of the actual Specht module. -/
+/-- At degree zero the multiplicity is the dimension of the full permutation-invariant
+part of the Specht module. -/
 theorem tupleMultiplicity_zero (N : ℕ) (la : Nat.Partition N) :
     tupleMultiplicity N 0 la =
       Module.finrank ℂ (Representation.invariants (representation N la)) := by

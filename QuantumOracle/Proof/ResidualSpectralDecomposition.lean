@@ -2,13 +2,11 @@ import QuantumOracle.Proof.SpechtOrthogonal
 import QuantumOracle.Proof.ResidualAdjoint
 
 /-!
-# Actual answerwise residual Specht projections
+# Residual Specht projections in each answer subspace
 
-Apply the full residual isotypic projection in every actual answer sector,
-then undo the actual answer/residual reindexing. These concrete projections
-decompose the whole permutation register orthogonally and supply one common
-residual Gram eigenvalue in every answer sector. Compatibility with a fixed
-full-domain Specht block is a separate obligation.
+Applying a residual isotypic projection in each answer subspace and returning to the
+full register gives orthogonal projections summing to the identity. Each projection
+selects the same residual Gram eigenvalue across the answers.
 -/
 
 noncomputable section
@@ -20,7 +18,7 @@ open scoped BigOperators InnerProductSpace
 
 variable {N : ℕ}
 
-/-- The actual vectors whose every residual answer slice has type `mu`. -/
+/-- The vectors whose every residual answer slice has type `mu`. -/
 def space (x : Fin (N + 1)) (mu : Nat.Partition N) :
     Submodule ℂ (EuclideanSpace ℂ (Perm (N + 1))) :=
   ⨅ y : Fin (N + 1), (SpechtIsotypic.space N mu).comap (ResidualAdjoint.restrict x y)
@@ -41,7 +39,7 @@ private def answerProjection (mu : Nat.Partition N) :
     ext ⟨y, σ⟩
     simp only [slice_smul, map_smul, PiLp.smul_apply, RingHom.id_apply]
 
-/-- The actual residual isotypic projector transported to full permutation coordinates. -/
+/-- The residual isotypic projector transported to full permutation coordinates. -/
 def project (x : Fin (N + 1)) (mu : Nat.Partition N) :
     EuclideanSpace ℂ (Perm (N + 1)) →ₗ[ℂ] EuclideanSpace ℂ (Perm (N + 1)) :=
   (reindex x).symm.toLinearEquiv.toLinearMap.comp
@@ -99,7 +97,7 @@ theorem sum_project (x : Fin (N + 1)) (h : EuclideanSpace ℂ (Perm (N + 1))) :
   simp only [restrict_project]
   exact SpechtOrthogonal.sum_projection N _
 
-/-- Each actual projected vector has the same residual eigenvalue in all sectors. -/
+/-- Each projected vector has the same residual eigenvalue in all sectors. -/
 theorem residual_gram_project (x y : Fin (N + 1)) (mu : Nat.Partition N) (t : ℕ)
     (h : EuclideanSpace ℂ (Perm (N + 1))) :
     GramFiltration.gram N t (ResidualAdjoint.restrict x y (project x mu h)) =

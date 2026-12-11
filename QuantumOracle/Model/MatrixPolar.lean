@@ -3,11 +3,10 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 
 /-!
-# The positive polar normalization of an injective matrix
+# Positive polar normalization of an injective matrix
 
-The map is the actual matrix `A * (sqrt (A† * A))⁻¹`. Its norm preservation
-is proved from the positive square root identity, with no choice of an
-unrelated isometric embedding.
+Multiplying an injective matrix on the right by the inverse positive square root of its Gram
+matrix gives an isometry with the same range.
 -/
 
 noncomputable section
@@ -22,7 +21,7 @@ variable {R C : Type*} [Fintype R] [Fintype C] [DecidableEq C]
 /-- The canonical positive square root of the domain Gram matrix. -/
 def gramSqrt (A : Matrix R C ℂ) : Matrix C C ℂ := CFC.sqrt (Aᴴ * A)
 
-/-- Actual positive polar normalization, defined using the inverse square root. -/
+/-- Multiply the matrix by the inverse positive square root of its Gram matrix. -/
 def normalize (A : Matrix R C ℂ) : Matrix R C ℂ := A * (gramSqrt A)⁻¹
 
 theorem gramSqrt_posDef (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec) :
@@ -34,7 +33,7 @@ theorem gramSqrt_mul_self (A : Matrix R C ℂ) :
     gramSqrt A * gramSqrt A = Aᴴ * A :=
   CFC.sqrt_mul_sqrt_self _ (Matrix.posSemidef_conjTranspose_mul_self A).nonneg
 
-/-- The positive square root preserves every actual Gram commutation relation. -/
+/-- A matrix that commutes with the Gram matrix also commutes with its positive square root. -/
 theorem commute_gramSqrt (A : Matrix R C ℂ) (B : Matrix C C ℂ)
     (h : Commute (Aᴴ * A) B) : Commute (gramSqrt A) B :=
   h.cfcₙ_nnreal NNReal.sqrt
@@ -44,7 +43,7 @@ theorem normalize_mul_gramSqrt (A : Matrix R C ℂ)
   have hdet := (Matrix.isUnit_iff_isUnit_det _).mp (gramSqrt_posDef A hA).isUnit
   exact Matrix.nonsing_inv_mul_cancel_right _ _ hdet
 
-/-- A Gram eigenvector of eigenvalue one is fixed by its positive square root. -/
+/-- The positive square root fixes a Gram eigenvector of eigenvalue one. -/
 theorem gramSqrt_mulVec_of_gram_fixed (A : Matrix R C ℂ) (v : C → ℂ)
     (hv : (Aᴴ * A) *ᵥ v = v) : gramSqrt A *ᵥ v = v := by
   have hS : (gramSqrt A).PosSemidef := (CFC.sqrt_nonneg _).posSemidef
@@ -55,7 +54,8 @@ theorem gramSqrt_mulVec_of_gram_fixed (A : Matrix R C ℂ) (v : C → ℂ)
   rw [Matrix.mulVec_mulVec, gramSqrt_mul_self, hv]
   exact add_comm _ _
 
-/-- The normalization agrees with the original matrix on its Gram-one sector. -/
+/-- Normalization agrees with the original matrix on the eigenspace of its Gram matrix for
+eigenvalue one. -/
 theorem normalize_mulVec_of_gram_fixed (A : Matrix R C ℂ)
     (hA : Function.Injective A.mulVec) (v : C → ℂ)
     (hv : (Aᴴ * A) *ᵥ v = v) : normalize A *ᵥ v = A *ᵥ v := by
@@ -102,7 +102,7 @@ theorem normalize_inner (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec)
     (normalize_adjoint_comp A hA)
   exact congrArg (inner ℂ v) h
 
-/-- The bundled Euclidean isometry is exactly the positive polar matrix. -/
+/-- The linear isometry represented by the normalized matrix. -/
 def isometry (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec) :
     EuclideanSpace ℂ C →ₗᵢ[ℂ] EuclideanSpace ℂ R :=
   (normalize A).toEuclideanLin.isometryOfInner (normalize_inner A hA)
@@ -111,7 +111,7 @@ def isometry (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec) :
     (hA : Function.Injective A.mulVec) :
     (isometry A hA).toLinearMap = (normalize A).toEuclideanLin := rfl
 
-/-- Positive normalization does not change the actual image subspace. -/
+/-- Positive polar normalization preserves the range. -/
 theorem range_isometry (A : Matrix R C ℂ) (hA : Function.Injective A.mulVec) :
     LinearMap.range (isometry A hA).toLinearMap = LinearMap.range A.toEuclideanLin := by
   rw [isometry_toLinearMap]

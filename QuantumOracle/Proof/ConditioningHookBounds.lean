@@ -2,13 +2,11 @@ import QuantumOracle.Proof.ConditioningFirstRowBounds
 import QuantumOracle.Proof.HookRatioProducts
 
 /-!
-# Numerical conditioning bounds from actual column-product eigenvalues
+# Conditioning bounds from column products
 
-Both actual conditioning overlap formulas now imply the manuscript constant
-when their full and residual Gram eigenvalues are the column products of an
-actual Young diagram and its actual corner removal. Harmonic membership and
-these Gram equations remain explicit premises. This does not supply their
-representation-theoretic identification or a decomposition of arbitrary inputs.
+When the Gram eigenvalues for a diagram and its corner deletion equal their column
+products, the bounds on those products give numerical conditioning bounds in both
+branching cases.
 -/
 
 noncomputable section
@@ -46,8 +44,8 @@ private theorem error_le_of_sq_deficit {e m a b D : ℝ}
 
 variable {N : ℕ}
 
-/-- The equal-degree branch has the sharp uniform conditioning constant once
-the actual two Gram equations are evaluated by the diagram's row products. -/
+/-- In the equal-degree branch, the row-product formulas for the two eigenvalues give
+the uniform conditioning bound. -/
 theorem firstRow_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     (hrange : 4 * θ.card ≤ N + 1)
     {h : EuclideanSpace ℂ (Perm (N + 1))}
@@ -75,8 +73,8 @@ theorem firstRow_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
   exact error_le_of_sq_deficit (norm_nonneg _) (norm_nonneg h) hp hpr
     (by positivity) hratio hsq (firstRow_quotient_deficit_le_two_div θ (Nat.succ_pos N) hrange)
 
-/-- Actual tail-corner deletion supplies the other branch's numerical bound;
-the lower residual degree is the actual size of the deleted diagram. -/
+/-- For a tail-corner deletion, the residual degree is the size of the smaller tail, and
+the tail-product inequality bounds the error. -/
 theorem tailCorner_error_le (x : Fin (N + 1)) (θ : YoungDiagram)
     (c : CornerCells θ) (hrange : 4 * θ.card ≤ N + 1)
     {h : EuclideanSpace ℂ (Perm (N + 1))}

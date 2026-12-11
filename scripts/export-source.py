@@ -41,8 +41,7 @@ def relative_file(name):
 def collect_sources():
     files = {relative_file(name) for name in TOP_FILES}
     files.update(relative_file(p.relative_to(ROOT)) for p in (ROOT / "QuantumOracle").rglob("*.lean"))
-    # Include new review entry points/tools without admitting build products,
-    # archives, or arbitrary files from the working tree.
+    # Include source files for the statement review and its tools.
     review_extensions = {".lean", ".md", ".json", ".py"}
     files.update(relative_file(p.relative_to(ROOT)) for p in (ROOT / "review").rglob("*")
                  if p.is_file() and p.suffix in review_extensions)

@@ -1,8 +1,4 @@
-"""Render exact source excerpts for the theorem's declaration dependency slice.
-
-Run in the original Lean checkout after ExtractDependencies.lean. This renders
-reading material, not a new independently compilable implementation.
-"""
+"""Render the definitions used in the soundness statement from the dependency graph."""
 
 import hashlib
 import json
@@ -55,8 +51,7 @@ def main():
             return lines[sl - 1][sc:ec]
         return "".join([lines[sl - 1][sc:], *lines[sl:el - 1], lines[el - 1][:ec]])
 
-    # Structure projections/constructors and compiler helpers may point inside
-    # or inherit the same source command. Display its largest original range once.
+    # Group fields, constructors, and generated helpers under their source command.
     nonproof = [d for d in declarations if not d["isProof"]]
     unique = {}
     for node in nonproof:
@@ -86,10 +81,10 @@ def main():
         start, end = bounds(n)
         result = [f'<a id="source-{group["id"]}"></a>',
                   f'{"#" * title_level} `{n["sourceOwner"] or n["name"]}`', "",
-                  f'Source: `{n["source"]}:{start[0]}–{end[0]}`. Classification: `{n["classification"]}`.', "",
+                  f'[`{n["source"]}`, lines {start[0]}–{end[0]}](../{n["source"]}#L{start[0]}-L{end[0]}) · `{n["classification"]}`', "",
                   "```lean", code, "```", ""]
         if len(group["members"]) > 1:
-            result += ["<details>", "<summary>Corresponding declarations, including generated declarations and fields</summary>", "",
+            result += ["<details>", "<summary>Declarations from this source command</summary>", "",
                        *[f"- `{name}`" for name in group["members"]], "", "</details>", ""]
         return result
 
@@ -104,38 +99,32 @@ def main():
         "externalBoundaryDeclarations": len(report["externalBoundary"]),
         "externalModuleRoots": sorted({m.split(".")[0] for m in external_modules}),
     }
-    output = ["# Complete definition dependencies", "",
-              "This report starts from the final theorem's **type** and follows the types and data definitions of project declarations.",
-              "For named proof declarations, it records the propositions without traversing the proof bodies.",
-              "Proof fields and inline proof references within data definitions are included conservatively; the result is not a mathematically minimal dependency set.", "",
-              f"Of the {len(declarations)} project declarations, {len(nonproof)} non-proof declarations are collected into the {len(groups)} source excerpts below.",
-              f"The excerpts come from {len(sources)} source files. The propositions for {stats['proofObligationsIncludingEndpoint']} proof obligations appear separately below.",
-              "Each excerpt depends on the namespace, variable, and instance context of its source file and is not a standalone compilation unit.",
-              "Generated fields, constructors, and recursive auxiliary declarations are grouped with their source structure or definition.", "",
-              "## Source definitions", ""]
+    output = ["# Definitions used in the soundness statement", "",
+              "Starting from the theorem's type, the extractor follows references in declaration types and data definitions.",
+              "For a named proof, it records the proposition. The [tools guide](tools/README.md) describes the traversal.", "",
+              f"The {len(groups)} excerpts below cover {len(nonproof)} declarations.",
+              "Each uses the namespace, variables, and instances of its source file.",
+              "Fields and other generated declarations are grouped under the command that defines them.", ""]
     last_source = None
     for group in groups:
         if group["node"]["source"] != last_source:
             last_source = group["node"]["source"]
             output += [f"## `{last_source}`", ""]
         output += render_group(group)
-    output += ["## Propositions of proof obligations", "",
-               "The following are printed types from the extraction, with proof bodies omitted. They are reading material, not Lean declarations introducing new assumptions.",
-               "The compiled implementation supplies proofs of these propositions. The final theorem is also included in this list.", ""]
+    output += ["## Propositions", "",
+               f"Lean reports the following types for the {stats['proofObligationsIncludingEndpoint']} named proofs in the graph, including the soundness theorem itself.", ""]
     for node in sorted((d for d in declarations if d["isProof"]), key=lambda d: d["name"]):
         output += [f'### `{node["name"]}`', "", "```text", node["type"], "```", ""]
-    output += ["## Library boundary", "",
-               "The library implementations of the following declarations are not reproduced in this bundle.",
-               "This boundary includes complex numbers, Euclidean norms, finite sums, orthogonal projections, and positive matrix square roots.",
-               "Choice functions, coordinate enumerations, and instances remain recorded as their actual dependencies, without substituting other definitions.", "",
+    output += ["## Library declarations", "",
+               "The graph stops at the following declarations. The second column gives the source module of each one.", "",
                "| Declaration | Module |", "| --- | --- |"]
     output += [f'| `{n["name"]}` | `{n["module"]}` |' for n in sorted(report["externalBoundary"], key=lambda n: n["name"])]
     (REVIEW / "DEFINITIONS.md").write_text("\n".join(output) + "\n", encoding="utf-8")
 
-    core = ["# Core definitions: suggested reading order", "",
-            "The following selection provides a reading order through the theorem's definitions. Each code block is an exact source excerpt.",
-            "Additional auxiliary definitions appear in the [complete definition list](DEFINITIONS.md).",
-            "The canonical theorem statement is defined in [Statement/Soundness.lean](../QuantumOracle/Statement/Soundness.lean).", ""]
+    core = ["# Core definitions in the soundness statement", "",
+            "These excerpts follow the two oracle experiments from their query registers to the distance between their output states.",
+            "Read them alongside the [theorem statement](../QuantumOracle/Statement/Soundness.lean).",
+            "The [complete list](DEFINITIONS.md) gives the remaining definitions and the propositions used to construct them.", ""]
     selected_names = []
     for section in json.loads((REVIEW / "tools/reading-order.json").read_text(encoding="utf-8")):
         core += [f'## {section["title"]}', "", section["description"], ""]
@@ -145,7 +134,7 @@ def main():
             selected_names.append(name)
             group = groups[owner[name] - 1]
             core += render_group(group)
-            core += [f'[Continue in the complete list](DEFINITIONS.md#source-{group["id"]})', ""]
+            core += [f'[This excerpt in the complete list](DEFINITIONS.md#source-{group["id"]})', ""]
     (REVIEW / "CORE_DEFINITIONS.md").write_text("\n".join(core) + "\n", encoding="utf-8")
 
     manifest = {

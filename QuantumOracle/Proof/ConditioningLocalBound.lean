@@ -3,14 +3,11 @@ import QuantumOracle.Proof.ConditioningInverseComparison
 import QuantumOracle.Model.AnswerSelection
 
 /-!
-# Conditional local error bounds for the actual query operators
+# From conditioning error to query error
 
-`Bound` is an explicit numerical premise about the constructed conditioning
-and compression maps on the actual knowledge space. One query increases that
-space by at most one level. The proved two-error reductions therefore turn a
-bound on level `t + 1` into an actual ordinary or marked query error of at most
-`2 * ε`, including inverse queries and arbitrary entangled answer registers.
-The numerical premise is not established by this module.
+A query increases the knowledge level by at most one. A conditioning error of at most
+`ε` on level `t + 1` therefore gives an error of at most `2 * ε` for queries starting at
+level `t`, in either direction and with or without a marker.
 -/
 
 noncomputable section
@@ -23,13 +20,13 @@ attribute [local irreducible] PolarEmbedding.candidate
 
 variable {N t w : ℕ}
 
-/-- A uniform numerical bound for the actual single-register conditioning discrepancy. -/
+/-- A uniform numerical bound for the single-register conditioning discrepancy. -/
 def Bound (N s : ℕ) (ε : ℝ) : Prop :=
   ∀ x : Fin (N + 1), ∀ h ∈ K (N + 1) s,
     ‖Conditioning.J x h - Compression.pC x (PolarEmbedding.candidate (N + 1) h)‖ ≤
       ε * ‖h‖
 
-/-- Actual ordinary queries select answer-dependent oracle slices. -/
+/-- Ordinary queries select oracle slices according to the answer. -/
 theorem ordinary_supported_succ (encode : Encoding N w) (inverse : Bool) (x : Fin N)
     (ht : t < N) {ψ : EuclideanSpace ℂ (Bits w × Perm N)}
     (hψ : Supported (K N t) ψ) :
@@ -42,7 +39,7 @@ theorem ordinary_supported_succ (encode : Encoding N w) (inverse : Bool) (x : Fi
   rw [hs]
   exact AnswerSelection.select_mem_succ ht inverse x _ (fun y => hψ (xor z (encode y)))
 
-/-- Marked queries have the same actual one-step degree growth for either direction. -/
+/-- Marked queries have the same one-step degree growth for either direction. -/
 theorem marked_supported_succ (encode : Encoding N w) (inverse : Bool) (x : Fin N)
     (ht : t < N) {ψ : EuclideanSpace ℂ ((Bool × Bits w) × Perm N)}
     (hψ : Supported (K N t) ψ) :
@@ -57,7 +54,7 @@ theorem marked_supported_succ (encode : Encoding N w) (inverse : Bool) (x : Fin 
   exact AnswerSelection.select_mem_succ ht inverse x _
     (fun y => hψ (Bool.xor z.1 true, xor z.2 (encode y)))
 
-/-- Inversion preserves actual knowledge support, including all workspace entanglement. -/
+/-- Inversion preserves knowledge support for states entangled with a workspace. -/
 theorem inversion_supported {A : Type*} [Fintype A]
     {ψ : EuclideanSpace ℂ (A × Perm N)} (hψ : Supported (K N t) ψ) :
     Supported (K N t) (onOracle A (InversionSymmetry.oracle N).toLinearIsometry ψ) := by
@@ -97,7 +94,7 @@ theorem marked_forward_error_le (encode : Encoding (N + 1) w) (x : Fin (N + 1))
   rw [(Query.exactMarked encode false x).norm_map] at he
   nlinarith
 
-/-- The actual ordinary query error is bounded uniformly in the query direction. -/
+/-- The ordinary query error is bounded uniformly in the query direction. -/
 theorem ordinary_error_le (encode : Encoding (N + 1) w) (inverse : Bool)
     (x : Fin (N + 1)) (ε : ℝ) (hε : 0 ≤ ε) (hbound : Bound N (t + 1) ε)
     (ht : t < N + 1) {ψ : EuclideanSpace ℂ (Bits w × Perm (N + 1))}
@@ -117,7 +114,7 @@ theorem ordinary_error_le (encode : Encoding (N + 1) w) (inverse : Bool)
     have he := ordinary_forward_error_le encode x ε hε hbound ht (inversion_supported hψ)
     simpa only [LinearIsometry.norm_map] using he
 
-/-- The actual marked query has the same bound, with arbitrary initial marker and answer. -/
+/-- The same bound holds for a marked query with arbitrary initial marker and answer. -/
 theorem marked_error_le (encode : Encoding (N + 1) w) (inverse : Bool)
     (x : Fin (N + 1)) (ε : ℝ) (hε : 0 ≤ ε) (hbound : Bound N (t + 1) ε)
     (ht : t < N + 1) {ψ : EuclideanSpace ℂ ((Bool × Bits w) × Perm (N + 1))}

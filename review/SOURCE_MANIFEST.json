@@ -1,5 +1,5 @@
 {
-  "scope": "Syntactic semantic slice, not a minimal mathematical closure or a standalone proof",
+  "scope": "Dependencies of the soundness statement",
   "root": "QuantumOracle.ImprovedSoundness.soundness",
   "statistics": {
     "localDeclarations": 233,
@@ -7,7 +7,7 @@
     "nonProofDeclarations": 154,
     "sourceCommands": 119,
     "sourceFiles": 36,
-    "sourceExcerptLines": 587,
+    "sourceExcerptLines": 579,
     "externalBoundaryDeclarations": 358,
     "externalModuleRoots": [
       "Init",
@@ -66,268 +66,268 @@
   "sources": [
     {
       "path": "QuantumOracle/Model/BlockOperator.lean",
-      "sha256": "62781e7a0f392652ff68dfd687f39dfef97db8a551cb1a6c5c4d0013c27a60d0",
-      "bytes": 4435
+      "sha256": "d54beac6f4a0024ee6ffb8a00a471f720033aaad044530a73b51959c294c1f96",
+      "bytes": 4386
     },
     {
       "path": "QuantumOracle/Model/BlockSupport.lean",
-      "sha256": "737e927769e3c83c099b672a6bc88919536b9a967a25b29f7a828ad61b41753b",
-      "bytes": 7051
+      "sha256": "463b5d36903ef5e4e5db3a43d18ac7465b557c138603a0fb891c8e9899701dae",
+      "bytes": 6903
     },
     {
       "path": "QuantumOracle/Model/CompressedCoherentQuery.lean",
-      "sha256": "91afd4b9c14d25d9b5c4c210191aa286ae37087b86f1de4fe0c9f7078d64b7f0",
-      "bytes": 8860
+      "sha256": "8e0fa4a59b844efeeb20c9ea18b506665c478bdb35578ccf1e2708d03bfe5f0e",
+      "bytes": 8827
     },
     {
       "path": "QuantumOracle/Model/CompressedExecution.lean",
-      "sha256": "1b97c7265e1fe35eab70b9fb4cac3e2169166ab91ea30a957275f06a4bbdc5bc",
-      "bytes": 8878
+      "sha256": "473be71960b620d23618d636be815f869f6274ba8e68a74d071fb2bac50b8082",
+      "bytes": 8654
     },
     {
       "path": "QuantumOracle/Model/CompressedQuery.lean",
-      "sha256": "5a78c1056234a037d6bb8fe310034f249505407a90a452801fee86bfdca62f46",
-      "bytes": 6558
+      "sha256": "cf2c4282d8837dbc6042ed7131fc01623bd2f0dcf91bcd8e0e3356dc197acb0b",
+      "bytes": 6579
     },
     {
       "path": "QuantumOracle/Model/Compression.lean",
-      "sha256": "a5524f587e23e871a0862b074ea28378268d3494f7e11de379a86a1f41ec08b5",
-      "bytes": 2995
+      "sha256": "f1387c7eb018aa62843da5c90683b6cbadb09cba253a04e98f4b2dd0afa6e85e",
+      "bytes": 2932
     },
     {
       "path": "QuantumOracle/Model/CompressionBlock.lean",
-      "sha256": "7939fb8f7aadff5c23fe7d1f563a59bc431e54d3e969af1e4385f09188fcc37c",
-      "bytes": 3262
+      "sha256": "259a6b32b27a0bdbe7e956f05bb240e7288e31cbdfbd5fe5f1ae9a05afad820c",
+      "bytes": 3027
     },
     {
       "path": "QuantumOracle/Model/CompressionIndex.lean",
-      "sha256": "4b4d0ee6364a739ff52fc39e0d0783309423c314dc883ab9835b009c31f4fc66",
-      "bytes": 5649
+      "sha256": "da5d7daccd0851eda868adb8f0d2bf0c6d89711660ea91387aefd3404c85566f",
+      "bytes": 5484
     },
     {
       "path": "QuantumOracle/Model/ConcreteAlgorithm.lean",
-      "sha256": "34c503fa06d6a2a50a84f47039fed73000408b0e8d105f04c6a4ec9df36704a3",
-      "bytes": 2158
+      "sha256": "fc3f58d548daebf6e61c0e5d75bc6dbee614624efdb5fcf18b6cd1ff76259af9",
+      "bytes": 2026
     },
     {
       "path": "QuantumOracle/Model/ConcreteExperiment.lean",
-      "sha256": "edf150bde2406d1793eef729c76a138a92f5ad5d7530814148c98ce16449b571",
-      "bytes": 8179
+      "sha256": "215a2c0bd34f44dec77b6bc0b401e48df59b2f9e8f055039fb3ca71a035d6250",
+      "bytes": 7896
     },
     {
       "path": "QuantumOracle/Model/ConsistentState.lean",
-      "sha256": "11f23f4478b80615c8fa2daec29b65e4a3ee45164f86a5330318e1f2ec133306",
-      "bytes": 9062
+      "sha256": "e658f3ed295d3c6659fb3ad49f0e11ebc18bf052e9a25b1cafede2f7243fa96f",
+      "bytes": 8966
     },
     {
       "path": "QuantumOracle/Model/Database.lean",
-      "sha256": "af27994dfb82a69ea7ee92e67e8e76516d22ae394c437a55325daab6ea3e20c3",
-      "bytes": 21040
+      "sha256": "cae223b96e2d37bd4712fbf89549735bc8550518504d81a990f6483cc76f3f29",
+      "bytes": 20861
     },
     {
       "path": "QuantumOracle/Model/ExactCoherentQuery.lean",
-      "sha256": "50f4895789b698e7049ea67ce7dcdffb2a7eb1fc936845d2af1f69bae2debec0",
-      "bytes": 9096
+      "sha256": "7e40d6a9f7165cd5edad43f10e074963b9aefa5aba6f0bde08050f40cac7264a",
+      "bytes": 8718
     },
     {
       "path": "QuantumOracle/Model/ExactExecution.lean",
-      "sha256": "b844bc9db9518405dd6e3e752a46094842b45a78e88a0393e65068a9cc6bf52d",
-      "bytes": 5841
+      "sha256": "6e9719cf38350d09d46445094224ebba59790d72960b5dcc6e4731ce31e1b83a",
+      "bytes": 5561
     },
     {
       "path": "QuantumOracle/Model/ExactQueryGrowth.lean",
-      "sha256": "b78b9bee3ca6bfd35ac87f05db0499413157d320737081f510787650c49529cf",
-      "bytes": 4446
+      "sha256": "32a749bf269da1aca007426c4b5f3672984da63c8b364d7b16fd2cb41cc07309",
+      "bytes": 4281
     },
     {
       "path": "QuantumOracle/Model/ExtensionOperator.lean",
-      "sha256": "fa1ec45adeeb1b24d6b221a0919b18e2acf9f4e5e081bef694529f900af636f3",
-      "bytes": 4366
+      "sha256": "0bcc497a2647acd9c07bebdd14d4be99671220d72fa5777df3eaa046d76dbc35",
+      "bytes": 4338
     },
     {
       "path": "QuantumOracle/Model/FinitePurification.lean",
-      "sha256": "05b3ea1706729837029dea9eee805e7ef92588eec7ed7fe009718a62217f39cd",
-      "bytes": 6387
+      "sha256": "8eaa83b3df0c8e52fa519ea0050cb07430173a0c045feaf944bfa973da0a8fe6",
+      "bytes": 6272
     },
     {
       "path": "QuantumOracle/Model/HarmonicLayers.lean",
-      "sha256": "c77179b4f43208af375fcd153ecd7994fd113cd88b42a07be23bc51074eb8f78",
-      "bytes": 4480
+      "sha256": "85e7dd21245ec7ca1c37bdb4acb32b76c7cf1cde80e39e788827110397b5eefe",
+      "bytes": 4335
     },
     {
       "path": "QuantumOracle/Model/HiddenIsometry.lean",
-      "sha256": "8d8228fe55cd3a92d1d2f8ee1d5fc01dc4e726133edd1a2d6d8ae5b15b2bd5f7",
-      "bytes": 4801
+      "sha256": "8c9d1c9d0c54320266c0e9ef296faeaebf9a54a0d02824d77c6dd0d8f0407ef7",
+      "bytes": 4610
     },
     {
       "path": "QuantumOracle/Model/KnowledgeSpace.lean",
-      "sha256": "60a126704cb9c29f990601431bcdd04e818bec47b511b93c9616f01dc4f4023b",
-      "bytes": 5390
+      "sha256": "a2d69b390dcbeb4ef43d212a59989aed8b698b972c72685d07edb42daebd5428",
+      "bytes": 5329
     },
     {
       "path": "QuantumOracle/Model/LevelEmbedding.lean",
-      "sha256": "fd8a6048592065263e733c930397bda2ce0ed0cc682d79d88bfd68e0af9c340d",
-      "bytes": 3170
+      "sha256": "d373abf8758e7f6d3cc061a27d0b29ff728126b5f5ad5eca2fdc950faf807992",
+      "bytes": 3029
     },
     {
       "path": "QuantumOracle/Model/MatrixPolar.lean",
-      "sha256": "f29ab41985b69d4679552bb5a80c495114c0fbefa92df28d5226baadbd615504",
-      "bytes": 5974
+      "sha256": "a623d5a2ab48c8ee609f7fec5437bad5f4b33128c0d6493d30c21f766631ceaa",
+      "bytes": 5936
     },
     {
       "path": "QuantumOracle/Model/OrthonormalSwap.lean",
-      "sha256": "9ab14f64cdd6e2e407905ee5da29b9ac09ab5937fe19ba788bcf58c393f28231",
-      "bytes": 4044
+      "sha256": "f47fdeb6a73128ded31c14e1aa5a4647caef7a785a52bb007480cc88186dfb90",
+      "bytes": 3883
     },
     {
       "path": "QuantumOracle/Model/OutputDiscard.lean",
-      "sha256": "c6fea0379c04f0bb36034dfafe3d99c57a8eb0bb4178dd4769d7f62daa7b73e6",
-      "bytes": 3410
+      "sha256": "a4c9af7aacff7b8e65533c5df37d278b4092a4ce69a5729ee1330d92a73e2ea4",
+      "bytes": 3338
     },
     {
       "path": "QuantumOracle/Model/OutputExperiment.lean",
-      "sha256": "14bead6017ddb0ba6783e83cf7bd8cc9d35e9ed8c27665ad4b19ae8c038e4253",
-      "bytes": 9200
+      "sha256": "46ed31435cdd0e08ea0c10ef347bd730c28159caf385bddd3c7abb40c59fb3a1",
+      "bytes": 8981
     },
     {
       "path": "QuantumOracle/Model/PermutationExtensions.lean",
-      "sha256": "179dd84a589ac4464c4a79af8d67711222aa4cd792806abfcc16b2ccc1e46db8",
-      "bytes": 2402
+      "sha256": "7aec10fc972b05345f2aceb891bb9e452ab6f327934f6838f5a07ac471d20267",
+      "bytes": 2289
     },
     {
       "path": "QuantumOracle/Model/PolarEmbedding.lean",
-      "sha256": "b5990ff0b9cf806e0869d48395fadced3edfd79dca9a41fc626022cef0d42846",
-      "bytes": 4868
+      "sha256": "6281b00540ba894e80183c792d990303467ffe92f535f8fb805ee573a61d47f3",
+      "bytes": 4666
     },
     {
       "path": "QuantumOracle/Model/ProjectorPurification.lean",
-      "sha256": "f19eaf5748b2ea8d6023a4ef275449f065904cda4501f36d83ed635cd547eaee",
-      "bytes": 5770
+      "sha256": "388f5ad76faa848a117247c8e172a43203f370f0eb9378fb1a9b0a104b6daa57",
+      "bytes": 5553
     },
     {
       "path": "QuantumOracle/Model/PurificationDistance.lean",
-      "sha256": "b84c26ec16e6f615812cfae6d040fa9775a56a1f031a5bff6cbf4aa134dfda4e",
-      "bytes": 4553
+      "sha256": "a4e546b5a5bdaf36a52112add36ca119b09838e13874cdee958c437358feba9d",
+      "bytes": 4322
     },
     {
       "path": "QuantumOracle/Model/Query.lean",
-      "sha256": "b493bd0220d50ffcf24d5f6a9d227ecdf4b5748e2668385d7832dd7a620fec04",
-      "bytes": 9177
+      "sha256": "3ce46927c80fc8b140a4eb27705e0329f9e4b69e320b6189e559d5f52d50552d",
+      "bytes": 8983
     },
     {
       "path": "QuantumOracle/Model/RawEmbedding.lean",
-      "sha256": "23dbf51c5ad6c48bf8311d678c7f0de0370a2988682c8a987331f14a246df27c",
-      "bytes": 6064
+      "sha256": "ab05643e3317592b0c6c6632f432d455c0d45e01ce00519790ca6d4ea1cea7ea",
+      "bytes": 5922
     },
     {
       "path": "QuantumOracle/Model/RawHarmonic.lean",
-      "sha256": "6beac4fa7696b66aad18aff8ca720dd4f933de9355052c2c4aec5b413feebfa4",
-      "bytes": 6080
+      "sha256": "b3311e8edd19be8e5e3b71ac66af514feb668acca375b7ee146d496970f8303b",
+      "bytes": 6024
     },
     {
       "path": "QuantumOracle/Model/SoundnessPurification.lean",
-      "sha256": "e93de666d753c75c61f6d7612b9f90c53b6ff21130d486975f88f9fd6123c9d6",
-      "bytes": 4031
+      "sha256": "733af421ce1e4cf5002f20c353038fc4c0ef21eb63e1fa8a54ff4a5a3fffc603",
+      "bytes": 3717
     },
     {
       "path": "QuantumOracle/Model/UniformState.lean",
-      "sha256": "9d4cbf364a15ab97603e51abb5f8d9e663983c273b25f2de423c95bff927226e",
-      "bytes": 3682
+      "sha256": "2bd6324ebd48d66efc0efd2a5bb1d1821e91d9605a9fa7aea0e85e2dc47728fe",
+      "bytes": 3547
     },
     {
       "path": "QuantumOracle/Model/WorkspaceKnowledge.lean",
-      "sha256": "56cdaa740e4b70dd77d014d8b0c8b0b8bbfbd0c0ff907313203f98843edf701c",
-      "bytes": 7063
+      "sha256": "a4b4d87f5133d3742ffc4b85d7f247416c936d29bc34345405484a0898b8e565",
+      "bytes": 7001
     },
     {
       "path": "QuantumOracle/Proof/ImprovedSoundness.lean",
-      "sha256": "464235311c5ab1d57dc055c37e83b922a2d6f5037ddc4f0ccc4fc33b6103a911",
-      "bytes": 4855
+      "sha256": "c6dda6d6f229182e8d1fedb2c03bf28a915f90f9e9ab6b548b05e3ee037b270f",
+      "bytes": 3564
     }
   ],
   "excerpts": [
     {
       "source": "QuantumOracle/Model/BlockOperator.lean",
       "range": {
-        "startLine": 14,
+        "startLine": 16,
         "startColumn": 0,
-        "selectionStartLine": 15,
+        "selectionStartLine": 17,
         "selectionStartColumn": 4,
-        "selectionEndLine": 15,
+        "selectionEndLine": 17,
         "selectionEndColumn": 12,
-        "endLine": 19,
+        "endLine": 21,
         "endColumn": 62
       },
       "sourceOwner": "QuantumOracle.BlockOperator.diagonal",
       "declarations": [
         "QuantumOracle.BlockOperator.diagonal"
       ],
-      "sha256": "e00afa77dca02e4b065795a076909306a6599f4230dffb5b124a6bfc433f4c97"
+      "sha256": "d7cce9cf4cc98757a365c306b804b7ad4d3af746fb78649a61d4eb8a44223155"
     },
     {
       "source": "QuantumOracle/Model/BlockOperator.lean",
       "range": {
-        "startLine": 49,
+        "startLine": 51,
         "startColumn": 0,
-        "selectionStartLine": 50,
+        "selectionStartLine": 52,
         "selectionStartColumn": 4,
-        "selectionEndLine": 50,
+        "selectionEndLine": 52,
         "selectionEndColumn": 13,
-        "endLine": 54,
+        "endLine": 56,
         "endColumn": 37
       },
       "sourceOwner": "QuantumOracle.BlockOperator.transport",
       "declarations": [
         "QuantumOracle.BlockOperator.transport"
       ],
-      "sha256": "30b9eb0da7c8bf82f1d30224ca3cee60299b373b4d008af867b7f603bc7dd477"
+      "sha256": "7581e6570130c1f9bb4de82f685d8b214e825600a6634cbf65fc14f4d2f3eade"
     },
     {
       "source": "QuantumOracle/Model/BlockOperator.lean",
       "range": {
-        "startLine": 73,
+        "startLine": 75,
         "startColumn": 0,
-        "selectionStartLine": 74,
+        "selectionStartLine": 76,
         "selectionStartColumn": 4,
-        "selectionEndLine": 74,
+        "selectionEndLine": 76,
         "selectionEndColumn": 10,
-        "endLine": 77,
+        "endLine": 79,
         "endColumn": 45
       },
       "sourceOwner": "QuantumOracle.BlockOperator.family",
       "declarations": [
         "QuantumOracle.BlockOperator.family"
       ],
-      "sha256": "3e1e9d4cf171c1dfa056121f29313e9770d482bd71a5789f6226a7eb657d428a"
+      "sha256": "b412cd8b097b602719cf9898d9a9ebf830a9f86877ed2acedf5b1e975d7c7170"
     },
     {
       "source": "QuantumOracle/Model/BlockOperator.lean",
       "range": {
-        "startLine": 89,
+        "startLine": 91,
         "startColumn": 0,
-        "selectionStartLine": 90,
+        "selectionStartLine": 92,
         "selectionStartColumn": 4,
-        "selectionEndLine": 90,
+        "selectionEndLine": 92,
         "selectionEndColumn": 11,
-        "endLine": 93,
+        "endLine": 95,
         "endColumn": 25
       },
       "sourceOwner": "QuantumOracle.BlockOperator.onRight",
       "declarations": [
         "QuantumOracle.BlockOperator.onRight"
       ],
-      "sha256": "cf07cca03fc006f8e648328b46ba5f2e610be9d3d11f9581903295f7917b6715"
+      "sha256": "940db66d6dac57c7e98349a7c29ead2cf9e702bce56d820a269781344fae8313"
     },
     {
       "source": "QuantumOracle/Model/BlockSupport.lean",
       "range": {
-        "startLine": 19,
+        "startLine": 17,
         "startColumn": 0,
-        "selectionStartLine": 19,
+        "selectionStartLine": 17,
         "selectionStartColumn": 7,
-        "selectionEndLine": 19,
+        "selectionEndLine": 17,
         "selectionEndColumn": 12,
-        "endLine": 20,
+        "endLine": 18,
         "endColumn": 35
       },
       "sourceOwner": "QuantumOracle.BlockSupport.State",
@@ -339,20 +339,20 @@
     {
       "source": "QuantumOracle/Model/BlockSupport.lean",
       "range": {
-        "startLine": 108,
+        "startLine": 106,
         "startColumn": 0,
-        "selectionStartLine": 109,
+        "selectionStartLine": 107,
         "selectionStartColumn": 4,
-        "selectionEndLine": 109,
+        "selectionEndLine": 107,
         "selectionEndColumn": 14,
-        "endLine": 110,
+        "endLine": 108,
         "endColumn": 68
       },
       "sourceOwner": "QuantumOracle.BlockSupport.emptyState",
       "declarations": [
         "QuantumOracle.BlockSupport.emptyState"
       ],
-      "sha256": "17f74b4ab3817cb5dda742469e637b528487640b530d85d388e33f5f294afd82"
+      "sha256": "e5dd94a8ac3d4467928ebbdd55fae6e6dd9fadde003cfdb5957e30dc5fabfbfd"
     },
     {
       "source": "QuantumOracle/Model/CompressedCoherentQuery.lean",
@@ -388,7 +388,7 @@
       "declarations": [
         "QuantumOracle.CompressedCoherentQuery.branch"
       ],
-      "sha256": "8bd363ebabbed8d933b01de89aeca55084a74432d69ae58c6f691c52f75b88bd"
+      "sha256": "b6370935b5adeae728ee5bfd2f7caff9dc73a47eb4826433e8e25a7686329a37"
     },
     {
       "source": "QuantumOracle/Model/CompressedCoherentQuery.lean",
@@ -406,7 +406,7 @@
       "declarations": [
         "QuantumOracle.CompressedCoherentQuery.controlsEquiv"
       ],
-      "sha256": "b5c94556a9c170ebe0f57e278629b0f933345531d476aaecda37f06535715ac0"
+      "sha256": "8e7ab3bfb8310f6b27da7d0655c2a545e158d79fad488e47acf57f0cfacab5a0"
     },
     {
       "source": "QuantumOracle/Model/CompressedCoherentQuery.lean",
@@ -424,7 +424,7 @@
       "declarations": [
         "QuantumOracle.CompressedCoherentQuery.query"
       ],
-      "sha256": "7bd7a5018e7af3e6cf16fe4c003434c47292cd1bbd3851751f4b3d3f210e9b33"
+      "sha256": "d127ff2f0c2de4bf3429b795fb61b12e151dd5e10a2010c213ce5db32a25cfbf"
     },
     {
       "source": "QuantumOracle/Model/CompressedCoherentQuery.lean",
@@ -442,7 +442,7 @@
       "declarations": [
         "QuantumOracle.CompressedCoherentQuery.liftedQuery"
       ],
-      "sha256": "2c7a2904ee0d0864f50998c8950262cbcbfbf7ba4be051bc1e7aebdc178179dc"
+      "sha256": "4346c5a5eeb6a771fdb23908430b58cfb2231e9753c6058e829d82c4269d6de1"
     },
     {
       "source": "QuantumOracle/Model/CompressedExecution.lean",
@@ -460,7 +460,7 @@
       "declarations": [
         "QuantumOracle.CompressedExecution.initial"
       ],
-      "sha256": "a071b5a7bc6730d98822d550eb790a52a8470ce114da12f996a79c1b9123c9c1"
+      "sha256": "169313742f685d3822e57459110b84902772bf784e7024cb9686f546ca0d81e5"
     },
     {
       "source": "QuantumOracle/Model/CompressedExecution.lean",
@@ -478,18 +478,18 @@
       "declarations": [
         "QuantumOracle.CompressedExecution.Workspace"
       ],
-      "sha256": "ed3e6c5c3b4982bb97f5df33852300259028f332af273bb4b4d9bb415b07bf44"
+      "sha256": "c1031a1ad205b73c4e268c6779fe94a354da6b46c4457297e10e7540e8ea33c9"
     },
     {
       "source": "QuantumOracle/Model/CompressedExecution.lean",
       "range": {
         "startLine": 100,
         "startColumn": 0,
-        "selectionStartLine": 102,
+        "selectionStartLine": 101,
         "selectionStartColumn": 4,
-        "selectionEndLine": 102,
+        "selectionEndLine": 101,
         "selectionEndColumn": 7,
-        "endLine": 109,
+        "endLine": 108,
         "endColumn": 71
       },
       "sourceOwner": "QuantumOracle.CompressedExecution.run",
@@ -498,90 +498,90 @@
         "QuantumOracle.CompressedExecution.run._f",
         "QuantumOracle.CompressedExecution.run.match_1"
       ],
-      "sha256": "c8a794b784ba2aa540bc6840a3946f86beef0ea2b6e9393772d3fdf39bad6e7f"
+      "sha256": "f8120493383e6235385786815364a2d35c2829b96769c7dbc76c8ac6a124c442"
     },
     {
       "source": "QuantumOracle/Model/CompressedQuery.lean",
       "range": {
-        "startLine": 18,
+        "startLine": 22,
         "startColumn": 0,
-        "selectionStartLine": 19,
+        "selectionStartLine": 23,
         "selectionStartColumn": 19,
-        "selectionEndLine": 19,
+        "selectionEndLine": 23,
         "selectionEndColumn": 30,
-        "endLine": 21,
+        "endLine": 25,
         "endColumn": 44
       },
       "sourceOwner": "QuantumOracle.CompressedQuery.compression",
       "declarations": [
         "QuantumOracle.CompressedQuery.compression"
       ],
-      "sha256": "62750dc05636b83957a5f967dbc70a8717eea8a07e5f53e48656ee25f93aae46"
+      "sha256": "e4a684add1fba9c5c77f39cfd3e574bf0582a550cd837f237b051cd9b637a251"
     },
     {
       "source": "QuantumOracle/Model/CompressedQuery.lean",
       "range": {
-        "startLine": 37,
+        "startLine": 41,
         "startColumn": 0,
-        "selectionStartLine": 38,
+        "selectionStartLine": 42,
         "selectionStartColumn": 19,
-        "selectionEndLine": 38,
+        "selectionEndLine": 42,
         "selectionEndColumn": 27,
-        "endLine": 42,
+        "endLine": 46,
         "endColumn": 68
       },
       "sourceOwner": "QuantumOracle.CompressedQuery.ordinary",
       "declarations": [
         "QuantumOracle.CompressedQuery.ordinary"
       ],
-      "sha256": "876ae43e52e5de9e39735cad81b9c34d187ad271b0cfb1343081f140fc7114e3"
+      "sha256": "abdcd9dbd852f0e400eb859259b3e17d82000bbab7f1df2d67a92560c28f2579"
     },
     {
       "source": "QuantumOracle/Model/CompressedQuery.lean",
       "range": {
-        "startLine": 44,
+        "startLine": 48,
         "startColumn": 0,
-        "selectionStartLine": 45,
+        "selectionStartLine": 49,
         "selectionStartColumn": 19,
-        "selectionEndLine": 45,
+        "selectionEndLine": 49,
         "selectionEndColumn": 25,
-        "endLine": 49,
+        "endLine": 53,
         "endColumn": 73
       },
       "sourceOwner": "QuantumOracle.CompressedQuery.marked",
       "declarations": [
         "QuantumOracle.CompressedQuery.marked"
       ],
-      "sha256": "2efbe2fdb80296d26a02577e2a73deb4f349b57ac12986bebc356754388b960d"
+      "sha256": "264c0b52eebe7fd93ca65e9808792a6206ce9711a9477802c5729a36e477abd3"
     },
     {
       "source": "QuantumOracle/Model/CompressedQuery.lean",
       "range": {
-        "startLine": 65,
+        "startLine": 69,
         "startColumn": 0,
-        "selectionStartLine": 66,
+        "selectionStartLine": 70,
         "selectionStartColumn": 4,
-        "selectionEndLine": 66,
+        "selectionEndLine": 70,
         "selectionEndColumn": 8,
-        "endLine": 68,
+        "endLine": 72,
         "endColumn": 35
       },
       "sourceOwner": "QuantumOracle.CompressedQuery.flip",
       "declarations": [
         "QuantumOracle.CompressedQuery.flip"
       ],
-      "sha256": "b0e1e4cbec611bcac055828aaed1055c3cd3193598321016efaee900a48d811f"
+      "sha256": "5e31ce7addadb044a2d9104cb494ff7c5f57237b2b2f7ce14caa60974250ab6a"
     },
     {
       "source": "QuantumOracle/Model/CompressedQuery.lean",
       "range": {
-        "startLine": 70,
+        "startLine": 74,
         "startColumn": 0,
-        "selectionStartLine": 70,
+        "selectionStartLine": 74,
         "selectionStartColumn": 4,
-        "selectionEndLine": 70,
+        "selectionEndLine": 74,
         "selectionEndColumn": 19,
-        "endLine": 73,
+        "endLine": 77,
         "endColumn": 67
       },
       "sourceOwner": "QuantumOracle.CompressedQuery.inverseOrdinary",
@@ -593,13 +593,13 @@
     {
       "source": "QuantumOracle/Model/CompressedQuery.lean",
       "range": {
-        "startLine": 75,
+        "startLine": 79,
         "startColumn": 0,
-        "selectionStartLine": 75,
+        "selectionStartLine": 79,
         "selectionStartColumn": 4,
-        "selectionEndLine": 75,
+        "selectionEndLine": 79,
         "selectionEndColumn": 17,
-        "endLine": 78,
+        "endLine": 82,
         "endColumn": 79
       },
       "sourceOwner": "QuantumOracle.CompressedQuery.inverseMarked",
@@ -642,36 +642,36 @@
       "declarations": [
         "QuantumOracle.Compression.pC"
       ],
-      "sha256": "7008b71befe56a695465c495ae35a2b0fe7c461b8852b17ce23e52bbd1c71220"
+      "sha256": "a9d9966abdd983e2889a03034a5c06d4e06a25f84198eef2a63a37949f5054d0"
     },
     {
       "source": "QuantumOracle/Model/CompressionBlock.lean",
       "range": {
-        "startLine": 21,
+        "startLine": 18,
         "startColumn": 0,
-        "selectionStartLine": 22,
+        "selectionStartLine": 19,
         "selectionStartColumn": 4,
-        "selectionEndLine": 22,
+        "selectionEndLine": 19,
         "selectionEndColumn": 15,
-        "endLine": 24,
+        "endLine": 21,
         "endColumn": 51
       },
       "sourceOwner": "QuantumOracle.CompressionBlock.compression",
       "declarations": [
         "QuantumOracle.CompressionBlock.compression"
       ],
-      "sha256": "b322a39213fa5a259873728b878f99d82a03ee92093d843656700801187c139b"
+      "sha256": "4dc33e3bcb52fffb8a932f5139ca2ab39ac3a618c568ea1c75172559c8affb66"
     },
     {
       "source": "QuantumOracle/Model/CompressionIndex.lean",
       "range": {
-        "startLine": 19,
+        "startLine": 17,
         "startColumn": 0,
-        "selectionStartLine": 20,
+        "selectionStartLine": 18,
         "selectionStartColumn": 7,
-        "selectionEndLine": 20,
+        "selectionEndLine": 18,
         "selectionEndColumn": 11,
-        "endLine": 20,
+        "endLine": 18,
         "endColumn": 59
       },
       "sourceOwner": "QuantumOracle.CompressionIndex.Base",
@@ -683,31 +683,31 @@
     {
       "source": "QuantumOracle/Model/CompressionIndex.lean",
       "range": {
-        "startLine": 22,
+        "startLine": 20,
         "startColumn": 0,
-        "selectionStartLine": 23,
+        "selectionStartLine": 21,
         "selectionStartColumn": 7,
-        "selectionEndLine": 23,
+        "selectionEndLine": 21,
         "selectionEndColumn": 12,
-        "endLine": 23,
+        "endLine": 21,
         "endColumn": 59
       },
       "sourceOwner": "QuantumOracle.CompressionIndex.Fresh",
       "declarations": [
         "QuantumOracle.CompressionIndex.Fresh"
       ],
-      "sha256": "26a1a454bce8d54d7d666688face36ea155dd8f528399c83ee72acf9764746d5"
+      "sha256": "a4ee4b0933bc5d98eb30ddedea4a9e15aed3efe59ea4d139a3102ac3b2d27436"
     },
     {
       "source": "QuantumOracle/Model/CompressionIndex.lean",
       "range": {
-        "startLine": 25,
+        "startLine": 23,
         "startColumn": 0,
-        "selectionStartLine": 25,
+        "selectionStartLine": 23,
         "selectionStartColumn": 23,
-        "selectionEndLine": 25,
+        "selectionEndLine": 23,
         "selectionEndColumn": 34,
-        "endLine": 26,
+        "endLine": 24,
         "endColumn": 20
       },
       "sourceOwner": "QuantumOracle.CompressionIndex.baseFintype",
@@ -719,13 +719,13 @@
     {
       "source": "QuantumOracle/Model/CompressionIndex.lean",
       "range": {
-        "startLine": 28,
+        "startLine": 26,
         "startColumn": 0,
-        "selectionStartLine": 28,
+        "selectionStartLine": 26,
         "selectionStartColumn": 23,
-        "selectionEndLine": 28,
+        "selectionEndLine": 26,
         "selectionEndColumn": 35,
-        "endLine": 29,
+        "endLine": 27,
         "endColumn": 20
       },
       "sourceOwner": "QuantumOracle.CompressionIndex.freshFintype",
@@ -737,31 +737,31 @@
     {
       "source": "QuantumOracle/Model/CompressionIndex.lean",
       "range": {
-        "startLine": 31,
+        "startLine": 29,
         "startColumn": 0,
-        "selectionStartLine": 32,
+        "selectionStartLine": 30,
         "selectionStartColumn": 7,
-        "selectionEndLine": 32,
+        "selectionEndLine": 30,
         "selectionEndColumn": 12,
-        "endLine": 32,
+        "endLine": 30,
         "endColumn": 62
       },
       "sourceOwner": "QuantumOracle.CompressionIndex.Index",
       "declarations": [
         "QuantumOracle.CompressionIndex.Index"
       ],
-      "sha256": "16886961d1dcdec6c886e6c49d35d8f615ee7508b98677903ab144d23f9cad7f"
+      "sha256": "53ac187be485fde765e5e91a42401e426bd7d198ccdc7597d7593d6ec7424d46"
     },
     {
       "source": "QuantumOracle/Model/CompressionIndex.lean",
       "range": {
-        "startLine": 54,
+        "startLine": 52,
         "startColumn": 0,
-        "selectionStartLine": 55,
+        "selectionStartLine": 53,
         "selectionStartColumn": 4,
-        "selectionEndLine": 55,
+        "selectionEndLine": 53,
         "selectionEndColumn": 10,
-        "endLine": 57,
+        "endLine": 55,
         "endColumn": 36
       },
       "sourceOwner": "QuantumOracle.CompressionIndex.decode",
@@ -769,36 +769,36 @@
         "QuantumOracle.CompressionIndex.decode",
         "QuantumOracle.CompressionIndex.decode.match_1"
       ],
-      "sha256": "f3c5019eddc7908e2561db96a65ef5afc311d4454b4c3c4bd0187cb9924526f3"
+      "sha256": "3481e262c5c0a0ba9a2569bf66ec237f7b79dc14506708e8b97da83ff22bd17d"
     },
     {
       "source": "QuantumOracle/Model/CompressionIndex.lean",
       "range": {
-        "startLine": 108,
+        "startLine": 106,
         "startColumn": 0,
-        "selectionStartLine": 109,
+        "selectionStartLine": 107,
         "selectionStartColumn": 18,
-        "selectionEndLine": 109,
+        "selectionEndLine": 107,
         "selectionEndColumn": 31,
-        "endLine": 110,
+        "endLine": 108,
         "endColumn": 79
       },
       "sourceOwner": "QuantumOracle.CompressionIndex.databaseEquiv",
       "declarations": [
         "QuantumOracle.CompressionIndex.databaseEquiv"
       ],
-      "sha256": "a41db4b336a3c9a593bf21a5345d3e1d70a2e80ea0840de65b9e51a75b53d6a1"
+      "sha256": "915b2bc4f2f2809bed715e45027873b162eeb35f46d745a3abdf251fbceef149"
     },
     {
       "source": "QuantumOracle/Model/ConcreteAlgorithm.lean",
       "range": {
-        "startLine": 18,
+        "startLine": 17,
         "startColumn": 0,
-        "selectionStartLine": 19,
+        "selectionStartLine": 18,
         "selectionStartColumn": 10,
-        "selectionEndLine": 19,
+        "selectionEndLine": 18,
         "selectionEndColumn": 19,
-        "endLine": 26,
+        "endLine": 25,
         "endColumn": 28
       },
       "sourceOwner": "QuantumOracle.ConcreteExperiment.Algorithm",
@@ -811,18 +811,18 @@
         "QuantumOracle.ConcreteExperiment.Algorithm.mk",
         "QuantumOracle.ConcreteExperiment.Algorithm.queries"
       ],
-      "sha256": "22d78af8f55634372f8fbdd740d69bca269aaf0fe72a049eeb9b537fae1354e3"
+      "sha256": "6fadcba0c771b0c27c078a49853b56d651d983d64d25ad302ca00534921a8b0f"
     },
     {
       "source": "QuantumOracle/Model/ConcreteAlgorithm.lean",
       "range": {
-        "startLine": 28,
+        "startLine": 27,
         "startColumn": 0,
-        "selectionStartLine": 28,
+        "selectionStartLine": 27,
         "selectionStartColumn": 7,
-        "selectionEndLine": 28,
+        "selectionEndLine": 27,
         "selectionEndColumn": 26,
-        "endLine": 29,
+        "endLine": 28,
         "endColumn": 45
       },
       "sourceOwner": "QuantumOracle.ConcreteExperiment.Algorithm.Workspace",
@@ -834,13 +834,13 @@
     {
       "source": "QuantumOracle/Model/ConcreteExperiment.lean",
       "range": {
-        "startLine": 24,
+        "startLine": 22,
         "startColumn": 0,
-        "selectionStartLine": 24,
+        "selectionStartLine": 22,
         "selectionStartColumn": 4,
-        "selectionEndLine": 24,
+        "selectionEndLine": 22,
         "selectionEndColumn": 15,
-        "endLine": 26,
+        "endLine": 24,
         "endColumn": 64
       },
       "sourceOwner": "QuantumOracle.ConcreteExperiment.exactVector",
@@ -852,13 +852,13 @@
     {
       "source": "QuantumOracle/Model/ConcreteExperiment.lean",
       "range": {
-        "startLine": 28,
+        "startLine": 26,
         "startColumn": 0,
-        "selectionStartLine": 28,
+        "selectionStartLine": 26,
         "selectionStartColumn": 4,
-        "selectionEndLine": 28,
+        "selectionEndLine": 26,
         "selectionEndColumn": 20,
-        "endLine": 30,
+        "endLine": 28,
         "endColumn": 69
       },
       "sourceOwner": "QuantumOracle.ConcreteExperiment.compressedVector",
@@ -870,49 +870,49 @@
     {
       "source": "QuantumOracle/Model/ConsistentState.lean",
       "range": {
-        "startLine": 30,
+        "startLine": 28,
         "startColumn": 0,
-        "selectionStartLine": 31,
+        "selectionStartLine": 29,
         "selectionStartColumn": 4,
-        "selectionEndLine": 31,
+        "selectionEndLine": 29,
         "selectionEndColumn": 13,
-        "endLine": 32,
+        "endLine": 30,
         "endColumn": 44
       },
       "sourceOwner": "QuantumOracle.ConsistentState.amplitude",
       "declarations": [
         "QuantumOracle.ConsistentState.amplitude"
       ],
-      "sha256": "30617c6569d4655178fd4a4d6c831c10a8159c53cb88e55008d8cc71fd7e153f"
+      "sha256": "8b5b6786d8adbec68b04bcc602735938e901ff4feb8dc9aa7408b2c6247562d4"
     },
     {
       "source": "QuantumOracle/Model/ConsistentState.lean",
       "range": {
-        "startLine": 49,
+        "startLine": 47,
         "startColumn": 0,
-        "selectionStartLine": 50,
+        "selectionStartLine": 48,
         "selectionStartColumn": 4,
-        "selectionEndLine": 50,
+        "selectionEndLine": 48,
         "selectionEndColumn": 10,
-        "endLine": 52,
+        "endLine": 50,
         "endColumn": 77
       },
       "sourceOwner": "QuantumOracle.ConsistentState.vector",
       "declarations": [
         "QuantumOracle.ConsistentState.vector"
       ],
-      "sha256": "67719b1ede48cad019febf20ffc4869354f33678527c5b1916dea761eeaa0ace"
+      "sha256": "d765612f46f9f05894d059a23fced5921d06855adb87c9538fe6abacf29d5aaf"
     },
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 19,
+        "startLine": 16,
         "startColumn": 0,
-        "selectionStartLine": 20,
+        "selectionStartLine": 17,
         "selectionStartColumn": 10,
-        "selectionEndLine": 20,
+        "selectionEndLine": 17,
         "selectionEndColumn": 18,
-        "endLine": 24,
+        "endLine": 21,
         "endColumn": 22
       },
       "sourceOwner": "QuantumOracle.Database",
@@ -931,13 +931,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 40,
+        "startLine": 37,
         "startColumn": 0,
-        "selectionStartLine": 40,
+        "selectionStartLine": 37,
         "selectionStartColumn": 14,
-        "selectionEndLine": 40,
+        "selectionEndLine": 37,
         "selectionEndColumn": 22,
-        "endLine": 40,
+        "endLine": 37,
         "endColumn": 67
       },
       "sourceOwner": "QuantumOracle.Database.instFintype",
@@ -949,13 +949,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 42,
+        "startLine": 39,
         "startColumn": 0,
-        "selectionStartLine": 43,
+        "selectionStartLine": 40,
         "selectionStartColumn": 4,
-        "selectionEndLine": 43,
+        "selectionEndLine": 40,
         "selectionEndColumn": 9,
-        "endLine": 46,
+        "endLine": 43,
         "endColumn": 22
       },
       "sourceOwner": "QuantumOracle.Database.empty",
@@ -967,13 +967,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 48,
+        "startLine": 45,
         "startColumn": 0,
-        "selectionStartLine": 49,
+        "selectionStartLine": 46,
         "selectionStartColumn": 4,
-        "selectionEndLine": 49,
+        "selectionEndLine": 46,
         "selectionEndColumn": 10,
-        "endLine": 49,
+        "endLine": 46,
         "endColumn": 70
       },
       "sourceOwner": "QuantumOracle.Database.domain",
@@ -985,13 +985,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 51,
+        "startLine": 48,
         "startColumn": 0,
-        "selectionStartLine": 52,
+        "selectionStartLine": 49,
         "selectionStartColumn": 4,
-        "selectionEndLine": 52,
+        "selectionEndLine": 49,
         "selectionEndColumn": 9,
-        "endLine": 52,
+        "endLine": 49,
         "endColumn": 69
       },
       "sourceOwner": "QuantumOracle.Database.image",
@@ -1003,31 +1003,31 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 54,
+        "startLine": 51,
         "startColumn": 0,
-        "selectionStartLine": 55,
+        "selectionStartLine": 52,
         "selectionStartColumn": 4,
-        "selectionEndLine": 55,
+        "selectionEndLine": 52,
         "selectionEndColumn": 8,
-        "endLine": 55,
+        "endLine": 52,
         "endColumn": 46
       },
       "sourceOwner": "QuantumOracle.Database.size",
       "declarations": [
         "QuantumOracle.Database.size"
       ],
-      "sha256": "fe4c7f883ecc645729c98fede681cf36c732ddb4d9b942f5a71a816e30b46ea5"
+      "sha256": "720ef5ccb7e2cf636a79b55c6a58b25e3a4a9b0a69caefc55746dad68746394b"
     },
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 84,
+        "startLine": 81,
         "startColumn": 0,
-        "selectionStartLine": 85,
+        "selectionStartLine": 82,
         "selectionStartColumn": 18,
-        "selectionEndLine": 85,
+        "selectionEndLine": 82,
         "selectionEndColumn": 24,
-        "endLine": 86,
+        "endLine": 83,
         "endColumn": 59
       },
       "sourceOwner": "QuantumOracle.Database.lookup",
@@ -1039,13 +1039,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 124,
+        "startLine": 121,
         "startColumn": 0,
-        "selectionStartLine": 125,
+        "selectionStartLine": 122,
         "selectionStartColumn": 4,
-        "selectionEndLine": 125,
+        "selectionEndLine": 122,
         "selectionEndColumn": 11,
-        "endLine": 136,
+        "endLine": 133,
         "endColumn": 30
       },
       "sourceOwner": "QuantumOracle.Database.inverse",
@@ -1057,31 +1057,31 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 201,
+        "startLine": 198,
         "startColumn": 0,
-        "selectionStartLine": 203,
+        "selectionStartLine": 199,
         "selectionStartColumn": 4,
-        "selectionEndLine": 203,
+        "selectionEndLine": 199,
         "selectionEndColumn": 7,
-        "endLine": 222,
+        "endLine": 218,
         "endColumn": 83
       },
       "sourceOwner": "QuantumOracle.Database.set",
       "declarations": [
         "QuantumOracle.Database.set"
       ],
-      "sha256": "7cfb27b87b521a41231b7f10b541e462a15fab6cf3e30232bdf7bb83859db4af"
+      "sha256": "58287cf6a4af4aaa5408f35442e4d352fbd3612d7c908a416120ad21cd4c35ed"
     },
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 224,
+        "startLine": 220,
         "startColumn": 0,
-        "selectionStartLine": 225,
+        "selectionStartLine": 221,
         "selectionStartColumn": 4,
-        "selectionEndLine": 225,
+        "selectionEndLine": 221,
         "selectionEndColumn": 10,
-        "endLine": 227,
+        "endLine": 223,
         "endColumn": 23
       },
       "sourceOwner": "QuantumOracle.Database.update",
@@ -1093,31 +1093,31 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 384,
+        "startLine": 380,
         "startColumn": 0,
-        "selectionStartLine": 385,
+        "selectionStartLine": 381,
         "selectionStartColumn": 4,
-        "selectionEndLine": 385,
+        "selectionEndLine": 381,
         "selectionEndColumn": 9,
-        "endLine": 385,
+        "endLine": 381,
         "endColumn": 53
       },
       "sourceOwner": "QuantumOracle.Database.level",
       "declarations": [
         "QuantumOracle.Database.level"
       ],
-      "sha256": "096f894a7a94255d3af25940e908701694e8df67f763db703cac419fa06a0d40"
+      "sha256": "a13f9f254288a150cbd27334a21b802e43f75b07c3b2dc558ec8a385822f003d"
     },
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 403,
+        "startLine": 399,
         "startColumn": 0,
-        "selectionStartLine": 404,
+        "selectionStartLine": 400,
         "selectionStartColumn": 7,
-        "selectionEndLine": 404,
+        "selectionEndLine": 400,
         "selectionEndColumn": 11,
-        "endLine": 404,
+        "endLine": 400,
         "endColumn": 35
       },
       "sourceOwner": "QuantumOracle.BasisLookup.Bits",
@@ -1129,13 +1129,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 406,
+        "startLine": 402,
         "startColumn": 0,
-        "selectionStartLine": 406,
+        "selectionStartLine": 402,
         "selectionStartColumn": 4,
-        "selectionEndLine": 406,
+        "selectionEndLine": 402,
         "selectionEndColumn": 7,
-        "endLine": 406,
+        "endLine": 402,
         "endColumn": 64
       },
       "sourceOwner": "QuantumOracle.BasisLookup.xor",
@@ -1147,31 +1147,31 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 418,
+        "startLine": 414,
         "startColumn": 0,
-        "selectionStartLine": 419,
+        "selectionStartLine": 415,
         "selectionStartColumn": 4,
-        "selectionEndLine": 419,
+        "selectionEndLine": 415,
         "selectionEndColumn": 11,
-        "endLine": 423,
+        "endLine": 419,
         "endColumn": 37
       },
       "sourceOwner": "QuantumOracle.BasisLookup.xorPerm",
       "declarations": [
         "QuantumOracle.BasisLookup.xorPerm"
       ],
-      "sha256": "d05fc96e18bc8c05a283fe23518e170236e55645d2789f2488c88ac7a197cb16"
+      "sha256": "ba736579a17f838463351e849df65e3b8e652e24bfdc8de9df91f6027a0783e0"
     },
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 425,
+        "startLine": 421,
         "startColumn": 0,
-        "selectionStartLine": 425,
+        "selectionStartLine": 421,
         "selectionStartColumn": 4,
-        "selectionEndLine": 425,
+        "selectionEndLine": 421,
         "selectionEndColumn": 14,
-        "endLine": 429,
+        "endLine": 425,
         "endColumn": 54
       },
       "sourceOwner": "QuantumOracle.BasisLookup.bitXorPerm",
@@ -1183,13 +1183,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 431,
+        "startLine": 427,
         "startColumn": 0,
-        "selectionStartLine": 432,
+        "selectionStartLine": 428,
         "selectionStartColumn": 4,
-        "selectionEndLine": 432,
+        "selectionEndLine": 428,
         "selectionEndColumn": 14,
-        "endLine": 437,
+        "endLine": 433,
         "endColumn": 37
       },
       "sourceOwner": "QuantumOracle.BasisLookup.liftLookup",
@@ -1201,13 +1201,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 450,
+        "startLine": 446,
         "startColumn": 0,
-        "selectionStartLine": 451,
+        "selectionStartLine": 447,
         "selectionStartColumn": 7,
-        "selectionEndLine": 451,
+        "selectionEndLine": 447,
         "selectionEndColumn": 15,
-        "endLine": 451,
+        "endLine": 447,
         "endColumn": 43
       },
       "sourceOwner": "QuantumOracle.BasisLookup.Encoding",
@@ -1219,13 +1219,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 453,
+        "startLine": 449,
         "startColumn": 0,
-        "selectionStartLine": 453,
+        "selectionStartLine": 449,
         "selectionStartColumn": 18,
-        "selectionEndLine": 453,
+        "selectionEndLine": 449,
         "selectionEndColumn": 32,
-        "endLine": 457,
+        "endLine": 453,
         "endColumn": 22
       },
       "sourceOwner": "QuantumOracle.BasisLookup.ordinaryAnswer",
@@ -1237,13 +1237,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 459,
+        "startLine": 455,
         "startColumn": 0,
-        "selectionStartLine": 461,
+        "selectionStartLine": 457,
         "selectionStartColumn": 18,
-        "selectionEndLine": 461,
+        "selectionEndLine": 457,
         "selectionEndColumn": 30,
-        "endLine": 465,
+        "endLine": 461,
         "endColumn": 30
       },
       "sourceOwner": "QuantumOracle.BasisLookup.markedAnswer",
@@ -1255,13 +1255,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 467,
+        "startLine": 463,
         "startColumn": 0,
-        "selectionStartLine": 468,
+        "selectionStartLine": 464,
         "selectionStartColumn": 18,
-        "selectionEndLine": 468,
+        "selectionEndLine": 464,
         "selectionEndColumn": 26,
-        "endLine": 470,
+        "endLine": 466,
         "endColumn": 59
       },
       "sourceOwner": "QuantumOracle.BasisLookup.ordinary",
@@ -1273,13 +1273,13 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 472,
+        "startLine": 468,
         "startColumn": 0,
-        "selectionStartLine": 473,
+        "selectionStartLine": 469,
         "selectionStartColumn": 18,
-        "selectionEndLine": 473,
+        "selectionEndLine": 469,
         "selectionEndColumn": 24,
-        "endLine": 477,
+        "endLine": 473,
         "endColumn": 44
       },
       "sourceOwner": "QuantumOracle.BasisLookup.marked",
@@ -1291,110 +1291,110 @@
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 522,
+        "startLine": 518,
         "startColumn": 0,
-        "selectionStartLine": 523,
+        "selectionStartLine": 519,
         "selectionStartColumn": 4,
-        "selectionEndLine": 523,
+        "selectionEndLine": 519,
         "selectionEndColumn": 8,
-        "endLine": 527,
+        "endLine": 523,
         "endColumn": 32
       },
       "sourceOwner": "QuantumOracle.BasisLookup.flip",
       "declarations": [
         "QuantumOracle.BasisLookup.flip"
       ],
-      "sha256": "3dc509dab5e948f6ecb5a8d3c8c7675236e92e8ca9b8ca1ed49958996185ce1f"
+      "sha256": "542d0400eb9ecc000c58b9d36ce5bfec501195e6745e6916666e175bb2bb9c1c"
     },
     {
       "source": "QuantumOracle/Model/Database.lean",
       "range": {
-        "startLine": 552,
+        "startLine": 548,
         "startColumn": 0,
-        "selectionStartLine": 553,
+        "selectionStartLine": 549,
         "selectionStartColumn": 4,
-        "selectionEndLine": 553,
+        "selectionEndLine": 549,
         "selectionEndColumn": 14,
-        "endLine": 557,
+        "endLine": 553,
         "endColumn": 49
       },
       "sourceOwner": "QuantumOracle.BasisLookup.controlled",
       "declarations": [
         "QuantumOracle.BasisLookup.controlled"
       ],
-      "sha256": "552596464ef787dd8890cd270aa963c879ce1b1c04810e3db888098c094dc384"
+      "sha256": "1fb6aa4fe9f8d225078f523259da82b4f7a875971d9622d2def309df65762976"
     },
     {
       "source": "QuantumOracle/Model/ExactCoherentQuery.lean",
       "range": {
-        "startLine": 21,
+        "startLine": 19,
         "startColumn": 0,
-        "selectionStartLine": 22,
+        "selectionStartLine": 20,
         "selectionStartColumn": 7,
-        "selectionEndLine": 22,
+        "selectionEndLine": 20,
         "selectionEndColumn": 11,
-        "endLine": 22,
+        "endLine": 20,
         "endColumn": 66
       },
       "sourceOwner": "QuantumOracle.ExactCoherentQuery.Args",
       "declarations": [
         "QuantumOracle.ExactCoherentQuery.Args"
       ],
-      "sha256": "1d206b234407a0e645a81e08e788cc73690fde2cfdec198a78766e1979d66a30"
+      "sha256": "52c83057fe45fda25a87cb870cf2c130c0c37fe3ae8a51de726385a84a9a0315"
     },
     {
       "source": "QuantumOracle/Model/ExactCoherentQuery.lean",
       "range": {
-        "startLine": 56,
+        "startLine": 54,
         "startColumn": 0,
-        "selectionStartLine": 58,
+        "selectionStartLine": 55,
         "selectionStartColumn": 4,
-        "selectionEndLine": 58,
+        "selectionEndLine": 55,
         "selectionEndColumn": 17,
-        "endLine": 62,
+        "endLine": 59,
         "endColumn": 57
       },
       "sourceOwner": "QuantumOracle.ExactCoherentQuery.argumentBasis",
       "declarations": [
         "QuantumOracle.ExactCoherentQuery.argumentBasis"
       ],
-      "sha256": "1eadfcbda990c5e846d454605925d8de5a0e66843b699f96a1d2a89311cce27e"
+      "sha256": "7a8220ae93cc9a4d2cae357f316caff33405c287c2d9c637f79205208779ba27"
     },
     {
       "source": "QuantumOracle/Model/ExactCoherentQuery.lean",
       "range": {
-        "startLine": 78,
+        "startLine": 75,
         "startColumn": 0,
-        "selectionStartLine": 79,
+        "selectionStartLine": 76,
         "selectionStartColumn": 4,
-        "selectionEndLine": 79,
+        "selectionEndLine": 76,
         "selectionEndColumn": 14,
-        "endLine": 81,
+        "endLine": 78,
         "endColumn": 51
       },
       "sourceOwner": "QuantumOracle.ExactCoherentQuery.queryBasis",
       "declarations": [
         "QuantumOracle.ExactCoherentQuery.queryBasis"
       ],
-      "sha256": "7211a49ac6e94677608c167e26f9a5039f27ac998d145ef08c21e0478e683151"
+      "sha256": "8a5bfa92b7446d3ca30591f28bbcd677a78626c8e4e8a1838c7ea8fc3687e9eb"
     },
     {
       "source": "QuantumOracle/Model/ExactCoherentQuery.lean",
       "range": {
-        "startLine": 108,
+        "startLine": 105,
         "startColumn": 0,
-        "selectionStartLine": 110,
+        "selectionStartLine": 106,
         "selectionStartColumn": 4,
-        "selectionEndLine": 110,
+        "selectionEndLine": 106,
         "selectionEndColumn": 9,
-        "endLine": 113,
+        "endLine": 109,
         "endColumn": 45
       },
       "sourceOwner": "QuantumOracle.ExactCoherentQuery.query",
       "declarations": [
         "QuantumOracle.ExactCoherentQuery.query"
       ],
-      "sha256": "095ab7bad292c78162abe78d6e07cc7284d4ea5218decfcb909c7639b196e2cc"
+      "sha256": "b6b448080f101b70db564c6b577a55ef22c9c642617230d748dfee20f2887d82"
     },
     {
       "source": "QuantumOracle/Model/ExactExecution.lean",
@@ -1412,18 +1412,18 @@
       "declarations": [
         "QuantumOracle.ExactExecution.initial"
       ],
-      "sha256": "6ac2e56c73a26cc0e4f6662a3758f9f0d7bad5ea2eb2f25b9676f94f6aac7a2e"
+      "sha256": "21495c4df317545268681d77352a607f9d624ce42b449642587567338022c20d"
     },
     {
       "source": "QuantumOracle/Model/ExactExecution.lean",
       "range": {
-        "startLine": 68,
+        "startLine": 69,
         "startColumn": 0,
-        "selectionStartLine": 69,
+        "selectionStartLine": 70,
         "selectionStartColumn": 7,
-        "selectionEndLine": 69,
+        "selectionEndLine": 70,
         "selectionEndColumn": 16,
-        "endLine": 69,
+        "endLine": 70,
         "endColumn": 58
       },
       "sourceOwner": "QuantumOracle.ExactExecution.Workspace",
@@ -1435,7 +1435,7 @@
     {
       "source": "QuantumOracle/Model/ExactExecution.lean",
       "range": {
-        "startLine": 71,
+        "startLine": 72,
         "startColumn": 0,
         "selectionStartLine": 74,
         "selectionStartColumn": 4,
@@ -1450,25 +1450,25 @@
         "QuantumOracle.ExactExecution.run._f",
         "QuantumOracle.ExactExecution.run.match_1"
       ],
-      "sha256": "ee3afefdcb3bffbf036d85b28968a9bb3063bc39aba46671a07647c21a212e4e"
+      "sha256": "c5857c953a8b64ed7100a03f9bbecfd8b567c6a30d559a45de33c4f5958b4881"
     },
     {
       "source": "QuantumOracle/Model/ExactQueryGrowth.lean",
       "range": {
-        "startLine": 40,
+        "startLine": 38,
         "startColumn": 0,
-        "selectionStartLine": 42,
+        "selectionStartLine": 40,
         "selectionStartColumn": 4,
-        "selectionEndLine": 42,
+        "selectionEndLine": 40,
         "selectionEndColumn": 15,
-        "endLine": 47,
+        "endLine": 45,
         "endColumn": 74
       },
       "sourceOwner": "QuantumOracle.ExactQueryGrowth.liftedQuery",
       "declarations": [
         "QuantumOracle.ExactQueryGrowth.liftedQuery"
       ],
-      "sha256": "fd032bb2337c1f0b8a914c2503e3cdf7b76ff00cb00dc53b80fe5123701cec06"
+      "sha256": "5d6213969971acc05cb5bae683aa19d6623ed7aa6dedcde53d6b70fdd80c8f92"
     },
     {
       "source": "QuantumOracle/Model/ExtensionOperator.lean",
@@ -1522,7 +1522,7 @@
       "declarations": [
         "QuantumOracle.ExtensionOperator.matrix"
       ],
-      "sha256": "397170de7afcaa41e491caa89b55f68b611becfb1e258de8a23d0bc0a093e13c"
+      "sha256": "8bb41e61baf732040c3a9ef2d83b2fefa841a6326f709e6cb969ea44f7b3508e"
     },
     {
       "source": "QuantumOracle/Model/ExtensionOperator.lean",
@@ -1540,54 +1540,54 @@
       "declarations": [
         "QuantumOracle.ExtensionOperator.T"
       ],
-      "sha256": "a18ce0eb8027a3e90b9f647427eef0e4f1bf7c6d421c14733db1a45b068d1dd5"
+      "sha256": "dfd1484771a9974abf21935515e090f6d57b17557185a381466f32b513a0a490"
     },
     {
       "source": "QuantumOracle/Model/FinitePurification.lean",
       "range": {
-        "startLine": 21,
+        "startLine": 19,
         "startColumn": 0,
-        "selectionStartLine": 22,
+        "selectionStartLine": 20,
         "selectionStartColumn": 4,
-        "selectionEndLine": 22,
+        "selectionEndLine": 20,
         "selectionEndColumn": 14,
-        "endLine": 24,
+        "endLine": 22,
         "endColumn": 33
       },
       "sourceOwner": "QuantumOracle.FinitePurification.reducedFin",
       "declarations": [
         "QuantumOracle.FinitePurification.reducedFin"
       ],
-      "sha256": "d92b21c0e673b08f9c0e6ab3f0d211cc08aaaae0203c7cda112ba3ee60c3b7a4"
+      "sha256": "cd3fb8ab796914236b2dcc608d6740056302c81b2ecca4e8d65956b8b8748d33"
     },
     {
       "source": "QuantumOracle/Model/FinitePurification.lean",
       "range": {
-        "startLine": 26,
+        "startLine": 24,
         "startColumn": 0,
-        "selectionStartLine": 27,
+        "selectionStartLine": 25,
         "selectionStartColumn": 4,
-        "selectionEndLine": 27,
+        "selectionEndLine": 25,
         "selectionEndColumn": 22,
-        "endLine": 30,
+        "endLine": 28,
         "endColumn": 78
       },
       "sourceOwner": "QuantumOracle.FinitePurification.coordinateIsometry",
       "declarations": [
         "QuantumOracle.FinitePurification.coordinateIsometry"
       ],
-      "sha256": "74a312ea5ff56f905637673d7cc3de8738a52433690453e19cf2c2f491e2be18"
+      "sha256": "0417da987e20920e134f1cbf1350f37c7720659bbe80656ca30b0e763a2b9ca0"
     },
     {
       "source": "QuantumOracle/Model/FinitePurification.lean",
       "range": {
-        "startLine": 32,
+        "startLine": 30,
         "startColumn": 0,
-        "selectionStartLine": 32,
+        "selectionStartLine": 30,
         "selectionStartColumn": 4,
-        "selectionEndLine": 32,
+        "selectionEndLine": 30,
         "selectionEndColumn": 19,
-        "endLine": 33,
+        "endLine": 31,
         "endColumn": 75
       },
       "sourceOwner": "QuantumOracle.FinitePurification.coordinateState",
@@ -1599,13 +1599,13 @@
     {
       "source": "QuantumOracle/Model/HarmonicLayers.lean",
       "range": {
-        "startLine": 19,
+        "startLine": 18,
         "startColumn": 0,
-        "selectionStartLine": 21,
+        "selectionStartLine": 20,
         "selectionStartColumn": 4,
-        "selectionEndLine": 21,
+        "selectionEndLine": 20,
         "selectionEndColumn": 5,
-        "endLine": 23,
+        "endLine": 22,
         "endColumn": 35
       },
       "sourceOwner": "QuantumOracle.HarmonicLayers.H",
@@ -1613,18 +1613,18 @@
         "QuantumOracle.HarmonicLayers.H",
         "QuantumOracle.HarmonicLayers.H.match_1"
       ],
-      "sha256": "c8cb253249a6285afca6ced29fd6a9f4dae16c3f4ab7fa2fcada90f75e0d2217"
+      "sha256": "818ea20bb60efa6fc5d3817f3f014cc9b57e2ab98d95fb3e8dc09a158d9e2f06"
     },
     {
       "source": "QuantumOracle/Model/HiddenIsometry.lean",
       "range": {
-        "startLine": 22,
+        "startLine": 20,
         "startColumn": 0,
-        "selectionStartLine": 23,
+        "selectionStartLine": 21,
         "selectionStartColumn": 4,
-        "selectionEndLine": 23,
+        "selectionEndLine": 21,
         "selectionEndColumn": 11,
-        "endLine": 24,
+        "endLine": 22,
         "endColumn": 48
       },
       "sourceOwner": "QuantumOracle.HiddenIsometry.reduced",
@@ -1636,67 +1636,67 @@
     {
       "source": "QuantumOracle/Model/HiddenIsometry.lean",
       "range": {
-        "startLine": 44,
+        "startLine": 42,
         "startColumn": 0,
-        "selectionStartLine": 45,
+        "selectionStartLine": 43,
         "selectionStartColumn": 4,
-        "selectionEndLine": 45,
+        "selectionEndLine": 43,
         "selectionEndColumn": 12,
-        "endLine": 65,
+        "endLine": 63,
         "endColumn": 19
       },
       "sourceOwner": "QuantumOracle.HiddenIsometry.onOracle",
       "declarations": [
         "QuantumOracle.HiddenIsometry.onOracle"
       ],
-      "sha256": "73810574e6591b0a58373deff69035357f485a58fd6c78cb8a54118b915243ac"
+      "sha256": "08f9cf65a7a4c7784f6f2a91dabb50028f19e249bf54ebdb3193947b65709a94"
     },
     {
       "source": "QuantumOracle/Model/KnowledgeSpace.lean",
-      "range": {
-        "startLine": 21,
-        "startColumn": 0,
-        "selectionStartLine": 22,
-        "selectionStartColumn": 4,
-        "selectionEndLine": 22,
-        "selectionEndColumn": 5,
-        "endLine": 23,
-        "endColumn": 84
-      },
-      "sourceOwner": "QuantumOracle.KnowledgeSpace.K",
-      "declarations": [
-        "QuantumOracle.KnowledgeSpace.K"
-      ],
-      "sha256": "7c63b9452c8f51d2bf21fa865e2765a05339cd2a3f40cb7601337367d4e7542f"
-    },
-    {
-      "source": "QuantumOracle/Model/LevelEmbedding.lean",
       "range": {
         "startLine": 20,
         "startColumn": 0,
         "selectionStartLine": 21,
         "selectionStartColumn": 4,
         "selectionEndLine": 21,
+        "selectionEndColumn": 5,
+        "endLine": 22,
+        "endColumn": 84
+      },
+      "sourceOwner": "QuantumOracle.KnowledgeSpace.K",
+      "declarations": [
+        "QuantumOracle.KnowledgeSpace.K"
+      ],
+      "sha256": "76fc2577c057d36b60b89a05fca69f6f99f7240337562e4e4b29a6ea38625c80"
+    },
+    {
+      "source": "QuantumOracle/Model/LevelEmbedding.lean",
+      "range": {
+        "startLine": 19,
+        "startColumn": 0,
+        "selectionStartLine": 20,
+        "selectionStartColumn": 4,
+        "selectionEndLine": 20,
         "selectionEndColumn": 9,
-        "endLine": 51,
+        "endLine": 50,
         "endColumn": 64
       },
       "sourceOwner": "QuantumOracle.LevelEmbedding.embed",
       "declarations": [
         "QuantumOracle.LevelEmbedding.embed"
       ],
-      "sha256": "7187dc47d915a86248d68e3616908cf31c25a20bf53cdaf194a18458292126bb"
+      "sha256": "e1adac8fa76db30598808cd97680c68ea8423e65ad903925f2ffeb4222c26851"
     },
     {
       "source": "QuantumOracle/Model/MatrixPolar.lean",
       "range": {
-        "startLine": 22,
+        "startLine": 21,
         "startColumn": 0,
-        "selectionStartLine": 23,
+        "selectionStartLine": 22,
         "selectionStartColumn": 4,
-        "selectionEndLine": 23,
+        "selectionEndLine": 22,
         "selectionEndColumn": 12,
-        "endLine": 23,
+        "endLine": 22,
         "endColumn": 67
       },
       "sourceOwner": "QuantumOracle.MatrixPolar.gramSqrt",
@@ -1708,20 +1708,20 @@
     {
       "source": "QuantumOracle/Model/MatrixPolar.lean",
       "range": {
-        "startLine": 25,
+        "startLine": 24,
         "startColumn": 0,
-        "selectionStartLine": 26,
+        "selectionStartLine": 25,
         "selectionStartColumn": 4,
-        "selectionEndLine": 26,
+        "selectionEndLine": 25,
         "selectionEndColumn": 13,
-        "endLine": 26,
+        "endLine": 25,
         "endColumn": 69
       },
       "sourceOwner": "QuantumOracle.MatrixPolar.normalize",
       "declarations": [
         "QuantumOracle.MatrixPolar.normalize"
       ],
-      "sha256": "0af5e5c261cfd2bfaa57a2ba82c0d2a363e6b9acd515976822295a4bc7e0736e"
+      "sha256": "7e9d0a1111ef7bb8f684b1e7da4e7da250df0282f287ea063f441e8ec2334f0e"
     },
     {
       "source": "QuantumOracle/Model/MatrixPolar.lean",
@@ -1739,54 +1739,54 @@
       "declarations": [
         "QuantumOracle.MatrixPolar.isometry"
       ],
-      "sha256": "4ff47b6595a8415f198a17606b3f076bc8f29bf24fb7a0946bd594167494d8ba"
+      "sha256": "864fb389906d1bcf083cccb1c9fe21323cc426c2db15badcf34af44e239442cf"
     },
     {
       "source": "QuantumOracle/Model/OrthonormalSwap.lean",
       "range": {
-        "startLine": 19,
+        "startLine": 17,
         "startColumn": 0,
-        "selectionStartLine": 21,
+        "selectionStartLine": 18,
         "selectionStartColumn": 4,
-        "selectionEndLine": 21,
+        "selectionEndLine": 18,
         "selectionEndColumn": 19,
-        "endLine": 22,
+        "endLine": 19,
         "endColumn": 27
       },
       "sourceOwner": "QuantumOracle.orthonormalSwap",
       "declarations": [
         "QuantumOracle.orthonormalSwap"
       ],
-      "sha256": "77ff5d5bd91eb67d281c3c5b40f28e731b8ebc2c1b2b6d365defe1dcfe7c73dd"
+      "sha256": "fc458e2774dd48610e045cf20d787006519b3c66eba921c360c6091b91a18d82"
     },
     {
       "source": "QuantumOracle/Model/OutputDiscard.lean",
       "range": {
-        "startLine": 19,
+        "startLine": 18,
         "startColumn": 0,
-        "selectionStartLine": 20,
+        "selectionStartLine": 19,
         "selectionStartColumn": 4,
-        "selectionEndLine": 20,
+        "selectionEndLine": 19,
         "selectionEndColumn": 19,
-        "endLine": 22,
+        "endLine": 21,
         "endColumn": 85
       },
       "sourceOwner": "QuantumOracle.OutputDiscard.discardIsometry",
       "declarations": [
         "QuantumOracle.OutputDiscard.discardIsometry"
       ],
-      "sha256": "9e93953ed23f6f08c4e6d98c4cb6fbf71b80b39b56e7cc11517d4cb0529722ab"
+      "sha256": "82b4a5433aa4c686d1977d7b4cba88684b9f15a374a8a743f744cbd9ff21033e"
     },
     {
       "source": "QuantumOracle/Model/OutputDiscard.lean",
       "range": {
-        "startLine": 24,
+        "startLine": 23,
         "startColumn": 0,
-        "selectionStartLine": 24,
+        "selectionStartLine": 23,
         "selectionStartColumn": 4,
-        "selectionEndLine": 24,
+        "selectionEndLine": 23,
         "selectionEndColumn": 17,
-        "endLine": 25,
+        "endLine": 24,
         "endColumn": 57
       },
       "sourceOwner": "QuantumOracle.OutputDiscard.discardVector",
@@ -1798,13 +1798,13 @@
     {
       "source": "QuantumOracle/Model/OutputExperiment.lean",
       "range": {
-        "startLine": 24,
+        "startLine": 23,
         "startColumn": 0,
-        "selectionStartLine": 27,
+        "selectionStartLine": 25,
         "selectionStartColumn": 10,
-        "selectionEndLine": 27,
+        "selectionEndLine": 25,
         "selectionEndColumn": 19,
-        "endLine": 33,
+        "endLine": 31,
         "endColumn": 43
       },
       "sourceOwner": "QuantumOracle.OutputExperiment.Algorithm",
@@ -1818,18 +1818,18 @@
         "QuantumOracle.OutputExperiment.Algorithm.outputFintype",
         "QuantumOracle.OutputExperiment.Algorithm.split"
       ],
-      "sha256": "167b9d0a66548e42cbe143d652ca46ca43a35e95913f0bdd6370cc31a2e5da77"
+      "sha256": "37735e1076365653d6f42389bacf05b031aa55c0db5bbf7fb93bd77cc526ab81"
     },
     {
       "source": "QuantumOracle/Model/OutputExperiment.lean",
       "range": {
-        "startLine": 46,
+        "startLine": 44,
         "startColumn": 0,
-        "selectionStartLine": 46,
+        "selectionStartLine": 44,
         "selectionStartColumn": 4,
-        "selectionEndLine": 46,
+        "selectionEndLine": 44,
         "selectionEndColumn": 15,
-        "endLine": 48,
+        "endLine": 46,
         "endColumn": 70
       },
       "sourceOwner": "QuantumOracle.OutputExperiment.exactVector",
@@ -1841,13 +1841,13 @@
     {
       "source": "QuantumOracle/Model/OutputExperiment.lean",
       "range": {
-        "startLine": 50,
+        "startLine": 48,
         "startColumn": 0,
-        "selectionStartLine": 50,
+        "selectionStartLine": 48,
         "selectionStartColumn": 4,
-        "selectionEndLine": 50,
+        "selectionEndLine": 48,
         "selectionEndColumn": 20,
-        "endLine": 52,
+        "endLine": 50,
         "endColumn": 75
       },
       "sourceOwner": "QuantumOracle.OutputExperiment.compressedVector",
@@ -1859,13 +1859,13 @@
     {
       "source": "QuantumOracle/Model/OutputExperiment.lean",
       "range": {
-        "startLine": 62,
+        "startLine": 60,
         "startColumn": 0,
-        "selectionStartLine": 62,
+        "selectionStartLine": 60,
         "selectionStartColumn": 4,
-        "selectionEndLine": 62,
+        "selectionEndLine": 60,
         "selectionEndColumn": 14,
-        "endLine": 63,
+        "endLine": 61,
         "endColumn": 77
       },
       "sourceOwner": "QuantumOracle.OutputExperiment.exactFinal",
@@ -1877,13 +1877,13 @@
     {
       "source": "QuantumOracle/Model/OutputExperiment.lean",
       "range": {
-        "startLine": 65,
+        "startLine": 63,
         "startColumn": 0,
-        "selectionStartLine": 65,
+        "selectionStartLine": 63,
         "selectionStartColumn": 4,
-        "selectionEndLine": 65,
+        "selectionEndLine": 63,
         "selectionEndColumn": 19,
-        "endLine": 66,
+        "endLine": 64,
         "endColumn": 82
       },
       "sourceOwner": "QuantumOracle.OutputExperiment.compressedFinal",
@@ -1895,13 +1895,13 @@
     {
       "source": "QuantumOracle/Model/OutputExperiment.lean",
       "range": {
-        "startLine": 114,
+        "startLine": 112,
         "startColumn": 0,
-        "selectionStartLine": 114,
+        "selectionStartLine": 112,
         "selectionStartColumn": 4,
-        "selectionEndLine": 114,
+        "selectionEndLine": 112,
         "selectionEndColumn": 10,
-        "endLine": 119,
+        "endLine": 117,
         "endColumn": 47
       },
       "sourceOwner": "QuantumOracle.OutputExperiment.family",
@@ -1913,31 +1913,31 @@
     {
       "source": "QuantumOracle/Model/OutputExperiment.lean",
       "range": {
-        "startLine": 121,
+        "startLine": 119,
         "startColumn": 0,
-        "selectionStartLine": 122,
+        "selectionStartLine": 120,
         "selectionStartColumn": 4,
-        "selectionEndLine": 122,
+        "selectionEndLine": 120,
         "selectionEndColumn": 8,
-        "endLine": 122,
+        "endLine": 120,
         "endColumn": 82
       },
       "sourceOwner": "QuantumOracle.OutputExperiment.Dist",
       "declarations": [
         "QuantumOracle.OutputExperiment.Dist"
       ],
-      "sha256": "692283fa115b6bcb418853b617e11c7e4cdd44664c532ecfc4c01c5cfb92faf3"
+      "sha256": "04bdec613e708d72d3f68a81bdd7bc0e57a46f83aec2a59c749745f649f668f4"
     },
     {
       "source": "QuantumOracle/Model/PermutationExtensions.lean",
       "range": {
-        "startLine": 11,
+        "startLine": 12,
         "startColumn": 0,
-        "selectionStartLine": 11,
+        "selectionStartLine": 12,
         "selectionStartColumn": 7,
-        "selectionEndLine": 11,
+        "selectionEndLine": 12,
         "selectionEndColumn": 11,
-        "endLine": 11,
+        "endLine": 12,
         "endColumn": 41
       },
       "sourceOwner": "QuantumOracle.PermutationExtensions.Perm",
@@ -1949,85 +1949,85 @@
     {
       "source": "QuantumOracle/Model/PermutationExtensions.lean",
       "range": {
-        "startLine": 15,
+        "startLine": 16,
         "startColumn": 0,
-        "selectionStartLine": 16,
+        "selectionStartLine": 17,
         "selectionStartColumn": 4,
-        "selectionEndLine": 16,
+        "selectionEndLine": 17,
         "selectionEndColumn": 11,
-        "endLine": 17,
+        "endLine": 18,
         "endColumn": 35
       },
       "sourceOwner": "QuantumOracle.PermutationExtensions.Extends",
       "declarations": [
         "QuantumOracle.PermutationExtensions.Extends"
       ],
-      "sha256": "93dccba1b67b35fe11599947a7999cfb290c5edead08d3f843e613b74a00f89b"
+      "sha256": "661b1752a3060fb0d7dcc5950db2f3e458fd5c76c1f337bd717a86eb71707261"
     },
     {
       "source": "QuantumOracle/Model/PolarEmbedding.lean",
       "range": {
-        "startLine": 25,
+        "startLine": 21,
         "startColumn": 0,
-        "selectionStartLine": 26,
+        "selectionStartLine": 22,
         "selectionStartColumn": 4,
-        "selectionEndLine": 26,
+        "selectionEndLine": 22,
         "selectionEndColumn": 10,
-        "endLine": 27,
+        "endLine": 23,
         "endColumn": 51
       },
       "sourceOwner": "QuantumOracle.PolarEmbedding.matrix",
       "declarations": [
         "QuantumOracle.PolarEmbedding.matrix"
       ],
-      "sha256": "f2d2955278fa4778ebafb3723fe3556e5f0d7a5708ab9391de4abf726a01f200"
+      "sha256": "d1fbcff48a61ea4e96912b814e13f3233eaac74554ff1a6502160ad16f0000f2"
     },
     {
       "source": "QuantumOracle/Model/PolarEmbedding.lean",
       "range": {
-        "startLine": 49,
+        "startLine": 46,
         "startColumn": 0,
-        "selectionStartLine": 50,
+        "selectionStartLine": 47,
         "selectionStartColumn": 4,
-        "selectionEndLine": 50,
+        "selectionEndLine": 47,
         "selectionEndColumn": 13,
-        "endLine": 52,
+        "endLine": 49,
         "endColumn": 61
       },
       "sourceOwner": "QuantumOracle.PolarEmbedding.candidate",
       "declarations": [
         "QuantumOracle.PolarEmbedding.candidate"
       ],
-      "sha256": "cad5814fc86311db0f31fd5d99e870f34f501987c1e0e3e43f9712f8a3ffb5e3"
+      "sha256": "5e0da4b187224fc194447a36f687e07155d40d7bb3dfa92409c38e0661ea7d27"
     },
     {
       "source": "QuantumOracle/Model/ProjectorPurification.lean",
       "range": {
-        "startLine": 26,
+        "startLine": 24,
         "startColumn": 0,
-        "selectionStartLine": 27,
+        "selectionStartLine": 25,
         "selectionStartColumn": 4,
-        "selectionEndLine": 27,
+        "selectionEndLine": 25,
         "selectionEndColumn": 11,
-        "endLine": 29,
+        "endLine": 27,
         "endColumn": 50
       },
       "sourceOwner": "QuantumOracle.ProjectorPurification.project",
       "declarations": [
         "QuantumOracle.ProjectorPurification.project"
       ],
-      "sha256": "b3af619b5dedb6f88ccf1948f201916699e740f0e8bfdb11c4c0239868063434"
+      "sha256": "9b2299cea272c97ae0c7e49ed09d8a31f0ef6dd95b0f8211e48c7c9e1717ef9d"
     },
     {
       "source": "QuantumOracle/Model/PurificationDistance.lean",
       "range": {
-        "startLine": 19,
+        "startLine": 18,
         "startColumn": 0,
-        "selectionStartLine": 19,
+        "selectionStartLine": 18,
         "selectionStartColumn": 7,
-        "selectionEndLine": 19,
+        "selectionEndLine": 18,
         "selectionEndColumn": 16,
-        "endLine": 19,
+        "endLine": 18,
         "endColumn": 62
       },
       "sourceOwner": "QuantumOracle.PureState",
@@ -2039,13 +2039,13 @@
     {
       "source": "QuantumOracle/Model/PurificationDistance.lean",
       "range": {
-        "startLine": 20,
+        "startLine": 19,
         "startColumn": 0,
-        "selectionStartLine": 20,
+        "selectionStartLine": 19,
         "selectionStartColumn": 7,
-        "selectionEndLine": 20,
+        "selectionEndLine": 19,
         "selectionEndColumn": 19,
-        "endLine": 20,
+        "endLine": 19,
         "endColumn": 55
       },
       "sourceOwner": "QuantumOracle.ReducedState",
@@ -2057,13 +2057,13 @@
     {
       "source": "QuantumOracle/Model/PurificationDistance.lean",
       "range": {
-        "startLine": 22,
+        "startLine": 21,
         "startColumn": 0,
-        "selectionStartLine": 23,
+        "selectionStartLine": 22,
         "selectionStartColumn": 4,
-        "selectionEndLine": 23,
+        "selectionEndLine": 22,
         "selectionEndColumn": 16,
-        "endLine": 24,
+        "endLine": 23,
         "endColumn": 52
       },
       "sourceOwner": "QuantumOracle.reducedState",
@@ -2075,13 +2075,13 @@
     {
       "source": "QuantumOracle/Model/PurificationDistance.lean",
       "range": {
-        "startLine": 26,
+        "startLine": 25,
         "startColumn": 0,
-        "selectionStartLine": 28,
+        "selectionStartLine": 27,
         "selectionStartColumn": 10,
-        "selectionEndLine": 28,
+        "selectionEndLine": 27,
         "selectionEndColumn": 28,
-        "endLine": 35,
+        "endLine": 34,
         "endColumn": 58
       },
       "sourceOwner": "QuantumOracle.CommonPurification",
@@ -2092,18 +2092,18 @@
         "QuantumOracle.CommonPurification.exactVector",
         "QuantumOracle.CommonPurification.mk"
       ],
-      "sha256": "d49e147fa272dacad9d20c1f1e1c1deb82199afd539134beae79d000f5662768"
+      "sha256": "47fece560dfa27aa991ed6fc74a56052e60cd90de9b60b3596dca310e0d028d3"
     },
     {
       "source": "QuantumOracle/Model/PurificationDistance.lean",
       "range": {
-        "startLine": 37,
+        "startLine": 36,
         "startColumn": 0,
-        "selectionStartLine": 37,
+        "selectionStartLine": 36,
         "selectionStartColumn": 4,
-        "selectionEndLine": 37,
+        "selectionEndLine": 36,
         "selectionEndColumn": 31,
-        "endLine": 39,
+        "endLine": 38,
         "endColumn": 38
       },
       "sourceOwner": "QuantumOracle.CommonPurification.distance",
@@ -2115,31 +2115,31 @@
     {
       "source": "QuantumOracle/Model/PurificationDistance.lean",
       "range": {
-        "startLine": 50,
+        "startLine": 49,
         "startColumn": 0,
-        "selectionStartLine": 51,
+        "selectionStartLine": 50,
         "selectionStartColumn": 4,
-        "selectionEndLine": 51,
+        "selectionEndLine": 50,
         "selectionEndColumn": 24,
-        "endLine": 52,
+        "endLine": 51,
         "endColumn": 66
       },
       "sourceOwner": "QuantumOracle.purificationDistance",
       "declarations": [
         "QuantumOracle.purificationDistance"
       ],
-      "sha256": "cbf749efd856808bff0cec71dc98d7ba132a4efa48ddd0669550ec747e2e7a14"
+      "sha256": "5795e0c0c9e96debbe9623c174d824eafc6240598a3a8102e39dc7105e791248"
     },
     {
       "source": "QuantumOracle/Model/PurificationDistance.lean",
       "range": {
-        "startLine": 71,
+        "startLine": 70,
         "startColumn": 0,
-        "selectionStartLine": 73,
+        "selectionStartLine": 71,
         "selectionStartColumn": 10,
-        "selectionEndLine": 73,
+        "selectionEndLine": 71,
         "selectionEndColumn": 26,
-        "endLine": 78,
+        "endLine": 76,
         "endColumn": 90
       },
       "sourceOwner": "QuantumOracle.ExperimentFamily",
@@ -2151,36 +2151,36 @@
         "QuantumOracle.ExperimentFamily.queries",
         "QuantumOracle.ExperimentFamily.workspaceDim"
       ],
-      "sha256": "d1caf390d9fa4cfaeb4814b5b1da0d1ad916861957cfe7b18893975b19aafb91"
+      "sha256": "094a120550b2314ca2defb25dac3fab16b6bc3d3165a49dfa7b3cc78e8e82904"
     },
     {
       "source": "QuantumOracle/Model/PurificationDistance.lean",
       "range": {
-        "startLine": 80,
+        "startLine": 78,
         "startColumn": 0,
-        "selectionStartLine": 82,
+        "selectionStartLine": 80,
         "selectionStartColumn": 4,
-        "selectionEndLine": 82,
+        "selectionEndLine": 80,
         "selectionEndColumn": 25,
-        "endLine": 84,
+        "endLine": 82,
         "endColumn": 68
       },
       "sourceOwner": "QuantumOracle.ExperimentFamily.Dist",
       "declarations": [
         "QuantumOracle.ExperimentFamily.Dist"
       ],
-      "sha256": "5506b42d1ac90422c51cfcad2e28debc3cb706e5fb0fe576d57306c1a209e566"
+      "sha256": "68ff23a811a28b33976d53c5355910b5ed9dd19cc510e6660efeed7c301a9f03"
     },
     {
       "source": "QuantumOracle/Model/Query.lean",
       "range": {
-        "startLine": 21,
+        "startLine": 18,
         "startColumn": 0,
-        "selectionStartLine": 23,
+        "selectionStartLine": 20,
         "selectionStartColumn": 4,
-        "selectionEndLine": 23,
+        "selectionEndLine": 20,
         "selectionEndColumn": 14,
-        "endLine": 25,
+        "endLine": 22,
         "endColumn": 43
       },
       "sourceOwner": "QuantumOracle.Query.linearLift",
@@ -2192,31 +2192,31 @@
     {
       "source": "QuantumOracle/Model/Query.lean",
       "range": {
-        "startLine": 46,
+        "startLine": 43,
         "startColumn": 0,
-        "selectionStartLine": 47,
+        "selectionStartLine": 44,
         "selectionStartColumn": 4,
-        "selectionEndLine": 47,
+        "selectionEndLine": 44,
         "selectionEndColumn": 18,
-        "endLine": 50,
+        "endLine": 47,
         "endColumn": 44
       },
       "sourceOwner": "QuantumOracle.Query.ordinaryLookup",
       "declarations": [
         "QuantumOracle.Query.ordinaryLookup"
       ],
-      "sha256": "035014efdfd9d20f83816955c2993ad5af2bb8e5e1372c5a1a585a1349d0a940"
+      "sha256": "bccc9323c7871a2bc56fb4782c47da8a677db7694bad3a3db32c474a7013eff5"
     },
     {
       "source": "QuantumOracle/Model/Query.lean",
       "range": {
-        "startLine": 52,
+        "startLine": 49,
         "startColumn": 0,
-        "selectionStartLine": 53,
+        "selectionStartLine": 50,
         "selectionStartColumn": 4,
-        "selectionEndLine": 53,
+        "selectionEndLine": 50,
         "selectionEndColumn": 16,
-        "endLine": 56,
+        "endLine": 53,
         "endColumn": 42
       },
       "sourceOwner": "QuantumOracle.Query.markedLookup",
@@ -2228,13 +2228,13 @@
     {
       "source": "QuantumOracle/Model/Query.lean",
       "range": {
-        "startLine": 100,
+        "startLine": 97,
         "startColumn": 0,
-        "selectionStartLine": 101,
+        "selectionStartLine": 98,
         "selectionStartColumn": 4,
-        "selectionEndLine": 101,
+        "selectionEndLine": 98,
         "selectionEndColumn": 17,
-        "endLine": 106,
+        "endLine": 103,
         "endColumn": 37
       },
       "sourceOwner": "QuantumOracle.Query.registerBasis",
@@ -2246,31 +2246,31 @@
     {
       "source": "QuantumOracle/Model/Query.lean",
       "range": {
-        "startLine": 112,
+        "startLine": 109,
         "startColumn": 0,
-        "selectionStartLine": 113,
+        "selectionStartLine": 110,
         "selectionStartColumn": 4,
-        "selectionEndLine": 113,
+        "selectionEndLine": 110,
         "selectionEndColumn": 21,
-        "endLine": 114,
+        "endLine": 111,
         "endColumn": 35
       },
       "sourceOwner": "QuantumOracle.Query.permutationAnswer",
       "declarations": [
         "QuantumOracle.Query.permutationAnswer"
       ],
-      "sha256": "e232e80b2cc36dcee213b1aa7ed63a7058882a2e861626ce4d138bafab31676b"
+      "sha256": "13cf0f1351decf302b3a465ef93c6eda6ed5e85bafbe1274dfb9e8aef3d713af"
     },
     {
       "source": "QuantumOracle/Model/Query.lean",
       "range": {
-        "startLine": 182,
+        "startLine": 180,
         "startColumn": 0,
-        "selectionStartLine": 183,
+        "selectionStartLine": 181,
         "selectionStartColumn": 4,
-        "selectionEndLine": 183,
+        "selectionEndLine": 181,
         "selectionEndColumn": 16,
-        "endLine": 188,
+        "endLine": 186,
         "endColumn": 37
       },
       "sourceOwner": "QuantumOracle.Query.indexedBasis",
@@ -2295,54 +2295,54 @@
       "declarations": [
         "QuantumOracle.RawEmbedding.total"
       ],
-      "sha256": "2cd88f3ec37d15c7d4e5e23f4be028dbe6612e4dfa33f5ab68438507bf4f00bf"
+      "sha256": "eaff5297bcf490ad299bf0d7d9024258de6b2857002aacf34f6b1813d15590f8"
     },
     {
       "source": "QuantumOracle/Model/RawHarmonic.lean",
       "range": {
-        "startLine": 24,
+        "startLine": 23,
         "startColumn": 0,
-        "selectionStartLine": 25,
+        "selectionStartLine": 24,
         "selectionStartColumn": 4,
-        "selectionEndLine": 25,
+        "selectionEndLine": 24,
         "selectionEndColumn": 7,
-        "endLine": 27,
+        "endLine": 26,
         "endColumn": 61
       },
       "sourceOwner": "QuantumOracle.RawHarmonic.raw",
       "declarations": [
         "QuantumOracle.RawHarmonic.raw"
       ],
-      "sha256": "3497087f08a5b228cd80dedbf833b4fad10c15a6b93cea57bbcaf1ef8e84d483"
+      "sha256": "24b133006818b223203ff729e695cde7ecc96a11c280d470da7161b3b84bec44"
     },
     {
       "source": "QuantumOracle/Model/SoundnessPurification.lean",
       "range": {
-        "startLine": 52,
+        "startLine": 49,
         "startColumn": 0,
-        "selectionStartLine": 53,
+        "selectionStartLine": 50,
         "selectionStartColumn": 4,
-        "selectionEndLine": 53,
+        "selectionEndLine": 50,
         "selectionEndColumn": 22,
-        "endLine": 70,
+        "endLine": 67,
         "endColumn": 56
       },
       "sourceOwner": "QuantumOracle.FiniteSoundnessWitness.outputPurification",
       "declarations": [
         "QuantumOracle.FiniteSoundnessWitness.outputPurification"
       ],
-      "sha256": "10fd917fb7b6832f4d0466affb267c5efd37183473ab6ff0c835326c9379e665"
+      "sha256": "e382928346dc0d9740eca48b7e747d515912118f3bb0dcda0b5dca9389ae0bea"
     },
     {
       "source": "QuantumOracle/Model/UniformState.lean",
       "range": {
-        "startLine": 19,
+        "startLine": 17,
         "startColumn": 0,
-        "selectionStartLine": 20,
+        "selectionStartLine": 18,
         "selectionStartColumn": 4,
-        "selectionEndLine": 20,
+        "selectionEndLine": 18,
         "selectionEndColumn": 13,
-        "endLine": 21,
+        "endLine": 19,
         "endColumn": 36
       },
       "sourceOwner": "QuantumOracle.UniformState.amplitude",
@@ -2354,38 +2354,38 @@
     {
       "source": "QuantumOracle/Model/UniformState.lean",
       "range": {
-        "startLine": 46,
+        "startLine": 44,
         "startColumn": 0,
-        "selectionStartLine": 47,
+        "selectionStartLine": 45,
         "selectionStartColumn": 4,
-        "selectionEndLine": 47,
+        "selectionEndLine": 45,
         "selectionEndColumn": 12,
-        "endLine": 49,
+        "endLine": 47,
         "endColumn": 36
       },
       "sourceOwner": "QuantumOracle.UniformState.emptyKet",
       "declarations": [
         "QuantumOracle.UniformState.emptyKet"
       ],
-      "sha256": "10bf9d6d451556c1568f39722b4e4f47f608b327eba44ae00990b8215b75f538"
+      "sha256": "90c26266b18f31b9e2e4c9618bf35a1802918f093f7839ecce365ae2dd37ffc8"
     },
     {
       "source": "QuantumOracle/Model/UniformState.lean",
       "range": {
-        "startLine": 64,
+        "startLine": 62,
         "startColumn": 0,
-        "selectionStartLine": 65,
+        "selectionStartLine": 63,
         "selectionStartColumn": 4,
-        "selectionEndLine": 65,
+        "selectionEndLine": 63,
         "selectionEndColumn": 20,
-        "endLine": 66,
+        "endLine": 64,
         "endColumn": 64
       },
       "sourceOwner": "QuantumOracle.UniformState.extensionUniform",
       "declarations": [
         "QuantumOracle.UniformState.extensionUniform"
       ],
-      "sha256": "073f51912704e18c950149bd97a6da3b55a3a69f8075eb1b5d86606f119e05c5"
+      "sha256": "edeea7ff8a3797e20a2702326d900bb83b5afef584391c5fe9d7fdc5da20b188"
     },
     {
       "source": "QuantumOracle/Model/WorkspaceKnowledge.lean",
@@ -2421,7 +2421,7 @@
       "declarations": [
         "QuantumOracle.WorkspaceKnowledge.onWorkspace"
       ],
-      "sha256": "9be306e6bc9acf9d6da0f58fcc4540ea854235d4177d5f16fc952a974b5272d0"
+      "sha256": "17af4e72d40917f39459505a7a938c34f6bfec544f7933122fd2edbb76941948"
     }
   ],
   "coveredDeclarations": [
@@ -2659,11 +2659,11 @@
     "QuantumOracle.purificationDistance",
     "QuantumOracle.reducedState"
   ],
-  "statementFileSha256": "b92e1881008da8894db039836679246715f424b0b2f74e3eee1c2bee8c92b302",
+  "statementFileSha256": "459d5ca5cba83c5ca4ab1e96b314887ddecdbf6ba2632bf0df670a1664d03a4b",
   "canonicalStatement": {
     "path": "QuantumOracle/Statement/Soundness.lean",
-    "sha256": "0211f70f157637bfa933b619edebfff37f0db40600d15896e1dd397d5a175904"
+    "sha256": "3b85890b4c2641f2f559e5c50f310974bbcbfd5b0edf0c158486528d295c4817"
   },
-  "verificationFileSha256": "b33e52c89fa1c9248c7c63d644f4bb2b8ffb28831afb05e3b7a5436085d9d40b",
-  "semanticExtractionSha256": "c2deeb8522786ae433d7ec2df0f0ccdf7a3ffaf9de5476a63f5b1eedd0c2a743"
+  "verificationFileSha256": "3a59d424a4f22be4aa72bdf3bbf10f84933e90b57e0fa0d39646422687b0583c",
+  "semanticExtractionSha256": "e850fdf0449be1357a7dfb3d66d1554ff7e06121c5dea21076cb6cf45bd728f8"
 }

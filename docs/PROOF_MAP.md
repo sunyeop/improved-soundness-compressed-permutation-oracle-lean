@@ -1,88 +1,64 @@
-# Proof modules
+# A guide to the soundness proof
 
-This catalogue describes the roles of the compiled modules. The public theorem
-is `QuantumOracle.soundness : QuantumOracle.SoundnessStatement`; the original
-`ImprovedSoundness.soundness` remains available. See [the statement guide](THEOREM_STATEMENT.md).
+The proof compares the same algorithm in the random-permutation and compressed
+experiments. The first difficulty is that the hidden registers have different
+bases. After embedding the permutation register in the database register, the
+proof compares the two queries on states reachable in the random-permutation
+experiment. The [theorem guide](THEOREM_STATEMENT.md) gives the final statement.
 
-`Model/` holds the actual definitions and foundational proofs. `Statement/`
-imports only that model and defines the final proposition. `Proof/` supplies
-the main soundness argument. `Model/SoundnessPurification.lean` constructs the
-actual pair; `Proof/FiniteSoundnessWitness.lean` proves its numerical bound.
-`Proof/OutputComparison.lean` contains the local-error-to-output comparison.
-Import boundaries are automatically checked.
+## From permutation states to database states
 
-## Completed proofs and concrete definitions
+A [database](../QuantumOracle/Model/Database.lean) is a partial injection.
+For each database, take the [uniform superposition](../QuantumOracle/Model/ConsistentState.lean)
+of permutations extending it. The span of these vectors for databases of size
+$t$ is the [subspace $K_{N,t}$](../QuantumOracle/Model/KnowledgeSpace.lean).
+Layer $0$ is $K_{N,0}$. For $1\le t\le N$,
+[layer $t$](../QuantumOracle/Model/HarmonicLayers.lean) is the orthogonal
+complement of $K_{N,t-1}$ in $K_{N,t}$.
 
-| Module | Scope established internally in Lean |
-| --- | --- |
-| `Model/Database.lean` | Actual partial injections on `Fin N`, finite graph with both uniqueness conditions; empty database, Option lookup, domain/image/size, conflict-resolving update, erase, inverse involution, size bounds, fresh-edge size, and the exact compression-block partition. Ordinary/marked/inverse/controlled lookup basis permutations act on arbitrary output values. |
-| `Model/Query.lean` | Actual complex linear isometry equivalences for ordinary/marked/inverse database lookup and exact permutation-register queries. Coherent control and indexed query families, arbitrary-output basis actions, and isometry are proved. |
-| `Model/CompressionIndex.lean` | Actual equivalence between databases and `Σ J : Base x, Option (Fresh J)`. The fresh cardinal is `N−J.size` and is positive for every block. |
-| `Model/UniformState.lean`, `Model/OrthonormalSwap.lean`, `Model/CompressionBlock.lean` | Explicit normalized uniform vectors and a proved complex reflection swapping the empty ket and uniform extension ket, fixing their common orthogonal complement. |
-| `Model/BlockOperator.lean`, `Model/Compression.lean`, `Model/CompressionAction.lean` | The actual whole-space direct sum `pC_x`, its isometry/involution, exact normalized fresh-extension ket action and converse, and orthogonal-complement action. |
-| `Model/CompressedQuery.lean`, `Proof/CompressedInvolution.lean` | Actual `cpO_x = pC_x P_x pC_x`, marked variant, inversion conjugates, and coherent point/direction/on-off controls. Isometry is constructed; ordinary/marked/forward/inverse blocks are proved involutive. |
-| `Model/BlockSupport.lean`, `Model/CompressedSupport.lean` | Actual compressed queries increase database support degree by at most one, including inverse/marked and simultaneous coherent point/direction/on-off control. A q-query ordinary forward/inverse schedule starting from the empty database has degree at most q. |
-| `Model/PermutationExtensions.lean`, `Model/ExtensionCount.lean` | Actual extending permutations are in bijection with bijections between unused inputs and outputs. Their number is `(N−|I|)!`; a fresh answer sector has `(N−|I|−1)!` extensions. |
-| `Model/ConsistentState.lean` | Concrete factorial-normalized permutation vectors, unit norm, empty-state uniformity, inversion, common-extension Gram entries, and actual answer projections with exact fresh-sector amplitude `1/√(N−|I|)`. |
-| `Model/CommonDatabases.lean`, `Model/FiniteIncidence.lean`, `Model/ExtensionOperator.lean` | Actual `T` sends each database ket to its consistent state. The matrix of the true Euclidean `T T†` is `choose(fix(π⁻¹σ),t)/(N−t)!`, invariant under simultaneous input/output relabeling. |
-| `Proof/KernelEquivariance.lean` | The actual permutation-register relabeling sends `|π⟩` to `|βπα⁻¹⟩`. The true `T T†` commutes with these linear isometries, as an equality of operator compositions. |
-| `Model/KnowledgeSpace.lean`, `Model/GramRange.lean` | The actual consistency span is both `range T` and `range(T T†)`. It is nested for `t<N`, equals the uniform-state line at level 0, equals the full space at level N, and is zero above N. |
-| `Model/ConsistencyGrowth.lean` | Actual forward and inverse answer indicators send `K_t` into `K_(t+1)` for `t<N`. Each generator maps to a scalar multiple of a genuine consistent state with at most one extra edge. |
-| `Model/ExtensionResolution.lean` | Summing the consistent states over fresh outputs gives `√(N−|I|) • v_I`. The corresponding inner-product sum vanishes against a vector orthogonal to the lower consistency span; the later raw/polar modules transfer this cancellation to actual database coefficients. |
-| `Model/WorkspaceKnowledge.lean` | Oracle-space membership is defined for every slice of the actual joint workspace/oracle vector. Arbitrary oracle-independent workspace linear maps preserve it; workspace unitaries preserve the full norm. |
-| `Model/AnswerSelection.lean`, `Model/ExactCoherentQuery.lean`, `Model/ExactQueryGrowth.lean` | Actual ordinary/marked queries on one common answer space, with coherent enable, direction and input and arbitrary finite auxiliary register, send the workspace-extended `K_t` into `K_(t+1)` for `t<N`. Enabled slices agree with the original exact query operators. |
-| `Model/ExactExecution.lean` | Actual uniform-permutation initialization and arbitrary intervening workspace unitaries, with an arbitrary ordinary/marked schedule. Every prefix preserves the initial norm and has oracle slices in `K_(min(q,N))`; no query-growth hypothesis is supplied by the caller. |
-| `Model/HiddenIsometry.lean` | Any genuine hidden-register linear isometry lifts to the joint space, preserves its norm and the actual workspace reduction, commutes with workspace linear maps, and respects initial product states. This does not construct W. |
-| `Model/ExactFinalState.lean` | The actual exact execution's reduced matrix is explicitly constructed and proved positive semidefinite, Hermitian, and trace 1 for normalized input. Generic finite reductions are Gram matrices with trace equal to the vector's squared norm. |
-| `Model/CompressedCoherentQuery.lean`, `Model/CompressedExecution.lean` | The actual compressed oracle runs on the same coherent argument/private workspace as the exact oracle. Mixed ordinary/marked runs with arbitrary intervening workspace unitaries preserve normalization and have database degree at most q (also min(q,N)). Their actual final reductions are density matrices. |
-| `Model/FinitePurification.lean`, `Model/ProductReduction.lean` | Actual finite vectors reindex isometrically to the operational Fin dimensions. Different hidden registers embed into a common finite register with reductions and norms verified. Common-space witness distance equals the original norm difference; normalized hidden product factors have the same workspace reduction. |
-| `Model/ConcreteAlgorithm.lean`, `Model/ConcreteExperiment.lean` | A finite pure/unitary algorithm supplies only private dimension, initial state, gates, query modes and count. The same record determines both actual final reductions and an honest common purification, instantiating `ExperimentFamily`. Its sup/inf distance is nonnegative, at most 2, monotone, and zero at q=0 for positive N. |
-| `Proof/ConcreteHybrid.lean` | Actual paired runs and their operational distance satisfy the qε accumulation theorem, conditional only on a genuine hidden isometry, its uniform-to-empty initialization identity, and a uniform ε query-error bound on actual exact prefixes. No run, purification or compressed-isometry premise is supplied. |
-| `Model/OutputDiscard.lean`, `Model/DiscardDistance.lean` | An actual isometric reassociation moves any discarded finite workspace factor into the hidden register. Its reduction is the matrix partial trace. Every original common purification transforms with the same vector distance, proving that the all-witness infimum cannot increase under partial trace. |
-| `Model/FiniteDensity.lean`, `Model/OutputExperiment.lean` | Chosen finite output factors yield actual positive semidefinite, Hermitian, trace-1 reductions. The supremum over algorithms and all output decompositions equals `ConcreteExperiment.Dist` for positive N; keeping all workspace supplies the reverse inequality. The conditional qε bound for this output model is proved separately in `Proof/OutputComparison.lean`. |
-| `Model/HarmonicLayers.lean`, `Proof/GramFiltration.lean`, `Proof/HarmonicGram.lean` | The actual knowledge filtration splits into orthogonal degrees whose projections sum to identity. All concrete Gram operators commute and preserve every degree; their own-degree restrictions are self-adjoint, strictly positive and invertible. No explicit irreducible spectrum is assumed. |
-| `Model/AdjointCoefficients.lean`, `Model/LevelEmbedding.lean`, `Model/RawHarmonic.lean`, `Model/CompressionCancellation.lean` | Actual T† coefficients embed isometrically into their exact database size and cancel on harmonic layers. The actual pC fixes the defined component and uniformly extends the undefined component. A raw degree-t image has only sizes t and t+1 after compression. |
-| `Model/RawEmbedding.lean` | The sum of actual projected degree maps is injective, has a cancelling image, maps the uniform vector to the empty ket, and its adjoint maps that ket back. It is an unnormalized map, not an isometry. |
-| `Model/MatrixPolar.lean`, `Model/PolarEmbedding.lean` | The actual positive normalization A(sqrt(A†A))⁻¹ is an isometry with the same range. Applied to the concrete assembled map, it gives a global comparison candidate, proves uniform-to-empty initialization and physical database cancellation. |
-| `Proof/RawDegree.lean`, `Proof/DatabaseDegree.lean`, `Proof/PolarIntertwining.lean`, `Proof/PolarDegree.lean` | The actual A†A agrees with the own-degree Gram on H_t. Positive normalization preserves the input/output degree-projection intertwiner, so candidate(H_t) has exactly database size t and candidate(K_t) has size at most t. Actual pC then has only sizes t and t+1 on an embedded H_t vector. |
-| `Proof/PolarOrthogonal.lean` | For s≤N, orthogonality to K_s forces actual candidate coefficients at sizes at most s to vanish. Exact physical database degree t is equivalent to input membership in H_t, including out-of-range degrees. |
-| `Proof/CompressionDegree.lean` | On the actual candidate image of H_t, the physical degree-t projection of pC is exactly definedPart and the degree-(t+1) projection is exactly pC(undefinedPart). The components lie in those exact levels, are orthogonal, sum to pC(candidate h), and their squared norms sum to ‖h‖². No spectral or overlap premise is used. |
-| `Proof/InversionSymmetry.lean`, `Proof/PolarInversion.lean` | Actual permutation inversion and database inversion intertwine both the raw and normalized maps. Knowledge and degree spaces and their projections respect inversion; the normalized inverted image has fresh-extension cancellation. |
-| `Proof/DatabaseRelabel.lean`, `Proof/RelabelSymmetry.lean`, `Proof/PolarUnitary.lean`, `Proof/PolarRelabel.lean` | Actual input/output relabelings of permutations and database edges intertwine the normalized candidate. The raw symmetry preserves the actual knowledge spaces and projections; positive polar normalization preserves the unitary intertwiner. No equivariance premise is supplied for the candidate. |
-| `Proof/ResidualPermutation.lean`, `Proof/ResidualDatabase.lean`, `Proof/ResidualConsistency.lean` | Increasing residual labels give actual fixed-answer permutation fibers, an isometric answer/residual reindexing, and injective insertion of an answer edge into residual databases. Answer sectors embed jointly and isometrically into the full database register. Actual extension predicates and normalized consistent-state coefficients agree under these insertions. |
-| `Proof/ResidualRemoval.lean`, `Proof/ResidualAdjoint.lean`, `Proof/ResidualKnowledge.lean`, `Proof/ResidualLayers.lean` | Actual answer restriction maps K_(N+1,t) into K_(N,min(t,N)); its adjoint inserts the answer and maps K_(N,s) into K_(N+1,s+1). Restriction sends H_(N+1,t) into H_(N,t−1) ⊕ H_(N,t) for t>0 and sends degree zero into degree zero. The proof uses actual edge removal and filtration orthogonality, handles all boundaries, and assumes no Specht branching rule. |
-| `Proof/Conditioning.lean`, `Proof/ConditioningQuery.lean` | The actual residual polar map and edge insertion construct J as an isometry whose image records the queried input. D is an isometry on the actual global polar image and is proved equal to J composed with candidate† there. For ordinary and marked forward queries at a fixed input, exact queries intertwine with actual database lookup on arbitrary entangled answer/oracle vectors. These equalities contain no quantitative overlap bound. |
-| `Proof/ConditioningInverse.lean` | Actual permutation/database inversions construct the inverse-conditioning isometry. Its image records the queried output, and ordinary/marked inverse exact queries intertwine with the actual inverse database lookups on arbitrary entangled answer/oracle vectors. |
-| `Proof/ConditioningDegree.lean` | Actual J and JInverse send a pure degree-t oracle vector only to database sizes t and t+1. On the actual candidate range, D has the same support for a physically degree-t input. These support statements contain no quantitative overlap estimate. |
-| `Proof/ConditioningInitialization.lean` | J sends the full uniform permutation state to the actual normalized one-edge sum, exactly equal to pC applied to the empty database ket. This proves the degree-zero conditioning comparison. |
-| `Proof/ConditioningComparison.lean` | For an actual forward ordinary or marked query at a fixed input, its compressed-versus-embedded-exact norm error is at most the sum of the two actual J-versus-pC-W errors before and after the exact query. No unit-vector or numerical local-error premise is used; neither discrepancy is bounded numerically here. |
-| `Proof/ConditioningInverseComparison.lean` | Actual polar inversion and database flip give an exact norm transfer from inverse ordinary/marked query errors to forward errors on inverted inputs. The two-error bound therefore holds with the actual conditioning discrepancies on the inverted pre-query and post-query states, without a numerical error premise. |
-| `Proof/ConditioningError.lean` | The actual J-versus-pC-W discrepancy squared is the sum of its workspace-slice discrepancies squared. A homogeneous single-register bound on any subspace therefore lifts with the same constant to every finite entangled workspace supported in that subspace. The numerical single-register bound remains an explicit premise. |
-| `Proof/ConditioningSpectrum.lean` | Under actual full degree u+1, residual degree u for every answer, positive full/residual Gram eigenvalues gh,gr, and the same gr across all answers, definedPart(candidate h) equals c J h for c=sqrt(gr)/sqrt(gh), the actual overlap is c‖h‖², and ‖pC(candidate h)−J h‖²=2(1−c)‖h‖². For nonzero h, 0<c≤1 and gr≤gh follow. The eigenvector equations are explicit hypotheses, not Specht identification. |
-| `Proof/ConditioningFirstRow.lean` | When the full input and every actual residual restriction have the same degree t and positive actual Gram eigenvalues gh,gr, with a common gr across answers, the defined component of candidate h vanishes and the actual overlap is (sqrt(gh)/sqrt(gr))‖h‖². The coefficient proof uses actual extension-state resolution; no overlap identity or Specht identification is assumed. |
-| `Proof/ConditioningFirstRowBounds.lean` | Under those same actual degree/eigenvector hypotheses, the squared discrepancy is 2(1−sqrt(gh)/sqrt(gr))‖h‖². For nonzero h, the ratio lies in (0,1] and gh≤gr follows. The required quantitative estimate is supplied later by `ConditioningHookBounds`. |
-| `Proof/EmbeddedExecution.lean` | The actual exact prefix embedded by the constructed candidate has database support at most min(q,N); its next actual coherent query has support at most min(q+1,N). Joint norms and workspace reductions are preserved with arbitrary finite private memory and the existing mixed query schedule. |
-| `Proof/PolarEigenvector.lean`, `Proof/PolarSpectrum.lean` | An explicit eigenvector equation for the actual Gram gives the scalar inverse-square-root polar formula. On a nonzero vector in H_t, its real eigenvalue is proved positive. The actual Specht instances are proved in `SpechtSpectralFormula`. |
-| `Proof/HookLengthCompat.lean`, `Proof/HookLengthFormula.lean` | The licensed ProofAtlas hook-length proof is ported and compiled on Lean/mathlib 4.32.2. For every actual Young diagram, hookProduct × standardTableauCount = card!, including the empty diagram. This module itself concerns tableau counts. |
-| `Proof/YoungHookRatio.lean` | Actual standard-tableau counts are positive. Deleting a corner gives the count ratio hookProduct(original)/hookProduct(deleted)/card(original). These corner weights are positive, sum to one for nonempty diagrams, and are at most one; no Gram or Specht interpretation is asserted. |
-| `Proof/SpechtFoundation.lean` | The pinned source's actual Young-symmetrizer left ideal is simple; its complex dimension equals its actual tableau count and factorial/hook product. Actual left-multiplication characters restrict to the last-point stabilizer by one-corner branching, with multiplicity-free character pairing. No branching isometry is selected. |
-| `Proof/SpechtHookBridge.lean` | Actual cell-hook and hook-product equality identify the two tableau counts and prove that the constructed Specht dimension is the ProofAtlas standard-tableau count. No tableau-type equivalence is assumed. |
-| `Proof/GramConvolution.lean`, `Proof/SpechtGram.lean` | Actual permutation coefficients identify T T† with multiplication by its actual identity-column element, which is central. The constructed Specht ideal transported to the permutation register is invariant; simplicity and Schur's lemma prove unconditional existence of a scalar for actual Gram action there. Its numerical value, harmonic label and residual branching maps are not supplied. |
-| `Proof/SpechtCharacter.lean` | The actual Gram scalar equals the finite sum of actual kernel coefficients times actual trace characters, divided by the nonzero actual Specht dimension. The original Gram acts by that explicit sum on the constructed ideal without an eigenvector premise. Substitution gives the fixed-point character sum; later multiplicity and spectral modules evaluate this sum and identify its harmonic label. |
-| `Proof/PolarComparison.lean` | The constructed isometry and its initial identity discharge those inputs of the actual-run hybrid theorem. Only a uniform local query error bound remains as a comparison hypothesis for the resulting finite-output qε theorem. |
-| `Proof/Hybrid.lean` | Isometric suffixes, adjacent hybrids, and `q·ε` telescoping with local errors only at exact prefixes. The two-term conditioning comparison is derived from explicit intertwining and isometry premises. Square-root conversion of scalar overlap error is proved. |
-| `Proof/OverlapBounds.lean` | Both elementary ratio estimates in §3.4 and `1−∏(1−uᵢ)≤∑uᵢ` for `uᵢ∈[0,1]`; no representation-theoretic identification of these numbers. |
-| `Proof/IsometryComparison.lean` | The squared-norm identity is derived from two complex linear isometries and their scalar overlap. Its conditional norm bound requires the actual scalar-overlap identity and defect estimate, not a separately assumed norm identity. |
-| `Model/PurificationDistance.lean` | Partial trace of a pure vector is an explicit matrix sum. Purification pairs are normalized vectors in one common space with reductions equal to the given matrices. Their distance is at most 2. The infimum is bounded by any honest witness and the supremum by a uniform witness bound. |
-| `Proof/SpechtMultiplicity.lean`, `Proof/SpechtBranchingMultiplicity.lean`, `Proof/SpechtBranchingPaths.lean` | Actual ordered-tuple representation and intertwiner multiplicities; exact stabilizer interpretation, character averaging and corner recurrence. |
-| `Proof/SpechtTrivialMultiplicity.lean`, `Proof/SpechtMultiplicitySupport.lean`, `Proof/TailBranching.lean`, `Proof/SpechtMinimalMultiplicity.lean` | Actual base case and support threshold; minimal multiplicity equals the tail's standard-tableau count. |
-| `Proof/SpechtIsotypic.lean`, `Proof/SpechtOrthogonal.lean`, `Proof/SpechtIsotypicLayers.lean`, `Proof/SpechtSpectralFormula.lean` | Full isotypic blocks, including all multiplicity copies, are orthogonal and complete; exact K/H support, tail degree and actual minimal Gram hook scalar. |
-| `Proof/HookRatioBounds.lean`, `Proof/HookRatioProducts.lean`, `Proof/HookRowFactorization.lean`, `Proof/YoungBranchCases.lean` | Actual Young-diagram row products and two corner cases; the required sparse ratio deficit bounds including boundary cases. |
-| `Proof/ResidualEquivariance.lean`, `Proof/ResidualSpectralDecomposition.lean`, `Proof/ResidualSpectralSymmetry.lean`, `Proof/JointSpectralDecomposition.lean` | Actual full/residual joint projections, their sum and Parseval; both actual Gram equations on every joint component. |
-| `Proof/SpechtRestrictionHom.lean`, `Proof/SpechtRestrictionHomReverse.lean`, `Proof/ResidualBranchSupport.lean` | Actual restriction Hom dimensions are the corner indicator; every off-corner joint space vanishes. |
-| `Proof/ConditioningSpechtBounds.lean`, `Proof/ConditioningCrossTerms.lean`, `Proof/ConditioningJointBound.lean` | Actual per-branch discrepancy bound and orthogonality of distinct error images; their assembled bound on reachable K spaces. |
-| `Proof/CoherentComparison.lean`, `Proof/ConditioningSoundness.lean`, `Proof/FiniteSoundness.lean` | Arbitrary finite entanglement and coherent controls preserve the constant; all structural premises are discharged to prove the actual worst-case output bound. |
+On layer $t$, the [encoding](../QuantumOracle/Model/RawEmbedding.lean) takes
+overlaps with the vectors for databases of size $t$. Distinct databases may
+have a common extension, so their vectors need not be orthogonal. The
+[polar decomposition](../QuantumOracle/Model/PolarEmbedding.lean) normalizes
+the encoding. The resulting isometry $W_N$ (`PolarEmbedding.candidate` in Lean)
+sends the uniform permutation state to the empty database.
 
-`Fin N` is a zero-based encoding of the manuscript's `[N]`; **N is the permutation
-domain size**, not the bit-string width. The latter is `w`, with an injective
-encoding `Fin N ↪ (Fin w → Bool)`.
+## Fixing the answer to a query
+
+Fix a forward query at $x$. The [conditioning map](../QuantumOracle/Proof/Conditioning.lean)
+groups permutations by their answer $y$ at $x$, encodes the remaining bijection
+on $N-1$ points, and inserts $(x,y)$ into the database. This gives a state to
+compare with the one obtained by embedding the original permutation state and
+[decompressing at $x$](../QuantumOracle/Model/Compression.lean).
+
+The normalization on each irreducible component is determined by a
+[Gram eigenvalue](../QuantumOracle/Proof/SpechtSpectralFormula.lean).
+Fixing the answer restricts the possible components on $N-1$ points to
+[partitions obtained by deleting a corner](../QuantumOracle/Proof/ResidualBranchSupport.lean)
+from the original partition. For each such pair the
+[hook-length calculation](../QuantumOracle/Proof/ConditioningSpechtBounds.lean)
+bounds the distance between the two states. The
+[orthogonality of the error vectors](../QuantumOracle/Proof/ConditioningCrossTerms.lean)
+allows the component bounds to be combined. The resulting
+[bound on the conditioning error](../QuantumOracle/Proof/FiniteSoundness.lean)
+is $2/\sqrt N$ on unit vectors in $K_{N,t}$ for $4t\le N$ and $N>0$.
+
+## One query and the final states
+
+The [query comparison](../QuantumOracle/Proof/ConditioningComparison.lean)
+uses the conditioning bound before and after the answer is written, giving
+$4/\sqrt N$ per query. The proof treats
+[inverse queries](../QuantumOracle/Proof/ConditioningInverseComparison.lean)
+by inversion and [coherent controls](../QuantumOracle/Proof/CoherentComparison.lean)
+by summing squared norms over orthogonal control states. A query increases
+the [reachable level](../QuantumOracle/Model/ExactQueryGrowth.lean) by at most one.
+For $4q\le N$, the bound therefore applies at every step of a $q$-query run.
+
+The [hybrid argument](../QuantumOracle/Proof/ConcreteHybrid.lean) sums the
+per-query errors. The [common purifications](../QuantumOracle/Proof/FiniteSoundnessWitness.lean)
+retain the hidden database and the discarded workspace as their shared
+ancilla. Their distance is at most $4q/\sqrt N$. Taking the infimum over
+purifications and the supremum over algorithms gives the
+[output distance bound](../QuantumOracle/Proof/FiniteSoundness.lean). The
+[final theorem](../QuantumOracle/Proof/ImprovedSoundness.lean) also bounds the
+difference of projected norms for any final output projection.

@@ -2,11 +2,10 @@ import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Algebra.Polynomial.BigOperators
 
 /-!
-# Lagrange coefficient identity on the project's pinned mathlib
+# Lagrange coefficient identity
 
-The adapted hook-length proof uses the coefficient identity proved below.
-It follows from Lagrange interpolation and the leading coefficients of the
-basis polynomials in the pinned mathlib.
+The coefficient identity used in the hook-length proof follows from Lagrange
+interpolation and the leading coefficients of the basis polynomials.
 -/
 
 namespace QuantumOracle.HookLengthCompat

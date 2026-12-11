@@ -3,11 +3,10 @@ import QuantumOracle.Model.PolarEmbedding
 import QuantumOracle.Proof.PolarIntertwining
 
 /-!
-# Inversion symmetry of the actual polar isometry
+# Inversion under the polar embedding
 
-The involutive isometries are the concrete permutation and database inversion
-maps. Their self-adjointness is proved here, so positive polar normalization
-preserves the actual raw intertwining without any assumed symmetry operators.
+Permutation inversion and database inversion are self-adjoint isometries. Positive polar
+normalization preserves the intertwining relation between them.
 -/
 
 noncomputable section
@@ -63,7 +62,7 @@ theorem matrix_intertwines (N : ℕ) :
   intro h
   exact total_intertwines N h
 
-/-- The normalized map intertwines actual inversion as a linear-map identity. -/
+/-- The normalized map intertwines inversion as a linear-map identity. -/
 theorem candidate_intertwines_linearMap (N : ℕ) :
     (PolarEmbedding.candidate N).toLinearMap.comp (oracle N).toLinearEquiv.toLinearMap =
       (database N).toLinearEquiv.toLinearMap.comp (PolarEmbedding.candidate N).toLinearMap := by
@@ -74,18 +73,18 @@ theorem candidate_intertwines_linearMap (N : ℕ) :
   simpa only [FiniteIncidence.toEuclideanLin_mul, oracleMatrix_operator,
     databaseMatrix_operator, ← PolarEmbedding.candidate_toLinearMap] using hlin
 
-/-- Exact inversion symmetry of the constructed polar comparison isometry. -/
+/-- The polar isometry commutes with inversion. -/
 theorem candidate_intertwines (N : ℕ) (h : EuclideanSpace ℂ (Perm N)) :
     PolarEmbedding.candidate N (oracle N h) = database N (PolarEmbedding.candidate N h) :=
   LinearMap.congr_fun (candidate_intertwines_linearMap N) h
 
-/-- The actual inverted image satisfies the same fresh-extension cancellation. -/
+/-- The inverted image satisfies the same fresh-extension cancellation. -/
 theorem candidate_cancels_inverse {N : ℕ} (x : Fin N) (h : EuclideanSpace ℂ (Perm N)) :
     CompressionCancellation.Cancels x (database N (PolarEmbedding.candidate N h)) := by
   rw [← candidate_intertwines]
   exact PolarEmbedding.candidate_cancels x (oracle N h)
 
-/-- Actual compression fixes the defined part after database inversion as well. -/
+/-- Compression also fixes the defined part after database inversion. -/
 theorem pC_definedPart_candidate_inverse {N : ℕ} (x : Fin N)
     (h : EuclideanSpace ℂ (Perm N)) :
     Compression.pC x

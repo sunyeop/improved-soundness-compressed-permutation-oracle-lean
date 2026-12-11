@@ -2,11 +2,11 @@ import QuantumOracle.Model.ExactCoherentQuery
 import QuantumOracle.Model.CompressedSupport
 
 /-!
-# Actual compressed queries on the shared coherent workspace
+# Compressed queries with coherent controls
 
-Ordinary queries retain the marker as a spectator. Marked queries use the
-actual marked compressed oracle. Enable, direction and point are coherent
-registers, and the workspace agrees exactly with `ExactCoherentQuery.Args`.
+The compressed query acts on the same workspace as the exact query. The enable bit,
+direction, and input together select the query. Ordinary queries preserve the marker and
+marked queries include it in the response.
 -/
 
 noncomputable section
@@ -36,7 +36,7 @@ def ordinaryWithMarker (encode : Encoding N w) (inverse : Bool) (x : Fin N) :
         (WithLp.toLp 2 (fun p => ψ ((marker, p.1), p.2))) (z, I) := rfl
 
 
-/-- A fixed direction and point, on the common marked-answer workspace. -/
+/-- A query at a fixed input and direction, with a marker and response register. -/
 def branch (encode : Encoding N w) (marked inverse : Bool) (x : Fin N) :
     State (Bool × Bits w) N ≃ₗᵢ[ℂ] State (Bool × Bits w) N :=
   if marked then
@@ -63,7 +63,7 @@ theorem branch_supported (encode : Encoding N w) (marked inverse : Bool)
     · exact CompressedSupport.inverseMarked_supported encode x hψ
 
 
-/-- Regroup the unchanged controls independently of the answer/database block. -/
+/-- Separate the control registers from the answer and database registers. -/
 def controlsEquiv :
     (Args N w × Database N) ≃
       ((Bool × (Bool × Fin N)) × ((Bool × Bits w) × Database N)) where
@@ -72,7 +72,7 @@ def controlsEquiv :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- Actual controlled compressed oracle on precisely the exact query workspace. -/
+/-- The controlled compressed query on `ExactCoherentQuery.Args` . -/
 def query (encode : Encoding N w) (marked : Bool) :
     State (Args N w) N ≃ₗᵢ[ℂ] State (Args N w) N :=
   let R := Query.linearLift (controlsEquiv (N := N) (w := w))
@@ -80,7 +80,7 @@ def query (encode : Encoding N w) (marked : Bool) :
     if c.1 then branch encode marked c.2.1 c.2.2
     else LinearIsometryEquiv.refl ℂ _)).trans R.symm)
 
-/-- Fix only the unchanged coherent controls. -/
+/-- The state at a fixed value of the query controls. -/
 def markedSlice (ψ : State (Args N w) N) (enable inverse : Bool) (x : Fin N) :
     State (Bool × Bits w) N :=
   WithLp.toLp 2 (fun p => ψ ((enable, ((inverse, x), p.1)), p.2))
@@ -107,21 +107,21 @@ theorem markedSlice_query_disabled (encode : Encoding N w) (marked inverse : Boo
   ext ⟨z, I⟩
   rfl
 
-/-- The enabled marked forward branch is the original concrete `pC P pC`. -/
+/-- The enabled, marked forward branch acts by `pC P pC` . -/
 theorem markedSlice_query_forward (encode : Encoding N w) (x : Fin N)
     (ψ : State (Args N w) N) :
     markedSlice (query encode true ψ) true false x =
       CompressedQuery.marked encode x (markedSlice ψ true false x) := by
   exact markedSlice_query_enabled encode true false x ψ
 
-/-- The enabled marked inverse branch is the actual flip-conjugated query. -/
+/-- In the enabled, marked inverse branch, database inversion conjugates the forward query. -/
 theorem markedSlice_query_inverse (encode : Encoding N w) (x : Fin N)
     (ψ : State (Args N w) N) :
     markedSlice (query encode true ψ) true true x =
       CompressedQuery.inverseMarked encode x (markedSlice ψ true true x) := by
   exact markedSlice_query_enabled encode true true x ψ
 
-/-- Fixing the spectator marker gives the original ordinary answer workspace. -/
+/-- Fixing the marker gives a slice of the ordinary answer register. -/
 def ordinarySlice (ψ : State (Args N w) N)
     (enable inverse : Bool) (x : Fin N) (marker : Bool) : State (Bits w) N :=
   WithLp.toLp 2 (fun p => ψ ((enable, ((inverse, x), (marker, p.1))), p.2))
@@ -154,7 +154,7 @@ theorem query_norm (encode : Encoding N w) (marked : Bool)
     (ψ : State (Args N w) N) : ‖query encode marked ψ‖ = ‖ψ‖ :=
   (query encode marked).norm_map ψ
 
-/-- An arbitrary finite auxiliary register is retained coherently. -/
+/-- Extend the query by the identity on a finite auxiliary register. -/
 def liftedQuery (Aux : Type*) [Fintype Aux] (encode : Encoding N w) (marked : Bool) :
     State (Aux × Args N w) N ≃ₗᵢ[ℂ] State (Aux × Args N w) N :=
   let R := Query.linearLift (Equiv.prodAssoc Aux (Args N w) (Database N))
@@ -192,7 +192,7 @@ theorem liftedQuery_norm {Aux : Type*} [Fintype Aux]
     (encode : Encoding N w) (marked : Bool) (ψ : State (Aux × Args N w) N) :
     ‖liftedQuery Aux encode marked ψ‖ = ‖ψ‖ := (liftedQuery Aux encode marked).norm_map ψ
 
--- Keep nested finite-coordinate transports opaque in downstream executions.
+-- Keep the coordinate reindexings opaque when elaborating later queries.
 attribute [irreducible] ordinaryWithMarker branch query liftedQuery
 
 

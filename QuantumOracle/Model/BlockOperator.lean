@@ -1,6 +1,8 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-! Finite Hilbert direct sums, implemented by actual coordinate isometries. -/
+/-!
+# Coordinate isometries for finite orthogonal direct sums
+-/
 
 noncomputable section
 
@@ -11,7 +13,7 @@ variable {ι : Type*} {κ : ι → Type*} [Fintype ι] [∀ i, Fintype (κ i)]
 def restrict (ψ : EuclideanSpace ℂ (Sigma κ)) (i : ι) : EuclideanSpace ℂ (κ i) :=
   WithLp.toLp 2 (fun j => ψ ⟨i, j⟩)
 
-/-- Apply a genuine linear isometry independently on each orthogonal block. -/
+/-- Apply a linear isometry separately to each orthogonal summand. -/
 def diagonal (U : ∀ i, EuclideanSpace ℂ (κ i) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (κ i)) :
     EuclideanSpace ℂ (Sigma κ) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Sigma κ) :=
   (LinearIsometryEquiv.piLpCurry ℂ 2 (fun _ _ => ℂ)).trans
@@ -39,14 +41,14 @@ theorem diagonal_involutive
   rw [hU i (restrict ψ i)]
   rfl
 
-/-- A zero block stays zero. This will give support preservation for compression. -/
+/-- Zero input on a summand gives zero output there. -/
 theorem diagonal_zero_block
     (U : ∀ i, EuclideanSpace ℂ (κ i) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (κ i))
     (ψ : EuclideanSpace ℂ (Sigma κ)) (i : ι) (h : restrict ψ i = 0) :
     restrict (diagonal U ψ) i = 0 := by
   rw [restrict_diagonal, h, map_zero]
 
-/-- Reindexing a block direct sum back into a physical basis. -/
+/-- Transport the direct sum to the original coordinates. -/
 def transport {α : Type*} [Fintype α] (e : α ≃ Sigma κ)
     (U : ∀ i, EuclideanSpace ℂ (κ i) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (κ i)) :
     EuclideanSpace ℂ α ≃ₗᵢ[ℂ] EuclideanSpace ℂ α :=
@@ -70,7 +72,7 @@ theorem transport_involutive {α : Type*} [Fintype α] (e : α ≃ Sigma κ)
   simp only [transport, LinearIsometryEquiv.trans_apply,
     LinearIsometryEquiv.apply_symm_apply]
 
-/-- A family of operators controlled by an unchanged finite register. -/
+/-- Apply an operator selected by a finite control register, preserving the control. -/
 def family {C Y : Type*} [Fintype C] [Fintype Y]
     (U : C → EuclideanSpace ℂ Y ≃ₗᵢ[ℂ] EuclideanSpace ℂ Y) :
     EuclideanSpace ℂ (C × Y) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (C × Y) :=
@@ -86,7 +88,7 @@ theorem family_involutive {C Y : Type*} [Fintype C] [Fintype Y]
     (hU : ∀ c, Function.Involutive (U c)) : Function.Involutive (family U) :=
   transport_involutive _ U hU
 
-/-- Tensoring with an identity register, in finite product coordinates. -/
+/-- Tensor an isometry with the identity in product coordinates. -/
 def onRight (C : Type*) {Y : Type*} [Fintype C] [Fintype Y]
     (U : EuclideanSpace ℂ Y ≃ₗᵢ[ℂ] EuclideanSpace ℂ Y) :
     EuclideanSpace ℂ (C × Y) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (C × Y) :=

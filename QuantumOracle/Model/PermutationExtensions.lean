@@ -1,8 +1,9 @@
 import QuantumOracle.Model.Database
 import Mathlib.Data.Fintype.Perm
 
-/-! Actual permutations extending an injective database. No extension-count or
-representation-theoretic assertion is assumed in these definitions. -/
+/-!
+# Permutations extending a database
+-/
 
 noncomputable section
 
@@ -12,7 +13,7 @@ abbrev Perm (N : ℕ) := Equiv.Perm (Fin N)
 
 variable {N : ℕ}
 
-/-- A genuine permutation agrees with every recorded edge of the database. -/
+/-- A permutation extends a database if it agrees with every recorded pair. -/
 def Extends (I : Database N) (π : Perm N) : Prop :=
   ∀ x y, (x, y) ∈ I.edges → π x = y
 
@@ -53,7 +54,7 @@ theorem extends_set_iff_of_fresh (I : Database N) (x y : Fin N)
       | intro ha hb => simpa only [ha, hb] using hxy
     · exact h a b hold
 
-/-- Forward and inverse constraints describe the same actual permutation edges. -/
+/-- Forward and inverse constraints describe the same permutation pairs. -/
 theorem extends_inverse_iff (I : Database N) (π : Perm N) :
     Extends I.inverse π.symm ↔ Extends I π := by
   constructor

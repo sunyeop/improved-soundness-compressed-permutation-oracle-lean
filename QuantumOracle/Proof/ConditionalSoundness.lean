@@ -2,17 +2,17 @@ import QuantumOracle.Proof.Hybrid
 import QuantumOracle.Model.PurificationDistance
 
 /-!
-This module connects the generic hybrid estimate to the supremum/infimum
-distance construction for supplied executions and one-query bounds.
-`FiniteSoundness` proves the bound for the concrete oracle experiments.
+# From query errors to output distance
+
+The hybrid bound gives a pair of final purifications whose distance bounds the output
+distance. `FiniteSoundness` applies this result to the two oracle experiments.
 -/
 
 noncomputable section
 
 namespace QuantumOracle
 
-/-- Two executions whose final vectors really purify the specified reduced
-matrices. Their step functions are parameters of this general interface. -/
+/-- Two executions together with purifications of their reduced output states. -/
 structure PurifiedRunPair {d : ℕ} (ρ σ : ReducedState d) (m : ℕ) where
   purification : CommonPurification ρ σ
   exactStep : ℕ → PureState d purification.ancillaDim → PureState d purification.ancillaDim
@@ -21,8 +21,7 @@ structure PurifiedRunPair {d : ℕ} (ρ σ : ReducedState d) (m : ℕ) where
   exact_final : evolution exactStep initial m = purification.exactVector
   compressed_final : evolution compressedStep initial m = purification.compressedVector
 
-/-- Analytic assembly only: the one-query comparison is an explicit hypothesis
-on every exact prefix, including every query variant used by the algorithm. -/
+/-- Sum the one-query errors on the exact prefixes. -/
 theorem PurifiedRunPair.conditional_distance_le {d m : ℕ} {ρ σ : ReducedState d}
     (run : PurifiedRunPair ρ σ m) (N : ℕ)
     (hc : ∀ j < m, Isometry (run.compressedStep j))
@@ -36,13 +35,8 @@ theorem PurifiedRunPair.conditional_distance_le {d m : ℕ} {ρ σ : ReducedStat
   rw [run.exact_final, run.compressed_final, dist_eq_norm] at h
   exact h
 
-/-- Generic hybrid form of the final inequality in `thm:soundness`.
-
-The hypotheses supply executions, their correct purifications, compressed-step
-isometries, and the one-query estimate. The concrete oracle bound is proved
-in `FiniteSoundness`; this lemma accepts the corresponding data abstractly.
-The generic summation itself works for every `q`.
--/
+/-- A uniform one-query bound gives the final distance bound for a pair of purifications
+under isometric compressed steps. -/
 theorem ExperimentFamily.conditional_soundness {Algorithm : Type*}
     (F : ExperimentFamily Algorithm) (q N : ℕ)
     (hne : ∃ a, F.queries a ≤ q)
@@ -66,9 +60,8 @@ theorem ExperimentFamily.conditional_soundness {Algorithm : Type*}
         (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ha) (by norm_num))
         (Real.sqrt_nonneg _)
 
-/-- The manuscript's natural-number query range is used to discharge the
-`j+1 ≤ N/4` side condition of each supplied local estimate. The estimate
-and the run/purification semantics are explicit hypotheses of this lemma. -/
+/-- The bound on `q` ensures that the local estimate applies at every post-query level
+`j + 1`. -/
 theorem ExperimentFamily.conditional_soundness_in_range {Algorithm : Type*}
     (F : ExperimentFamily Algorithm) (q N : ℕ) (hq : 4 * q ≤ N)
     (hne : ∃ a, F.queries a ≤ q)

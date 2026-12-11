@@ -2,12 +2,11 @@ import QuantumOracle.Proof.Conditioning
 import QuantumOracle.Proof.LookupCoordinates
 
 /-!
-# Actual lookup intertwining for the constructed conditioning isometry
+# Conditioning and lookup
 
-Fixing the answer separates the exact query into residual sectors. The concrete
-J map inserts that same answer into every output database. Consequently actual
-ordinary and marked lookups intertwine, for arbitrary answer-register values
-and arbitrary entangled input vectors. No comparison estimate is assumed.
+In each answer subspace, `J` inserts the pair that the exact query would return. It
+therefore intertwines ordinary and marked lookups, including on inputs entangled with
+the answer register.
 -/
 
 noncomputable section
@@ -44,8 +43,7 @@ theorem reindex_slice_exactMarked (encode : Encoding (N + 1) w)
     ResidualPermutation.insert x y σ) = _
   rw [ResidualPermutation.insert_at]
 
-/-- The actual ordinary permutation lookup becomes the actual database lookup
-after the constructed conditioning isometry. -/
+/-- Conditioning intertwines the ordinary permutation lookup and the database lookup. -/
 theorem ordinary_intertwines (encode : Encoding (N + 1) w) (x : Fin (N + 1))
     (ψ : EuclideanSpace ℂ (Bits w × Perm (N + 1))) :
     onOracle (Bits w) (Conditioning.J x) (Query.exactOrdinary encode false x ψ) =
